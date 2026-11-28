@@ -155,9 +155,14 @@ export class MotionMeter {
     // was copied off the GPU ten times a second, and that stalled the
     // camera's pipeline: the preview and the full session dropped from 30 to
     // about 13 fps, and every reel was choppy (Pixel 9 Pro XL, 2026-11-27).
+    // "medium", never "low": "low" picks scattered pixels instead of
+    // averaging, so sensor noise read as movement (a still scene measured 0.0023
+    // against 0.0009) and flurries stopped standing out from the rest: reels
+    // came out thin or empty (2026-11-28). "medium" reads the same as drawing
+    // the video straight to the canvas did, and still films at 30 fps.
     if (this.busy) return;
     this.busy = true;
-    createImageBitmap(v, { resizeWidth: w, resizeHeight: h, resizeQuality: "low" })
+    createImageBitmap(v, { resizeWidth: w, resizeHeight: h, resizeQuality: "medium" })
       .then((bmp) => {
         try {
           this.read(bmp, w, h, at);
