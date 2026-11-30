@@ -143,7 +143,8 @@ final class ReelExport {
         List<EditedMediaItem> items = new ArrayList<>(clips.length);
         Uri uri = Uri.fromFile(new File(inPath));
         long totalMs = 0;
-        for (long[] c : clips) {
+        for (int i = 0; i < clips.length; i++) {
+          long[] c = clips[i];
           long ms = c[1] - c[0];
           totalMs += ms;
           MediaItem item = new MediaItem.Builder()
@@ -153,7 +154,7 @@ final class ReelExport {
             )
             .build();
           List<AudioProcessor> audio = new ArrayList<>();
-          audio.add(new GainFade(gain, ms));
+          audio.add(new GainFade(gain, ms, i == 0 ? ENCODER_PRIMING_FRAMES : 0));
           List<Effect> video = new ArrayList<>();
           Crop crop = cropOf(c);
           if (crop != null) video.add(crop);
@@ -425,20 +426,45 @@ final class ReelExport {
   }
 
   /**
+   * What the AAC encoder puts before the first real sample: 2048 frames of
+   * priming (42.7 ms at 48 kHz, measured on the Pixel 9's reel of
+   * 2026-11-30). The framework muxer writes no edit list to skip it, so every
+   * player heard the whole reel that much late. The first clip drops as much
+   * of its own sound from its start to make room.
+   */
+  static final int ENCODER_PRIMING_FRAMES = 2048;
+
+  /**
    * One clip's sound: the reel's gain, faded in over its first 20 ms and out
    * over its last. One per clip, so its position counts from the clip start.
+   *
+   * It hands on exactly the clip's length of sound, cut short or filled out
+   * with silence. The sequence lays the clips' sound end to end by however
+   * much each one gives, not by the clip's length, and the decoder gave
+   * 10-20 ms more than asked: on an 18-clip reel the sound fell behind the
+   * picture by a few ms a clip, 95 ms by the end.
    */
   static final class GainFade extends BaseAudioProcessor {
 
     private final float gain;
     private final long clipMs;
+    private final int dropFrames;
     private long totalFrames;
     private long fadeFrames;
+    /** Frames read, including any dropped from the start. */
+    private long inFrame;
+    /** Frames handed on. */
     private long frame;
 
     GainFade(float gain, long clipMs) {
+      this(gain, clipMs, 0);
+    }
+
+    /** `dropFrames`: frames taken off the clip's start (see ENCODER_PRIMING_FRAMES). */
+    GainFade(float gain, long clipMs, int dropFrames) {
       this.gain = gain;
       this.clipMs = clipMs;
+      this.dropFrames = Math.max(0, dropFrames);
     }
 
     @Override
@@ -446,20 +472,29 @@ final class ReelExport {
       if (in.encoding != C.ENCODING_PCM_16BIT && in.encoding != C.ENCODING_PCM_FLOAT) {
         throw new UnhandledAudioFormatException(in);
       }
-      totalFrames = clipMs * in.sampleRate / 1000;
+      totalFrames = Math.max(0, clipMs * in.sampleRate / 1000 - dropFrames);
       fadeFrames = Math.max(1, (long) FADE_MS * in.sampleRate / 1000);
       return in;
+    }
+
+    private int bytesPerFrame() {
+      return inputAudioFormat.channelCount * (inputAudioFormat.encoding == C.ENCODING_PCM_FLOAT ? 4 : 2);
     }
 
     @Override
     public void queueInput(ByteBuffer input) {
       int channels = inputAudioFormat.channelCount;
       boolean isFloat = inputAudioFormat.encoding == C.ENCODING_PCM_FLOAT;
-      int bytesPerFrame = channels * (isFloat ? 4 : 2);
+      int bytesPerFrame = bytesPerFrame();
       int frames = input.remaining() / bytesPerFrame;
-      ByteBuffer out = replaceOutputBuffer(frames * bytesPerFrame);
       ByteBuffer src = input.order(ByteOrder.nativeOrder());
-      for (int f = 0; f < frames; f++) {
+      // Skip what falls before the clip's kept start; keep no more than its length.
+      int skip = (int) Math.min(frames, Math.max(0, dropFrames - inFrame));
+      int keep = (int) Math.max(0, Math.min(frames - skip, totalFrames - frame));
+      inFrame += frames;
+      src.position(src.position() + skip * bytesPerFrame);
+      ByteBuffer out = replaceOutputBuffer(keep * bytesPerFrame);
+      for (int f = 0; f < keep; f++) {
         float g = gain * envelope(frame++);
         for (int ch = 0; ch < channels; ch++) {
           if (isFloat) {
@@ -471,8 +506,19 @@ final class ReelExport {
           }
         }
       }
-      // Any partial frame left over is dropped (never happens with whole PCM frames).
+      // The rest (past the clip's end, or a partial frame) is dropped.
       input.position(input.limit());
+      out.flip();
+    }
+
+    /** Fills a clip that came up short with silence, so the next one starts on time. */
+    @Override
+    protected void onQueueEndOfStream() {
+      long missing = totalFrames - frame;
+      if (missing <= 0) return;
+      ByteBuffer out = replaceOutputBuffer((int) (missing * bytesPerFrame()));
+      while (out.hasRemaining()) out.put((byte) 0);
+      frame = totalFrames;
       out.flip();
     }
 
@@ -489,11 +535,13 @@ final class ReelExport {
     @Override
     protected void onFlush() {
       frame = 0;
+      inFrame = 0;
     }
 
     @Override
     protected void onReset() {
       frame = 0;
+      inFrame = 0;
       totalFrames = 0;
       fadeFrames = 0;
     }
