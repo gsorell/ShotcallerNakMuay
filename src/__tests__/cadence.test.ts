@@ -4,6 +4,9 @@ import {
   CADENCE_PER_MIN,
   MIN_REST_AFTER_SPEECH_MS,
   SLOWEST_INTERVAL_MS,
+  BETWEEN_BEAT_MS,
+  betweenBeatMs,
+  restAfterBetweenMs,
   rampedIntervalMs,
   restAfterCalloutMs,
   voiceTailMs,
@@ -89,5 +92,40 @@ describe("rest after a callout", () => {
     expect(restAfterCalloutMs({ ...base, durationMs: Number.NaN })).toBe(MIN_REST_AFTER_SPEECH_MS);
     expect(restAfterCalloutMs({ ...base, pace: Number.NaN })).toBe(restAfterCalloutMs(base));
     expect(restAfterCalloutMs({ durationMs: 300, tailMs: 1200, baseDelayMs: 1400 })).toBe(MIN_REST_AFTER_SPEECH_MS);
+  });
+});
+
+describe("a between-callout inside its combination's slot", () => {
+  const base = Math.round(60000 / CADENCE_PER_MIN.medium);
+
+  it("comes a short beat after the combination, net of the voice tail", () => {
+    expect(betweenBeatMs(0, 1500)).toBe(BETWEEN_BEAT_MS);
+    expect(betweenBeatMs(100, 1500)).toBe(BETWEEN_BEAT_MS - 100);
+    // A long desktop tail is already more than the beat.
+    expect(betweenBeatMs(900, 1500)).toBe(0);
+    // Never later than the combination's own rest.
+    expect(betweenBeatMs(0, 200)).toBe(200);
+    expect(betweenBeatMs(NaN, NaN)).toBe(0);
+  });
+
+  it("adds no rest to the round when the word fits", () => {
+    const comboRest = restAfterCalloutMs({
+      durationMs: 1800,
+      tailMs: 150,
+      baseDelayMs: base,
+    });
+    const beat = betweenBeatMs(150, comboRest);
+    const betweenSpoken = 550;
+    const after = restAfterBetweenMs(comboRest - beat - betweenSpoken);
+    // Most of the slot comes after the between-callout, not before it.
+    expect(after).toBeGreaterThan(beat * 2);
+    expect(beat + betweenSpoken + after).toBe(comboRest);
+  });
+
+  it("stretches the slot only as far as the word needs", () => {
+    expect(restAfterBetweenMs(-400)).toBe(MIN_REST_AFTER_SPEECH_MS);
+    expect(restAfterBetweenMs(100)).toBe(MIN_REST_AFTER_SPEECH_MS);
+    expect(restAfterBetweenMs(NaN)).toBe(MIN_REST_AFTER_SPEECH_MS);
+    expect(restAfterBetweenMs(1200)).toBe(1200);
   });
 });

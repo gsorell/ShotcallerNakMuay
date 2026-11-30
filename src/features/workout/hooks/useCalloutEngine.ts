@@ -5,7 +5,9 @@ import {
   CADENCE_PER_MIN,
   MIN_REST_AFTER_SPEECH_MS,
   SLOWEST_INTERVAL_MS,
+  betweenBeatMs,
   rampedIntervalMs,
+  restAfterBetweenMs,
   restAfterCalloutMs,
   voiceTailMs,
 } from "../utils/cadence";
@@ -136,6 +138,9 @@ export function useCalloutEngine({
       baseDelayRef.current = baseDelayMs;
 
       let deferrals = 0;
+      // While a between-callout is pending: when its combination's slot ends,
+      // which is when the next callout from the pool is due. See utils/cadence.
+      let slotEndsAt = 0;
 
       const scheduleNext = (delay: number) => {
         if (calloutRef.current) {
@@ -290,9 +295,6 @@ export function useCalloutEngine({
             const jitter = Math.floor(
               baseDelayMs * jitterMultiplier * (Math.random() - 0.5)
             );
-            // A between-callout is a single word, so it gets a single
-            // technique's rest of its own — fitted inside its combination's
-            // gap, it left the next callout almost none.
             let nextDelayMs = Math.max(
               MIN_REST_AFTER_SPEECH_MS,
               restAfterCalloutMs({
@@ -335,6 +337,23 @@ export function useCalloutEngine({
                 SLOWEST_INTERVAL_MS,
                 Math.max(minDelayMs, actualDurationMs + bufferTime + gap)
               );
+            }
+
+            // A between-callout adds no rest to the round. It is said a beat
+            // after its combination, as that combination's last strike, and
+            // the rest the combination would have had comes after it.
+            if (isBetween) {
+              // No slot on record — keep the rest just worked out for it.
+              if (slotEndsAt) {
+                nextDelayMs = restAfterBetweenMs(slotEndsAt - Date.now());
+              }
+              slotEndsAt = 0;
+            } else if (
+              betweenDueRef.current &&
+              betweenCalloutRef.current?.length
+            ) {
+              slotEndsAt = Date.now() + nextDelayMs;
+              nextDelayMs = betweenBeatMs(tailMs, nextDelayMs);
             }
 
             scheduleNext(nextDelayMs);

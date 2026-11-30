@@ -70,6 +70,46 @@ export function voiceTailMs(shortestWordMs: number | null): number {
   );
 }
 
+// ---------------------------------------------------------------------------
+// The between-callout ("Check", "Jab") finishes the combination before it.
+//
+// It is there to build the habit of ending every exchange on a reset rather
+// than sitting in guard, so it must not add rest to the round: it is spoken a
+// short beat after the combination, as that combination's last strike, and
+// the rest the combination would have had is spent after it instead.
+//
+//   combo ─ beat ─ "Check" ───────── rest left ───────── next callout
+//   └───────────── the combination's ordinary slot ─────────────┘
+//
+// The only time the slot stretches is when the word itself will not fit in
+// it, so nothing is ever cut off or run straight into the next callout.
+// ---------------------------------------------------------------------------
+
+/** About the pause between strikes inside a spoken combination. */
+export const BETWEEN_BEAT_MS = 300;
+
+/**
+ * How long after the combination's `onend` to say the between-callout. The
+ * voice's tail has already been heard as silence, so only the rest of the
+ * beat is waited out — and never more than the combination's own rest.
+ */
+export function betweenBeatMs(tailMs: number, comboRestMs: number): number {
+  const tail = Number.isFinite(tailMs) ? Math.max(0, tailMs) : 0;
+  const rest = Number.isFinite(comboRestMs) ? Math.max(0, comboRestMs) : 0;
+  return Math.round(Math.min(rest, Math.max(0, BETWEEN_BEAT_MS - tail)));
+}
+
+/**
+ * The wait after the between-callout's `onend`: whatever is left of its
+ * combination's slot. When saying it used the slot up, the floor every
+ * callout gets — so it is never talked over.
+ */
+export function restAfterBetweenMs(remainingMs: number): number {
+  return Number.isFinite(remainingMs)
+    ? Math.max(MIN_REST_AFTER_SPEECH_MS, Math.round(remainingMs))
+    : MIN_REST_AFTER_SPEECH_MS;
+}
+
 /**
  * How long to wait after a callout's `onend` before the next one.
  *
