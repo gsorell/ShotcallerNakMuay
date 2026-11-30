@@ -1,0 +1,1112 @@
+
+        <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Film Your Rounds: Shot Caller Now Cuts You A Highlight Reel</title>
+    <meta name="description" content="Record My Session films your workout from the corner of the screen, then cuts a short vertical highlight reel of your best work. Free for everyone, and the video never leaves your phone.">
+    <link rel="canonical" href="https://shotcallermuaythai.app/blog/record-my-session-highlight-reel.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Film Your Rounds: Shot Caller Now Cuts You A Highlight Reel">
+    <meta property="og:description" content="Record My Session films your workout from the corner of the screen, then cuts a short vertical highlight reel of your best work. Free for everyone, and the video never leaves your phone.">
+    <meta property="og:url" content="https://shotcallermuaythai.app/blog/record-my-session-highlight-reel.html">
+    <meta property="og:image" content="https://shotcallermuaythai.app/assets/og-card.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://shotcallermuaythai.app/assets/og-card.jpg">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Film Your Rounds: Shot Caller Now Cuts You A Highlight Reel",
+      "description": "Record My Session films your workout from the corner of the screen, then cuts a short vertical highlight reel of your best work. Free for everyone, and the video never leaves your phone.",
+      "image": "https://shotcallermuaythai.app/assets/og-card.jpg",
+      "author": { "@type": "Organization", "name": "Shot Caller Nak Muay" },
+      "publisher": { "@type": "Organization", "name": "Shot Caller Nak Muay" }
+    }
+    </script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;800&display=swap">
+    <style>
+        /* ===================================================================
+           Palette taken from the technique sheets themselves. The silhouettes
+           are hot pink on transparent, so the ground has to stay dark for them
+           to glow; every neutral carries a violet bias rather than sitting on
+           a flat grey, which is what keeps the pink from looking pasted on.
+           Deliberately single-theme - this is the app's world, not a document.
+           =================================================================== */
+        :root {
+            --bg: #0c0710;
+            --card-bg: #16101f;
+            --panel-2: #1e1629;
+            --card-border: #2e2240;
+            --edge-2: #3d2d54;
+            --accent: #ff5fb0;
+            --accent-hover: #ff8ac6;
+            --cold: #7cc7f2;
+            --heading: #f4eef6;
+            --text: #c7b8d1;
+            --muted: #9d8fa9;
+            --dim: #6d6079;
+
+            /* Anton ships one weight (400). Never ask for a heavier one - the
+               browser synthesises a faux-bold and the condensed face smears. */
+            --display: 'Anton', Impact, 'Arial Narrow Bold', sans-serif;
+            --body: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+            --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: var(--body);
+            line-height: 1.7;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+        :focus-visible { outline: 2px solid var(--cold); outline-offset: 2px; }
+
+        .navbar {
+            background-color: #0a0510;
+            height: 94px;
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+            border-bottom: 1px solid var(--card-border);
+            padding: env(safe-area-inset-top) 0 0 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .navbar .logo {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            box-sizing: border-box;
+            border: none;
+            background: transparent;
+            text-decoration: none;
+            padding: 8px 12px;
+        }
+        .navbar img {
+            height: 100%;
+            max-height: 66px;
+            width: auto;
+            object-fit: contain;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        /* Wide enough for the index grid; the article container centres itself
+           at 720px inside it, so widening this does not widen running text.
+           (The old 980px silently clamped .container--wide, which is 1120.) */
+        .page-wrapper {
+            max-width: 1160px;
+            margin: 40px auto;
+            padding: 20px;
+            min-height: calc(100vh - 94px - 140px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Flat. The article sits directly on the ink ground; panels are for
+           things that are genuinely set apart, not for the page itself. */
+        .container {
+            width: 100%;
+            max-width: 720px;
+            margin: 0 auto;
+            background: none;
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
+            padding: 0;
+        }
+        .container--wide { max-width: 1120px; }
+
+        /* ------------------------------------------------------------ type */
+        h1, h2, h3 {
+            color: var(--heading);
+            font-family: var(--display);
+            font-weight: 400;
+            letter-spacing: 0.005em;
+            text-wrap: balance;
+            margin-top: 2em;
+            margin-bottom: 0.7em;
+        }
+        h1 {
+            font-size: clamp(2.1rem, 5.4vw, 3.05rem);
+            line-height: 1;
+            margin-top: 0;
+            margin-bottom: 0.35em;
+        }
+        h2 {
+            font-size: clamp(1.55rem, 3.4vw, 2rem);
+            line-height: 1.06;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 12px;
+        }
+        h3 { font-size: 1.3rem; line-height: 1.15; }
+        p { font-size: 1.115rem; margin-bottom: 1.5em; }
+        ul { margin-bottom: 1.5em; font-size: 1.115rem; padding-left: 20px; }
+        li { margin-bottom: 0.6em; }
+        li::marker { color: var(--accent); }
+        strong, .highlight { color: var(--heading); font-weight: 600; }
+
+        a { color: var(--cold); text-decoration: none; font-weight: 500; transition: color 0.2s, border-color 0.2s; }
+        a:hover { color: #a6dcf7; }
+        /* Underline only links sitting in running prose - cards and nav are
+           anchors too, and a rule on bare `a` puts a line under all of them. */
+        p a, li a, td a {
+            border-bottom: 1px solid rgba(124, 199, 242, 0.32);
+        }
+        p a:hover, li a:hover, td a:hover { border-bottom-color: var(--cold); }
+
+        .meta {
+            font-family: var(--mono);
+            color: var(--dim);
+            font-size: 0.82rem;
+            letter-spacing: 0.04em;
+            margin-bottom: 2.8em;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .meta strong { color: var(--muted); font-weight: 500; }
+
+        /* The author mark is a real technique sheet held on its extension
+           frame - square, like the figure boxes in the app's own shelf. */
+        .author-avatar {
+            width: 46px;
+            height: 46px;
+            border-radius: 3px;
+            background: var(--card-bg);
+            border: 1px solid var(--accent);
+            flex: none;
+            overflow: hidden;
+            clip-path: inset(0);
+        }
+        .author-avatar img {
+            display: block;
+            height: 100%;
+            width: 600%; /* 6 frames */
+            max-width: none;
+            /* -50% of a sheet six cells wide is three cells across, landing on frame 4 (LANDED_FRAME) */
+            transform: translateX(-50%);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2.2em 0;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 3px;
+            overflow: hidden;
+            font-size: 1.02rem;
+        }
+        th, td { padding: 13px 16px; border: 1px solid var(--card-border); text-align: left; }
+        th {
+            background: var(--panel-2);
+            color: var(--muted);
+            font-family: var(--mono);
+            font-size: 0.74rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        /* --------------------------------------------------------- callout */
+        .verdict {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-left: 2px solid var(--accent);
+            border-radius: 0 3px 3px 0;
+            padding: 22px 24px;
+            margin: 2.5em 0;
+        }
+        .verdict h3 {
+            margin: 0 0 10px;
+            font-family: var(--mono);
+            font-weight: 500;
+            font-size: 0.78rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+        .verdict p:last-child { margin-bottom: 0; }
+
+        /* ----------------------------------------------------- index chrome */
+        .masthead {
+            text-align: left;
+            padding: 8px 0 34px;
+            border-bottom: 1px solid var(--card-border);
+            margin-bottom: 34px;
+        }
+        .masthead-kicker {
+            display: inline-block;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 18px;
+        }
+        .masthead h1 {
+            font-size: clamp(2.6rem, 7vw, 4.4rem);
+            text-transform: uppercase;
+            line-height: 0.94;
+            margin: 0 0 16px;
+        }
+        .masthead h1 em { font-style: normal; color: var(--accent); }
+        .masthead p { font-size: 1.1rem; color: var(--muted); max-width: 58ch; margin: 0; }
+
+        .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
+        .filter-pill {
+            font-family: var(--mono);
+            font-size: 0.74rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text);
+            background: transparent;
+            border: 1px solid var(--edge-2);
+            border-radius: 3px;
+            padding: 9px 15px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .filter-pill:hover { border-color: var(--accent); color: var(--accent); }
+        .filter-pill.active { background: var(--accent); border-color: var(--accent); color: #180a12; }
+
+        .category-chip {
+            display: inline-block;
+            /* The grid cards are column flex containers, which stretch a plain
+               inline-block child to the full card width. The chip has a solid
+               background, so that reads as a coloured bar rather than a tag. */
+            align-self: flex-start;
+            font-family: var(--mono);
+            font-size: 0.66rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.11em;
+            padding: 4px 9px;
+            border-radius: 2px;
+            margin-bottom: 14px;
+            color: #12070f;
+        }
+
+        /* The lead story borrows the "selected" treatment from the app's own
+           panes: neon edge, warmed ground. Everything else stays quiet. */
+        .featured-card {
+            display: block;
+            background: #1a0f18;
+            border: 1px solid var(--accent);
+            border-radius: 3px;
+            padding: 36px;
+            margin-bottom: 40px;
+            text-decoration: none !important;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .featured-card:hover { background: #22131f; transform: translateY(-2px); }
+        .featured-label {
+            display: block;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+        .featured-card h2 { font-size: clamp(1.7rem, 3.6vw, 2.2rem); margin: 0 0 14px; border: none; padding: 0; }
+        .featured-card p { font-size: 1.08rem; color: var(--text); margin-bottom: 18px; }
+
+        .post-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 3px;
+            padding: 24px;
+            margin-bottom: 20px;
+            transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+            display: block;
+            text-decoration: none !important;
+        }
+        .post-card:hover { transform: translateY(-2px); border-color: var(--accent); background: var(--panel-2); }
+        .post-card h2 {
+            border: none;
+            padding: 0;
+            margin: 0 0 10px;
+            font-size: 1.32rem;
+            line-height: 1.1;
+            color: var(--heading) !important;
+        }
+        .post-card p { margin: 0; font-size: 1rem; color: var(--muted); }
+
+        .post-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; align-items: start; }
+        .post-grid .post-card { margin-bottom: 0; display: flex; flex-direction: column; }
+
+        .card-meta {
+            font-family: var(--mono);
+            color: var(--dim);
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            margin-top: 16px;
+        }
+        .read-more {
+            display: inline-flex;
+            align-self: flex-start;
+            align-items: center;
+            gap: 6px;
+            margin-top: 14px;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+        .post-card:hover .read-more, .featured-card:hover .read-more { color: var(--accent-hover); }
+
+        /* --------------------------------------------------- article chrome */
+        .back-link-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 28px;
+        }
+        .back-link-top:hover { color: var(--accent-hover); }
+        .back-link {
+            display: inline-block;
+            margin-top: 4em;
+            border-top: 1px solid var(--card-border);
+            padding-top: 1.6em;
+            width: 100%;
+            text-align: left;
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        .article-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+        .article-eyebrow .category-chip { margin-bottom: 0; }
+        .read-time {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--dim);
+        }
+
+        .post-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 3em; padding-top: 2em; border-top: 1px solid var(--card-border); }
+        .post-nav a {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 3px;
+            padding: 16px 18px;
+            text-decoration: none !important;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+        .post-nav a:hover { border-color: var(--accent); transform: translateY(-2px); }
+        .post-nav-label {
+            display: block;
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        .post-nav-title { color: var(--heading); font-family: var(--display); font-weight: 400; font-size: 1.05rem; line-height: 1.15; display: block; }
+        .post-nav-next { text-align: right; }
+
+        .related-section { margin-top: 3.4em; }
+        .related-section h3 { border: none; padding: 0; margin: 0 0 0.2em; font-size: 1.5rem; }
+        .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; margin-top: 1.2em; }
+        .related-grid .post-card { padding: 20px; margin-bottom: 0; }
+        .related-grid .post-card h2 { font-size: 1.08rem; }
+
+        /* ------------------------------------------------ app screenshots */
+        /* Phone captures, so they are held to a phone's width rather than let
+           loose across the column - a 720px-wide screenshot of a 420px screen
+           reads as a mistake. */
+        .shot { margin: 2.6em 0; }
+        .shot img {
+            display: block;
+            width: 100%;
+            max-width: 330px;
+            /* REQUIRED alongside the width/height attributes. Those attributes
+               are presentational hints, so without this the intrinsic height
+               (1800px) wins and every screenshot renders stretched to 2.5x. */
+            height: auto;
+            margin: 0 auto;
+            border: 1px solid var(--card-border);
+            border-radius: 4px;
+        }
+        .shot figcaption {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--dim);
+            text-align: center;
+            margin-top: 14px;
+            line-height: 1.6;
+        }
+        .shot-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+        .shot-pair img { max-width: 100%; }
+        @media (max-width: 520px) {
+            .shot-pair { grid-template-columns: 1fr; }
+        }
+
+        /* ----------------------------------------------- photographs */
+        /* Not a phone capture, so it is NOT held to .shot's 330px - a
+           landscape photo clamped to a phone's width reads as a thumbnail.
+           Full column, and allowed to bleed slightly wider than the 720px
+           text measure on roomy screens because the subject is a crowd. */
+        .photo { margin: 2.8em 0; }
+        .photo img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid var(--card-border);
+            border-radius: 4px;
+        }
+        .photo figcaption {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--dim);
+            text-align: center;
+            margin-top: 14px;
+            line-height: 1.6;
+        }
+        @media (min-width: 900px) {
+            .photo--wide { width: 860px; margin-left: -70px; margin-right: -70px; }
+        }
+
+        /* ------------------------------------------ technique figures */
+        /* The app's own sprite sheets, run at the app's own tempo. Each sheet
+           is 1536x256: six 256px cells laid out left to right. The <img> is
+           sized to 600% of its cell so one cell fills the window, and the
+           animation slides it by exactly its own width over six discrete
+           steps - so every stop lands on a cell boundary. Sub-pixel drift
+           here shows up as a sliver of the next frame down the edge, which is
+           why this is a percentage of the image rather than a pixel count.
+           SPRITE_FRAMES = 6 and the 1.15s period both mirror the app. */
+        .figure-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin: 2.6em 0;
+        }
+        .tfig {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 3px;
+            padding: 10px 10px 14px;
+            text-align: center;
+        }
+        /* --ink is the per-sheet centring nudge, in percent of one cell. Five
+           sheets frame their figure left of centre (see INK_CENTRE in
+           techniqueSprites.ts) and this element is exactly one cell wide, so
+           the number carries over unchanged from the app.
+           It goes on the WINDOW, not on the image, and that is the whole
+           trick: the clip is applied in this element's own coordinates and
+           only then is the result moved, so the cell is never re-cropped.
+           Sliding the image instead would drag 9.8% of the PREVIOUS frame in
+           at the left edge - which is the sliver the app's own note warns
+           about. The image keeps the transform property to itself for the
+           frame-stepping animation, so the two never collide. */
+        .tfig-cell {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            transform: translateX(var(--ink, 0%));
+        }
+        .tfig-cell img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 600%;      /* six frames */
+            max-width: none;
+            animation: sprite-run 1.15s steps(6) infinite;
+        }
+        /* -100% of the IMAGE is six cells across, so steps(6) stops on each. */
+        @keyframes sprite-run {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-100%); }
+        }
+        .tfig-name {
+            display: block;
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-top: 8px;
+            line-height: 1.4;
+        }
+        .tfig-num { color: var(--accent); }
+        .figure-row-caption {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--dim);
+            text-align: center;
+            margin: -1.4em 0 2.6em;
+            line-height: 1.6;
+        }
+        @media (max-width: 560px) {
+            .figure-row { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        /* --------------------------------------- technique reference grid */
+        /* The whole sheet library as a lookup table, for the one post that is
+           a reference rather than an essay. The cells are the .tfig/.tfig-cell
+           mechanics above, unchanged - one cell wide, 600% image, six discrete
+           steps - which is what lets the reduced-motion rule at the bottom of
+           this sheet keep holding the extension frame here too. What is new is
+           the density, the per-card text, and the two toggles.
+           It breaks the 720px reading column on purpose. Running prose wants a
+           narrow measure; a table of figures wants to be scanned. */
+        .ref-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 1.6em 0 3em;
+        }
+        @media (min-width: 900px) {
+            .ref-grid {
+                width: 860px;
+                margin-left: -70px;
+                margin-right: -70px;
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        @media (max-width: 560px) {
+            .ref-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        }
+        .ref-grid .tfig { padding: 8px 8px 13px; }
+        .ref-thai {
+            display: block;
+            font-family: var(--mono);
+            font-size: 0.63rem;
+            letter-spacing: 0.07em;
+            color: var(--dim);
+            margin-top: 3px;
+        }
+        .ref-cue {
+            display: block;
+            font-size: 0.79rem;
+            line-height: 1.5;
+            color: var(--muted);
+            text-align: left;
+            margin-top: 9px;
+            padding-top: 9px;
+            border-top: 1px solid var(--card-border);
+        }
+
+        /* Southpaw. Every sheet was shot orthodox, so the mirror is a flip of
+           the cell - and the centring nudge has to flip with it, because a
+           figure sitting left of centre sits RIGHT of centre once mirrored.
+           Order is what does that: the flip comes first, so the slide is taken
+           in the mirrored frame and reverses for free. No second value needed.
+           Same composition as .technique-sprite in the app, deliberately.
+           It goes on the CELL rather than the image because the image is busy
+           carrying the frame-stepping animation, and the two cannot share the
+           transform property. */
+        .ref-grid.is-southpaw .tfig-cell {
+            transform: scaleX(-1) translateX(var(--ink, 0%));
+        }
+        /* Freeze holds LANDED_FRAME: -50% of a six-cell sheet is three cells
+           across, so it stops on the fourth - the extension pose. Same number
+           the reduced-motion rule uses, for the same reason. */
+        .ref-grid.is-frozen .tfig-cell img {
+            animation: none;
+            transform: translateX(-50%);
+        }
+        .ref-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+            background: var(--panel-2);
+            border: 1px solid var(--card-border);
+            border-radius: 3px;
+            padding: 13px;
+            margin: 2.2em 0 1.4em;
+        }
+        @media (min-width: 700px) {
+            /* Parks under the 94px navbar. Worth the stickiness on a page you
+               scroll for several minutes; not worth the screen it would cost
+               on a phone, where the toolbar wraps to two rows. */
+            .ref-tools { position: sticky; top: 94px; z-index: 50; }
+        }
+        .ref-tools-label {
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--dim);
+        }
+
+        /* ------------------------------------------- technique viewing mode */
+        /* A looping silhouette shows the shape but not the order. Six frames
+           in 1.15s is under 200ms a pose - the whole point when you want the
+           rhythm, and useless when you want to know where the rear heel is at
+           the moment of extension. So the card opens: bigger figure, and a
+           transport to stop it and step.
+           Same bargain the app strikes in TechniqueViewer.tsx, including the
+           two things that look like quirks and are not. Pausing holds
+           LANDED_FRAME rather than wherever the loop was, because CSS
+           animation position cannot be read back and "pause exactly here" is
+           therefore not on offer; landing on the frame the sheet was built
+           around beats landing on an arbitrary one. And playing restarts from
+           frame one, for the same reason. */
+        .ref-open {
+            display: block;
+            width: 100%;
+            padding: 0;
+            border: 0;
+            background: none;
+            cursor: zoom-in;
+        }
+        .ref-open:focus-visible { outline: 2px solid var(--cold); outline-offset: 3px; }
+
+        .ref-lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(6, 2, 10, 0.86);
+            -webkit-backdrop-filter: blur(3px);
+            backdrop-filter: blur(3px);
+        }
+        /* The hidden attribute is display:none, but the rule above sets
+           display:flex on the same element and wins. Say it again, louder.
+           (No backticks anywhere in this sheet: it lives inside a template
+           literal in generate_blog.mjs, and one would end the string.) */
+        .ref-lightbox[hidden] { display: none; }
+
+        .ref-view {
+            position: relative;
+            background: var(--card-bg);
+            border: 1px solid var(--edge-2);
+            border-radius: 3px;
+            padding: 22px;
+            max-width: 560px;
+            width: 100%;
+            max-height: 100%;
+            overflow-y: auto;
+            text-align: center;
+        }
+        .ref-close {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 34px;
+            height: 34px;
+            line-height: 1;
+            font-size: 1.3rem;
+            color: var(--muted);
+            background: none;
+            border: 1px solid transparent;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        .ref-close:hover { color: var(--accent); border-color: var(--edge-2); }
+
+        .ref-view-title {
+            font-family: var(--display);
+            font-weight: 400;
+            color: var(--heading);
+            font-size: 1.5rem;
+            line-height: 1.1;
+            margin: 0 34px 2px;
+        }
+        .ref-view-title .tfig-num { color: var(--accent); }
+        .ref-view-thai {
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.08em;
+            color: var(--dim);
+            margin: 0 0 14px;
+        }
+
+        /* The figure is the play/pause target - the thing you are already
+           looking at, rather than a control sitting beside it. */
+        .ref-view-figure {
+            display: block;
+            margin: 0 auto;
+            padding: 0;
+            border: 0;
+            background: none;
+            cursor: pointer;
+            width: min(72vw, 42vh, 380px);
+        }
+        .ref-view-figure:focus-visible { outline: 2px solid var(--cold); outline-offset: 3px; }
+        .ref-lightbox.is-southpaw .ref-view-figure .tfig-cell,
+        .ref-lightbox.is-southpaw .ref-view-thumb .tfig-cell {
+            transform: scaleX(-1) translateX(var(--ink, 0%));
+        }
+
+        /* The filmstrip. Six stills of the sheet, which is what tells you
+           whether the frame you are looking at is the one you wanted. */
+        .ref-view-strip {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin: 14px 0 12px;
+        }
+        .ref-view-thumb {
+            width: 52px;
+            padding: 2px;
+            border: 1px solid var(--card-border);
+            border-radius: 3px;
+            background: none;
+            cursor: pointer;
+        }
+        .ref-view-thumb:hover { border-color: var(--edge-2); }
+        .ref-view-thumb--on { border-color: var(--accent); }
+
+        .ref-view-transport {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .ref-step, .ref-play {
+            font-family: var(--mono);
+            font-size: 0.74rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text);
+            background: transparent;
+            border: 1px solid var(--edge-2);
+            border-radius: 3px;
+            padding: 8px 13px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .ref-step:hover, .ref-play:hover { border-color: var(--accent); color: var(--accent); }
+        .ref-view-count {
+            font-family: var(--mono);
+            font-size: 0.74rem;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+            min-width: 4.5em;
+        }
+        .ref-view-cue {
+            font-size: 0.92rem;
+            line-height: 1.55;
+            color: var(--muted);
+            margin: 16px 0 0;
+        }
+        .ref-view-hint {
+            font-family: var(--mono);
+            font-size: 0.64rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--dim);
+            margin: 12px 0 0;
+        }
+        @media (max-width: 560px) {
+            .ref-view { padding: 18px 14px; }
+            .ref-view-thumb { width: 40px; }
+            .ref-view-hint { display: none; }
+        }
+
+        .hero { background: var(--card-bg); border: 1px solid var(--card-border); padding: 30px; border-radius: 3px; margin-bottom: 40px; }
+        .hero h1 { margin-top: 0; font-size: 2.1rem; }
+        .hero p { color: var(--muted); margin-bottom: 0; }
+
+        /* ------------------------------------------------------ store CTA */
+        /* The reason this block exists: every CTA on this site used to point
+           at "/", the PWA - which cannot sell Pro, because RevenueCat is never
+           configured on web. A reader who wanted the app had to find the
+           stores themselves. These are the only links here that lead to a
+           purchase, so they get the accent and the full width. */
+        .store-cta {
+            background: linear-gradient(160deg, var(--panel-2), var(--card-bg));
+            border: 1px solid var(--edge-2);
+            border-radius: 3px;
+            padding: 30px;
+            margin: 50px 0 10px;
+            text-align: center;
+        }
+        .store-cta h3 {
+            font-family: var(--display);
+            font-size: 1.8rem;
+            font-weight: 400;
+            letter-spacing: 0.01em;
+            color: var(--heading);
+            margin: 0 0 10px;
+        }
+        .store-cta p { color: var(--muted); margin: 0 auto 22px; max-width: 46ch; }
+        .store-cta-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+        .store-cta-button {
+            display: inline-block;
+            padding: 13px 24px;
+            border-radius: 3px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            border: 1px solid var(--accent);
+            background: var(--accent);
+            color: #1a0a12;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+        .store-cta-button:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+        .store-cta-button--alt { background: transparent; color: var(--accent); }
+        .store-cta-button--alt:hover { background: rgba(255,95,176,0.12); color: var(--accent-hover); }
+        .store-cta-note { color: var(--dim); font-size: 0.82rem; margin: 18px 0 0; }
+
+        /* ---------------------------------------------------------- footer */
+        .app-footer {
+            margin-top: 60px;
+            background: #0a0510;
+            border-top: 1px solid var(--card-border);
+            padding: 26px 16px
+                calc(var(--footer-padding-bottom, 2rem) + env(safe-area-inset-bottom, 0px));
+        }
+        .app-footer-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            max-width: 600px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+        .app-footer-logo {
+            width: 38px;
+            height: 38px;
+            border-radius: 3px;
+            object-fit: cover;
+            opacity: 0.75;
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+        }
+        .app-footer-logo:hover { opacity: 1; }
+        .app-footer-link {
+            color: var(--dim);
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+        }
+        .app-footer-link:hover { color: var(--accent); }
+        .app-footer-social img { width: 24px; height: 24px; opacity: 0.55; transition: opacity 0.2s ease; }
+        .app-footer-social:hover img { opacity: 1; }
+
+        @media (max-width: 600px) {
+            .post-nav { grid-template-columns: 1fr; }
+            .post-nav-next { text-align: left; }
+            .featured-card { padding: 26px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+            .post-card:hover, .post-nav a:hover, .featured-card:hover { transform: none; }
+            /* Hold LANDED_FRAME rather than letting the sheet stop wherever
+               the 0.01ms override leaves it: -50% of a six-cell sheet is three
+               cells across, which is frame 4 - the extension pose. */
+            .tfig-cell img { animation: none; transform: translateX(-50%); }
+        }
+    </style>
+
+</head>
+<body>
+    <div class="navbar app-header">
+        <a href="/" class="logo">
+            <img src="/assets/Logo_Header_Banner_Smooth.webp" alt="Shot Caller Nak Muay">
+        </a>
+    </div>
+    <div class="page-wrapper">
+        <div class="container ">
+
+        <a href="/blog/index.html" class="back-link-top">&larr; All Articles</a>
+        
+    <div class="article-eyebrow">
+        <span class="category-chip" style="background: #a98bff;">App Guides</span>
+        <span class="read-time">6 min read</span>
+    </div>
+
+        
+            <h1>Film Your Rounds: Shot Caller Now Cuts You A Highlight Reel</h1>
+            
+    <div class="meta">
+        <div class="author-avatar">
+            <img src="/assets/technique/head-kick.webp" alt="Author">
+        </div>
+        <div>
+            <div>By <strong>Shotcaller Sam</strong></div>
+            <div>November 30, 2026</div>
+        </div>
+    </div>
+
+            <p>Every coach says the same thing: film yourself. You think your guard comes back after the kick. The camera knows better. The trouble is that almost nobody does it, because filming yourself means propping a phone up, hitting record, training, and then scrubbing through twenty minutes of footage to find the ten seconds worth looking at.</p>
+            <p>Shot Caller now does the boring half. Turn on <strong>Record My Session</strong>, train the way you already do, and when the last bell goes the app cuts a short <strong>highlight reel</strong> of your best work and saves it to your phone, along with the full session if you want it.</p>
+
+            <h2>Turning It On</h2>
+            <p>On the setup screen, next to the start controls, there&rsquo;s a <strong>Rec</strong> button. Tap it once and it stays on until you turn it off. The same switch lives in <strong>Session Settings</strong> under <strong>Recording</strong>, if you&rsquo;d rather set it there.</p>
+            <figure class="shot">
+                <div class="shot-pair">
+                    <img src="/assets/blog/reel-rec-button.webp" alt="The setup screen with Muay Femur selected. In the start controls at the bottom, a red Rec button with a camera icon sits to the left of the rounds, length and rest counters, above the difficulty buttons, the Session settings line and the Let's Go button." loading="lazy" width="840" height="1821">
+                    <img src="/assets/blog/reel-settings-recording.webp" alt="The Session Settings sheet. Under Stance, a Southpaw mode switch. Under Recording, Record my session is ticked, with the note The camera films you in the corner, and a highlight reel is cut at the end." loading="lazy" width="840" height="1111">
+                </div>
+                <figcaption>The Rec button on the setup screen, and the same switch in Session Settings</figcaption>
+            </figure>
+
+            <p>The first time, your phone asks for camera and microphone access. The microphone is there so the reel has the sound of the session in it: the bell, the callouts, and the bag taking the work.</p>
+            <p>Once a round starts, a small camera preview sits in a corner of the timer screen so you can check your framing. If you change your mind mid-session, the <strong>&times;</strong> on the preview turns the camera off for that session only.</p>
+
+            <h2>Setting Up The Shot</h2>
+            <p>The reel is vertical and uses the front camera, so the phone stands upright and faces you. A few things make a big difference:</p>
+            <ul>
+                <li><strong>Get your whole body in.</strong> Kicks and knees are the best part of a Muay Thai reel, and they&rsquo;re the first thing to get cut off by a phone that&rsquo;s too close. Step back until your feet are in the preview.</li>
+                <li><strong>Prop it, don&rsquo;t hold it.</strong> A shoe, a water bottle, a shelf. Anything steady. The app can tell when the phone gets moved or picked up, and it leaves those moments out, but it can&rsquo;t film what it can&rsquo;t see.</li>
+                <li><strong>Light in front of you, not behind.</strong> A window behind you turns you into a silhouette.</li>
+                <li><strong>Keep the dog out of it.</strong> Seriously. A nose over the lens was one of the first things we had to teach the app to throw away.</li>
+            </ul>
+
+            <h2>How The Reel Gets Picked</h2>
+            <p>This is the part we spent the most time on, and the part we&rsquo;re still tuning. A highlight reel is only as good as what it chooses, and &ldquo;the ten seconds after each callout&rdquo; turns out to be mostly a person standing in guard, waiting.</p>
+            <p>So the reel isn&rsquo;t built around the callouts. While you train, the app keeps a timeline of what it called, what it heard land, and where the movement was. After the session, it looks for your <strong>flurries</strong>: the stretches where you actually let your hands and feet go. A clip starts just before the first movement and runs until your guard is back, so you never see yourself waiting, and you never lose the last strike of a combination.</p>
+            <p>Every clip on the shortlist then gets one more check. The app looks at where you are in the frame and whether you finish back in your stance, and it favours the clean reps over the ones where you fell out of position. If someone walks through the shot, those moments get dropped. And filming keeps going a moment past the round&rsquo;s bell, so the last strike of a round can make the cut.</p>
+            <p>The finished reel is cut to a vertical frame that follows you, with a title card at the start (rounds, round length and the date) and an end card with how many callouts you took and how many minutes you worked. It&rsquo;s sized for a story or a reel, so there&rsquo;s nothing to crop before you post it.</p>
+            <p>Building it takes a minute or two after a full session. The completion screen shows a progress bar while it works. Keep the app open until it&rsquo;s done.</p>
+
+            <h2>Don&rsquo;t Like A Pick? Pick Your Own</h2>
+            <p>When it&rsquo;s ready, a <strong>Your reel is ready</strong> row appears on the completion screen. Tap it to watch. The player has two tabs: <strong>Reel</strong> and <strong>Full session</strong>.</p>
+            <p>If the reel chose a clip you&rsquo;d rather nobody saw, or skipped the one head kick you&rsquo;re proud of, tap <strong>Edit clips</strong>. You get every clip the app shortlisted, with what was called during it. Add the ones you want, remove the ones you don&rsquo;t, and tap <strong>Rebuild reel</strong>. The new reel is cut again from the uncut recording, so nothing loses quality, and a hand-picked reel can run longer than the automatic one. If a rebuild fails for any reason, your first reel is still saved.</p>
+            <p>The uncut recording the editor works from is kept until your next session, so do your editing before you train again.</p>
+
+            <h2>The Full Session, Uncut</h2>
+            <p>The reel is for sharing. The full session is for learning. That&rsquo;s the footage your coach means when they tell you to film yourself: every round, start to finish, with the sound.</p>
+            <p>It&rsquo;s the <strong>Also keep the full session</strong> switch under Recording in Session Settings, and it&rsquo;s on by default. The whole session is saved to your photos or gallery beside the reel. Rests are kept, pauses are cut, and a full session can run to a few hundred megabytes, so turn it off if your phone is short on space and you only want the reel.</p>
+            <p>Watching your own rounds back is uncomfortable the first time. Do it anyway. Pick one thing per session (does the right hand come home after the cross? does the teep leg come back to stance or drift?) and watch for only that.</p>
+
+            <h2>It Never Leaves Your Phone</h2>
+            <p>Everything happens on the device. The camera, the clip picking and the editing all run on your phone, and the finished videos go straight to your photo library or gallery. <strong>Nothing is uploaded to us</strong>, ever. A video only goes anywhere if you tap <strong>Share</strong> and send it yourself.</p>
+
+            <h2>Small Things Worth Knowing</h2>
+            <ul>
+                <li><strong>Stopping early.</strong> If you stop a session before you&rsquo;ve done about a round&rsquo;s work, there&rsquo;s no reel. There isn&rsquo;t enough to cut one from.</li>
+                <li><strong>Low battery.</strong> On Android, the app won&rsquo;t start filming at 15% battery or below unless the phone is charging. Recording on a dying battery is how a session ends halfway through.</li>
+                <li><strong>Phone calls.</strong> On Android, a ringing call pauses the session and the camera. Decline it and everything picks back up on its own.</li>
+            </ul>
+
+            <h2>What&rsquo;s Free And What&rsquo;s Pro</h2>
+            <p><strong>All of it is free.</strong> Record My Session, the highlight reel, picking your own clips and the full-session recording are available to everyone.</p>
+
+            <div class="verdict">
+                <h3>Film One Session This Week</h3>
+                <p>Not every session. One. Prop the phone up, tap Rec, and train a normal three rounds. Post the reel if you like it, but watch the full session either way. If you&rsquo;re looking for a session worth filming, <a href="/blog/structuring-5-round-heavy-bag-workout.html">our five-round heavy bag structure</a> gives every round a job, and the reel will show it.</p>
+            </div>
+
+            
+        
+    <div class="store-cta">
+        <h3>Train To It Tonight</h3>
+        <p>Shot Caller Nak Muay calls real Muay Thai combinations out loud while you work. Free to start &mdash; the round timer, Freestyle and Nak Muay Newb cost nothing.</p>
+        <div class="store-cta-buttons">
+            <a href="https://apps.apple.com/us/app/shot-caller-nak-muay/id6757487630?ct=record-my-session-highlight-reel&mt=8" class="store-cta-button">Download on iPhone &amp; iPad</a>
+            <a href="https://play.google.com/store/apps/details?id=com.shotcallernakmuay.app&referrer=utm_source%3Dblog%26utm_medium%3Dorganic%26utm_campaign%3Drecord-my-session-highlight-reel" class="store-cta-button store-cta-button--alt">Get it on Google Play</a>
+        </div>
+        <p class="store-cta-note">Prefer to try it in the browser first? <a href="/app">Open the web version</a>.</p>
+    </div>
+
+        
+    <div class="related-section">
+        <h3>You Might Also Like</h3>
+        <div class="related-grid">
+            
+    <a href="/blog/callouts-that-sound-like-a-corner.html" class="post-card" data-tag="App Guides">
+        <span class="category-chip" style="background: #a98bff;">App Guides</span>
+        <h2>Callouts That Sound More Like A Corner: What Changed In The Round</h2>
+        <p>Pick from jab, check, teep, block and slip to fill the gap after every combination, now landing as the combo's last strike. Plus a true singles-only warm-up round and five new switch kick combos.</p>
+        <div class="card-meta">Nov 30, 2026 &middot; 4 min read</div>
+        <span class="read-more">Read More &rarr;</span>
+    </a>
+
+    <a href="/blog/share-your-streak-southpaw-stance.html" class="post-card" data-tag="App Guides">
+        <span class="category-chip" style="background: #a98bff;">App Guides</span>
+        <h2>Show Your Streak, Pick Your Stance: Small Changes That Add Up</h2>
+        <p>Your day streak is back on the home screen and can be shared as a card, southpaw mode is now free and set from day one, and new users start on a gentler first session.</p>
+        <div class="card-meta">Nov 29, 2026 &middot; 3 min read</div>
+        <span class="read-more">Read More &rarr;</span>
+    </a>
+
+    <a href="/blog/plan-your-rounds-session-settings.html" class="post-card" data-tag="App Guides">
+        <span class="category-chip" style="background: #a98bff;">App Guides</span>
+        <h2>Give Every Round A Job: Round Structure Is Here</h2>
+        <p>Shot Caller 1.22 lets you plan a session round by round: one style per round, a warm-up round, a pace that builds, a calisthenics finisher, and a jab or a check between callouts.</p>
+        <div class="card-meta">Oct 6, 2026 &middot; 7 min read</div>
+        <span class="read-more">Read More &rarr;</span>
+    </a>
+
+        </div>
+    </div>
+
+        
+    <div class="post-nav">
+        <span></span>
+        <a href="/blog/callouts-that-sound-like-a-corner.html" class="post-nav-next"><span class="post-nav-label">Next &rarr;</span><span class="post-nav-title">Callouts That Sound More Like A Corner: What Changed In The Round</span></a>
+    </div>
+
+        <a href="/blog/index.html" class="back-link">&larr; Back to all posts</a>
+        
+        </div>
+    </div>
+    <footer class="app-footer">
+        <div class="app-footer-content">
+            <a href="/">
+                <img src="/assets/logo_icon.webp" alt="Logo" class="app-footer-logo">
+            </a>
+            <a href="/app" class="app-footer-link">Open the app</a>
+            <a href="/privacy-policy.html" class="app-footer-link">Privacy</a>
+            <a href="/terms.html" class="app-footer-link">Terms</a>
+            <a href="https://www.instagram.com/nakmuayshotcaller?igsh=dTh6cXE4YnZmNDc4" target="_blank" rel="noopener noreferrer" class="app-footer-social" aria-label="Instagram">
+                <img src="/assets/icon.instagram.webp" alt="Instagram">
+            </a>
+        </div>
+    </footer>
+</body>
+</html>
+
+    

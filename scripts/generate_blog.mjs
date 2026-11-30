@@ -1141,6 +1141,196 @@ const renderRelated = (related) => related.length === 0 ? '' : `
 
 const posts = [
     {
+        filename: 'record-my-session-highlight-reel.html',
+        title: 'Film Your Rounds: Shot Caller Now Cuts You A Highlight Reel',
+        desc: 'Record My Session films your workout from the corner of the screen, then cuts a short vertical highlight reel of your best work. Free for everyone, and the video never leaves your phone.',
+        date: 'Nov 30, 2026',
+        tag: 'App Guides',
+        content: `
+            <h1>Film Your Rounds: Shot Caller Now Cuts You A Highlight Reel</h1>
+            ${renderMeta('Shotcaller Sam', 'November 30, 2026')}
+            <p>Every coach says the same thing: film yourself. You think your guard comes back after the kick. The camera knows better. The trouble is that almost nobody does it, because filming yourself means propping a phone up, hitting record, training, and then scrubbing through twenty minutes of footage to find the ten seconds worth looking at.</p>
+            <p>Shot Caller now does the boring half. Turn on <strong>Record My Session</strong>, train the way you already do, and when the last bell goes the app cuts a short <strong>highlight reel</strong> of your best work and saves it to your phone, along with the full session if you want it.</p>
+
+            <h2>Turning It On</h2>
+            <p>On the setup screen, next to the start controls, there&rsquo;s a <strong>Rec</strong> button. Tap it once and it stays on until you turn it off. The same switch lives in <strong>Session Settings</strong> under <strong>Recording</strong>, if you&rsquo;d rather set it there.</p>
+            <figure class="shot">
+                <div class="shot-pair">
+                    <img src="/assets/blog/reel-rec-button.webp" alt="The setup screen with Muay Femur selected. In the start controls at the bottom, a red Rec button with a camera icon sits to the left of the rounds, length and rest counters, above the difficulty buttons, the Session settings line and the Let's Go button." loading="lazy" width="840" height="1821">
+                    <img src="/assets/blog/reel-settings-recording.webp" alt="The Session Settings sheet. Under Stance, a Southpaw mode switch. Under Recording, Record my session is ticked, with the note The camera films you in the corner, and a highlight reel is cut at the end." loading="lazy" width="840" height="1111">
+                </div>
+                <figcaption>The Rec button on the setup screen, and the same switch in Session Settings</figcaption>
+            </figure>
+
+            <p>The first time, your phone asks for camera and microphone access. The microphone is there so the reel has the sound of the session in it: the bell, the callouts, and the bag taking the work.</p>
+            <p>Once a round starts, a small camera preview sits in a corner of the timer screen so you can check your framing. If you change your mind mid-session, the <strong>&times;</strong> on the preview turns the camera off for that session only.</p>
+
+            <h2>Setting Up The Shot</h2>
+            <p>The reel is vertical and uses the front camera, so the phone stands upright and faces you. A few things make a big difference:</p>
+            <ul>
+                <li><strong>Get your whole body in.</strong> Kicks and knees are the best part of a Muay Thai reel, and they&rsquo;re the first thing to get cut off by a phone that&rsquo;s too close. Step back until your feet are in the preview.</li>
+                <li><strong>Prop it, don&rsquo;t hold it.</strong> A shoe, a water bottle, a shelf. Anything steady. The app can tell when the phone gets moved or picked up, and it leaves those moments out, but it can&rsquo;t film what it can&rsquo;t see.</li>
+                <li><strong>Light in front of you, not behind.</strong> A window behind you turns you into a silhouette.</li>
+                <li><strong>Keep the dog out of it.</strong> Seriously. A nose over the lens was one of the first things we had to teach the app to throw away.</li>
+            </ul>
+
+            <h2>How The Reel Gets Picked</h2>
+            <p>This is the part we spent the most time on, and the part we&rsquo;re still tuning. A highlight reel is only as good as what it chooses, and &ldquo;the ten seconds after each callout&rdquo; turns out to be mostly a person standing in guard, waiting.</p>
+            <p>So the reel isn&rsquo;t built around the callouts. While you train, the app keeps a timeline of what it called, what it heard land, and where the movement was. After the session, it looks for your <strong>flurries</strong>: the stretches where you actually let your hands and feet go. A clip starts just before the first movement and runs until your guard is back, so you never see yourself waiting, and you never lose the last strike of a combination.</p>
+            <p>Every clip on the shortlist then gets one more check. The app looks at where you are in the frame and whether you finish back in your stance, and it favours the clean reps over the ones where you fell out of position. If someone walks through the shot, those moments get dropped. And filming keeps going a moment past the round&rsquo;s bell, so the last strike of a round can make the cut.</p>
+            <p>The finished reel is cut to a vertical frame that follows you, with a title card at the start (rounds, round length and the date) and an end card with how many callouts you took and how many minutes you worked. It&rsquo;s sized for a story or a reel, so there&rsquo;s nothing to crop before you post it.</p>
+            <p>Building it takes a minute or two after a full session. The completion screen shows a progress bar while it works. Keep the app open until it&rsquo;s done.</p>
+
+            <h2>Don&rsquo;t Like A Pick? Pick Your Own</h2>
+            <p>When it&rsquo;s ready, a <strong>Your reel is ready</strong> row appears on the completion screen. Tap it to watch. The player has two tabs: <strong>Reel</strong> and <strong>Full session</strong>.</p>
+            <p>If the reel chose a clip you&rsquo;d rather nobody saw, or skipped the one head kick you&rsquo;re proud of, tap <strong>Edit clips</strong>. You get every clip the app shortlisted, with what was called during it. Add the ones you want, remove the ones you don&rsquo;t, and tap <strong>Rebuild reel</strong>. The new reel is cut again from the uncut recording, so nothing loses quality, and a hand-picked reel can run longer than the automatic one. If a rebuild fails for any reason, your first reel is still saved.</p>
+            <p>The uncut recording the editor works from is kept until your next session, so do your editing before you train again.</p>
+
+            <h2>The Full Session, Uncut</h2>
+            <p>The reel is for sharing. The full session is for learning. That&rsquo;s the footage your coach means when they tell you to film yourself: every round, start to finish, with the sound.</p>
+            <p>It&rsquo;s the <strong>Also keep the full session</strong> switch under Recording in Session Settings, and it&rsquo;s on by default. The whole session is saved to your photos or gallery beside the reel. Rests are kept, pauses are cut, and a full session can run to a few hundred megabytes, so turn it off if your phone is short on space and you only want the reel.</p>
+            <p>Watching your own rounds back is uncomfortable the first time. Do it anyway. Pick one thing per session (does the right hand come home after the cross? does the teep leg come back to stance or drift?) and watch for only that.</p>
+
+            <h2>It Never Leaves Your Phone</h2>
+            <p>Everything happens on the device. The camera, the clip picking and the editing all run on your phone, and the finished videos go straight to your photo library or gallery. <strong>Nothing is uploaded to us</strong>, ever. A video only goes anywhere if you tap <strong>Share</strong> and send it yourself.</p>
+
+            <h2>Small Things Worth Knowing</h2>
+            <ul>
+                <li><strong>Stopping early.</strong> If you stop a session before you&rsquo;ve done about a round&rsquo;s work, there&rsquo;s no reel. There isn&rsquo;t enough to cut one from.</li>
+                <li><strong>Low battery.</strong> On Android, the app won&rsquo;t start filming at 15% battery or below unless the phone is charging. Recording on a dying battery is how a session ends halfway through.</li>
+                <li><strong>Phone calls.</strong> On Android, a ringing call pauses the session and the camera. Decline it and everything picks back up on its own.</li>
+            </ul>
+
+            <h2>What&rsquo;s Free And What&rsquo;s Pro</h2>
+            <p><strong>All of it is free.</strong> Record My Session, the highlight reel, picking your own clips and the full-session recording are available to everyone.</p>
+
+            <div class="verdict">
+                <h3>Film One Session This Week</h3>
+                <p>Not every session. One. Prop the phone up, tap Rec, and train a normal three rounds. Post the reel if you like it, but watch the full session either way. If you&rsquo;re looking for a session worth filming, <a href="/blog/structuring-5-round-heavy-bag-workout.html">our five-round heavy bag structure</a> gives every round a job, and the reel will show it.</p>
+            </div>
+
+            <a href="/blog/index.html" class="back-link">&larr; Back to all posts</a>
+        `
+    },
+    {
+        filename: 'callouts-that-sound-like-a-corner.html',
+        title: 'Callouts That Sound More Like A Corner: What Changed In The Round',
+        desc: 'Pick from jab, check, teep, block and slip to fill the gap after every combination, now landing as the combo\'s last strike. Plus a true singles-only warm-up round and five new switch kick combos.',
+        date: 'Nov 30, 2026',
+        tag: 'App Guides',
+        content: `
+            <h1>Callouts That Sound More Like A Corner: What Changed In The Round</h1>
+            ${renderMeta('Shotcaller Sam', 'November 30, 2026')}
+            <p>Most of what&rsquo;s changed in Shot Caller over the last couple of months you&rsquo;ll never see. You&rsquo;ll hear it. The goal hasn&rsquo;t changed since day one: the voice in your ear should sound like someone standing at the other end of the bag, not a metronome reading a list. Here&rsquo;s what&rsquo;s different in the round, and why.</p>
+
+            <h2>More Than A Jab Between Callouts</h2>
+            <p>When we added <a href="/blog/plan-your-rounds-session-settings.html">round structure</a>, the most-used new setting was <strong>Between callouts</strong>: a jab or a check thrown in after each combination, so you stay busy instead of standing in guard waiting for the next instruction.</p>
+            <p>It used to be one choice from a short list. It&rsquo;s now a set of switches: <strong>Jab, Check, Teep, Block</strong> and <strong>Slip</strong>. Turn on any of them, and after each combination one of the ones you picked is called at random.</p>
+            <ul>
+                <li><strong>Jab</strong> and <strong>Teep</strong> are for keeping your range and your opponent honest.</li>
+                <li><strong>Check</strong> and <strong>Block</strong> are for the habit everybody loses when they get tired: answering the kick that comes back.</li>
+                <li><strong>Slip</strong> is for the boxers, and for anyone whose head stays on the centre line after the cross.</li>
+            </ul>
+            <figure class="shot">
+                <img src="/assets/blog/between-callouts-settings.webp" alt="The Session Settings sheet. Under Callouts, Round 1 calls single techniques only is ticked. Under Between callouts, five buttons read Jab, Check, Teep, Block and Slip, with Check and Slip selected, and the note Check or slip, one at random, is called after every combination." loading="lazy" width="840" height="1140">
+                <figcaption>Pick as many as you like; one is called at random after each combination</figcaption>
+            </figure>
+
+            <p>If you had Jab, Check or Jab/Check set before, your setting carried over.</p>
+
+            <h2>It Follows The Combinations, Not The Singles</h2>
+            <p>The first version called the extra technique after <em>every</em> callout, single shots included. Most styles are about half singles, so with it switched on, three calls in four were single strikes and the combinations got buried. Muay Khao, for example, dropped from 38% combinations to 19%.</p>
+            <p>Now it only follows a combination. That&rsquo;s where it belongs anyway: the reset after a combination is the moment you&rsquo;re trying to drill.</p>
+
+            <h2>Now It Lands As The Combo&rsquo;s Last Strike</h2>
+            <p>This is the newest change, in <strong>Shot Caller 1.28.4</strong>. Until now the between-callout was spoken after the combination&rsquo;s full rest, and then given a rest of its own. Two problems: it sounded like the start of the <em>next</em> combination, and it made every round feel slower.</p>
+            <p>It now comes a short beat after the combination, as if it were the last strike of it: &ldquo;1, 2, right kick&hellip; <em>check</em>.&rdquo; The rest you would have had comes after it, not before. So it builds the habit it&rsquo;s meant to build (finish every exchange on a defensive reset) and <strong>it adds no rest to the round</strong>. Your callouts come at the same pace they did with the setting off.</p>
+
+            <h2>No More Long Pause After A Single Word</h2>
+            <p>Text-to-speech voices trail on a little after they finish speaking, and the app used to count that silence as part of the callout. Long combinations didn&rsquo;t notice. A one-word callout like &ldquo;Teep&rdquo; did: it was earning over two seconds of extra wait. That gap is gone. Single techniques now come at the pace your difficulty setting asks for.</p>
+
+            <h2>The Warm-Up Round Is Singles Only. Really.</h2>
+            <p>The warm-up round (Session Settings, <strong>Round 1 calls single techniques only</strong>) had a hole in it. Some styles, like <strong>Two-Piece Combos</strong>, are combinations only. Blend one of those with other styles, and its share of the first round came out as combinations. With seven styles picked, nearly a third of a &ldquo;singles only&rdquo; round was combos.</p>
+            <p>Now a combo-only style sits the warm-up round out and joins from round two. If none of the styles you picked has singles at all, round one borrows the basics from Nak Muay Newb, so the round is always singles, and never silent.</p>
+
+            <h2>Five New Combos That Open On A Switch Kick</h2>
+            <p>The switch kick is one of the most useful weapons in Muay Thai, and it was badly under-called. Five styles each get a new combination that opens with one:</p>
+            <ul>
+                <li><strong>Muay Tae:</strong> Switch Kick, Right High Kick</li>
+                <li><strong>Muay Femur:</strong> Switch Kick, Lean Back, Right Kick</li>
+                <li><strong>Meat &amp; Potatoes:</strong> Switch Kick, 1 2, Right Kick</li>
+                <li><strong>Two-Piece Combos:</strong> Switch Kick, 2</li>
+                <li><strong>Buakaws Corner:</strong> Switch Kick, Clinch, Double Knees</li>
+            </ul>
+            <p>If you&rsquo;ve never edited those styles, the new combos arrive with the update. If you have customised one, it&rsquo;s yours, and we leave it exactly as you made it. You can add any of these by hand in the <a href="/blog/building-custom-combinations.html">Technique Manager</a>.</p>
+
+            <h2>What&rsquo;s Free And What&rsquo;s Pro</h2>
+            <p><strong>Between callouts</strong> and the <strong>warm-up round</strong> are part of round structure, which is Pro. The timing fixes (no pause after single words, the combinations-only rule) apply to everyone, and the new switch kick combos come with each style for anyone who has it.</p>
+
+            <div class="verdict">
+                <h3>Try This Tonight</h3>
+                <p>Pick Muay Femur, turn on the warm-up round, and set Between callouts to <strong>Check</strong> and <strong>Slip</strong>. Three rounds. Every combination ends on a defensive reset, and when the switch kick, lean back, right kick comes up, you&rsquo;ll know exactly why it&rsquo;s in there. If defence is the habit you keep skipping, <a href="/blog/shadow-boxing-defense-drills.html">our guide to drilling checks and parries solo</a> goes further.</p>
+            </div>
+
+            <a href="/blog/index.html" class="back-link">&larr; Back to all posts</a>
+        `
+    },
+    {
+        filename: 'share-your-streak-southpaw-stance.html',
+        title: 'Show Your Streak, Pick Your Stance: Small Changes That Add Up',
+        desc: 'Your day streak is back on the home screen and can be shared as a card, southpaw mode is now free and set from day one, and new users start on a gentler first session.',
+        date: 'Nov 29, 2026',
+        tag: 'App Guides',
+        content: `
+            <h1>Show Your Streak, Pick Your Stance: Small Changes That Add Up</h1>
+            ${renderMeta('Shotcaller Sam', 'November 29, 2026')}
+            <p>Not every update is a headline feature. Some of the changes we&rsquo;re happiest with this autumn are small ones, about showing up and starting right. Here they are in one place.</p>
+
+            <h2>Your Streak Is Back Where You Can See It</h2>
+            <p>When we cleaned up the home screen, the streak moved into the app menu, and it turned out almost nobody saw it there. A streak you can&rsquo;t see isn&rsquo;t doing its job.</p>
+            <p>So on the home screen, the menu button now carries a small badge: a flame and your day count. It&rsquo;s news, not decoration. Open the menu and the badge clears; it comes back the next time your streak changes. Train today, see the number go up tomorrow.</p>
+
+            <figure class="shot">
+                <img src="/assets/blog/streak-badge-home.webp" alt="The top of the home screen. Next to the Timer Only and Freestyle buttons, the pink menu button carries a small dark badge with a flame and the number 5." loading="lazy" width="840" height="869">
+                <figcaption>A five-day streak, on the menu button</figcaption>
+            </figure>
+            <p>While we were in there we fixed a bug that some of you will have noticed: with exactly one training day ever logged, the app showed a one-day streak forever, however long ago that day was. A streak now has to include today or yesterday, like it always should have.</p>
+
+            <h2>Share Your Streak</h2>
+            <p>On <strong>Workout Logs</strong>, the <strong>Day streak</strong> number is now tappable. It opens a card you can share or save: your streak in big numbers, &ldquo;Days straight&rdquo; underneath, and a line against your best streak.</p>
+            <p>The card reads <strong>&ldquo;Show up. Repeat.&rdquo;</strong> That&rsquo;s the whole idea. A streak isn&rsquo;t a challenge for anyone else to match. It&rsquo;s a record of you turning up when you didn&rsquo;t feel like it. <strong>Share your streak</strong> opens your phone&rsquo;s share sheet; <strong>Save image</strong> puts the card in your photos.</p>
+
+            <figure class="shot">
+                <img src="/assets/blog/streak-share-card.webp" alt="The streak card. Training Streak, a large 5, Days Straight in pink, Longest: 8 days, a gradient band reading Show up. Repeat., and the address shotcallermuaythai.app. Below it, a Share your streak button, and Save image and Close." loading="lazy" width="840" height="1211">
+                <figcaption>Tap Day streak on Workout Logs to get the card</figcaption>
+            </figure>
+            <p>A tip if you post it: Instagram and Facebook drop the caption that comes with a shared image, so the card carries the app&rsquo;s web address on it. For the full story on why streaks and charms help, see <a href="/blog/gamifying-the-grind-workout-logs.html">our post on gamifying the grind</a>.</p>
+
+            <h2>Southpaw Mode Is Free, And Set From Day One</h2>
+            <p>The first-run setup now asks one more question: <strong>which stance do you train in?</strong> Pick southpaw and every callout swaps left and right from your very first round, so the kick called for your rear leg is your left one.</p>
+            <figure class="shot">
+                <img src="/assets/blog/onboarding-stance.webp" alt="The first-run setup step titled What should we call you?, with a name field, and below it Which stance do you train in?, with two choices: Orthodox, left foot forward, and Southpaw, right foot forward, and the note Southpaw swaps left and right in every callout. Change it any time in Session Settings." loading="lazy" width="840" height="1821">
+                <figcaption>One question during setup, and every callout is the right way round</figcaption>
+            </figure>
+
+            <p>Southpaw mode used to be a Pro setting. That never made sense: being left-handed isn&rsquo;t an upgrade. It&rsquo;s now free for everyone, in its own <strong>Stance</strong> section of Session Settings, where you can change it any time. If you&rsquo;re a lefty, <a href="/blog/southpaw-muay-thai-training-guide.html">our southpaw training guide</a> covers the adjustments that matter most.</p>
+
+            <h2>A Gentler First Session</h2>
+            <p>New installs now start on <strong>three rounds of two minutes</strong> instead of five of three. Fifteen minutes of work on your first day is a lot to ask of someone who has never thrown a teep. And the last step of the first-run setup now leads with <strong>Start Level 1</strong>, which is free, and drops you straight into the first lesson of the <a href="/blog/learn-module-guided-path-technique-library.html">Start Here path</a>.</p>
+            <p>If you&rsquo;ve been using the app for a while, nothing changes for you. Your saved settings stay as they are.</p>
+
+            <h2>And A Way To Say Thanks</h2>
+            <p>There&rsquo;s a new <strong>Rate Shot Caller</strong> row in the app menu. Shot Caller is built by a very small team, and a rating in the App Store or Google Play does more for us than almost anything else. After you&rsquo;ve finished a few full workouts, the app may ask, never more than twice. It never interrupts a round, and once you&rsquo;ve rated it from the menu it won&rsquo;t ask again.</p>
+
+            <div class="verdict">
+                <h3>Day One Counts</h3>
+                <p>If your streak is at zero, today is a good day to fix that. Three rounds is enough. Show up. Repeat.</p>
+            </div>
+
+            <a href="/blog/index.html" class="back-link">&larr; Back to all posts</a>
+        `
+    },
+    {
         filename: 'plan-your-rounds-session-settings.html',
         title: 'Give Every Round A Job: Round Structure Is Here',
         desc: 'Shot Caller 1.22 lets you plan a session round by round: one style per round, a warm-up round, a pace that builds, a calisthenics finisher, and a jab or a check between callouts.',
