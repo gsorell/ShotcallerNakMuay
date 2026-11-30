@@ -230,6 +230,7 @@ export const INITIAL_TECHNIQUES: Record<
       "1 1 2, Low Kick",
       "3 2, Low Kick",
       "1 2, Right Kick, Left Kick",
+      "Switch Kick, Right High Kick",
     ],
   },
 
@@ -292,6 +293,7 @@ export const INITIAL_TECHNIQUES: Record<
       "Oley Left, Head Kick",
       "Parry, 2 3, Right Teep",
       "1, Lean Back, 2, Low Kick",
+      "Switch Kick, Lean Back, Right Kick",
     ],
   },
 
@@ -423,6 +425,7 @@ export const INITIAL_TECHNIQUES: Record<
       "Left Teep, Right Kick",
       "Left Teep, Switch Kick",
       "Right Kick, 2",
+      "Switch Kick, 2",
     ],
     // NOTE: added empty 'singles' to satisfy the required type; emphasis remains combos-focused
   },
@@ -488,6 +491,7 @@ export const INITIAL_TECHNIQUES: Record<
       "Right Kick, 3 2, Left Body Kick",
       "Left Teep, 2 3, Right Low Kick",
       "1 3 2, Left Body Kick",
+      "Switch Kick, 1 2, Right Kick",
     ],
   },
   buakaw: {
@@ -517,6 +521,7 @@ export const INITIAL_TECHNIQUES: Record<
       "Clinch Break, Elbow, Left Kick",
       "Switch Kick Switch Kick Switch Kick",
       "Catch Kick, Clinch, Knee",
+      "Switch Kick, Clinch, Double Knees",
     ],
   },
   low_kick_legends: {

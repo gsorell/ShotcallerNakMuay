@@ -12,7 +12,9 @@ import { normalizeKey } from "@/utils/techniqueUtils";
 // The bump is what carries a shipped-content change to existing installs:
 // untouched groups take the new copy, customised ones keep the user's version
 // (and the old string still resolves to its lesson — see techniqueLibrary).
-const TECHNIQUES_VERSION = "v39";
+// v40 — a combo that opens on a Switch Kick added to Tae, Femur, Meat &
+// Potatoes, Two Piece and Buakaw.
+const TECHNIQUES_VERSION = "v40";
 
 type GroupMap = Record<string, any>;
 
