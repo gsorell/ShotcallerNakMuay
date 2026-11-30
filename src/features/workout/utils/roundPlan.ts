@@ -303,6 +303,9 @@ export interface RoundPool {
 
 const only = (key: string) => ({ [key]: true }) as Record<string, boolean>;
 
+/** Whose singles a warm-up borrows when none of the round's styles has any. */
+const WARMUP_FALLBACK_STYLE = "newb";
+
 export function calisthenicsPool(
   techniques: TechniquesShape,
   techniqueIndex: Record<string, string>
@@ -340,27 +343,45 @@ export function buildRoundPool(
     };
   }
 
-  const poolOf = (key: string): TechniqueWithStyle[] => {
-    if (round.content === "singles") {
-      const singles = generateTechniquePool(
-        techniques,
-        only(key) as never,
-        false,
-        techniqueIndex,
-        { only: "singles" }
-      );
-      // A style made only of combinations still gets its round.
-      if (singles.length) return singles;
-    }
-    return generateTechniquePool(
-      techniques,
-      only(key) as never,
-      false,
-      techniqueIndex
-    );
-  };
+  const fullPoolOf = (key: string): TechniqueWithStyle[] =>
+    generateTechniquePool(techniques, only(key) as never, false, techniqueIndex);
 
-  const lanes = round.styles.map(poolOf).filter((lane) => lane.length > 0);
+  let lanes: TechniqueWithStyle[][];
+  if (round.content === "singles") {
+    const singleLanes = round.styles
+      .map((key) =>
+        generateTechniquePool(
+          techniques,
+          only(key) as never,
+          false,
+          techniqueIndex,
+          { only: "singles" }
+        )
+      )
+      .filter((lane) => lane.length > 0);
+    // A style made only of combinations sits the warm-up out when another
+    // style in the round has singles to call: giving it an equal share would
+    // put its combinations back into a singles-only round. When no style in
+    // the round has singles, the warm-up borrows Nak Muay Newb's. Only if
+    // Newb has none either (emptied in the editor) does the round fall back
+    // to the full pools rather than calling nothing.
+    const newbSingles = singleLanes.length
+      ? []
+      : generateTechniquePool(
+          techniques,
+          only(WARMUP_FALLBACK_STYLE) as never,
+          false,
+          techniqueIndex,
+          { only: "singles" }
+        );
+    lanes = singleLanes.length
+      ? singleLanes
+      : newbSingles.length
+      ? [newbSingles]
+      : round.styles.map(fullPoolOf).filter((lane) => lane.length > 0);
+  } else {
+    lanes = round.styles.map(fullPoolOf).filter((lane) => lane.length > 0);
+  }
   const cal = sprinkled ? calisthenicsPool(techniques, techniqueIndex) : [];
   if (lanes.length === 0) return { flat: cal, shares: null };
 

@@ -301,13 +301,46 @@ describe("building a round's pool", () => {
     ]);
   });
 
-  it("still gives a combinations-only style its warm-up round", () => {
+  it("borrows Newb's singles when no style in a warm-up has any", () => {
+    const withNewb = {
+      ...groups,
+      newb: { label: "newb", singles: ["N1", "N2"], combos: ["N3"] },
+    };
+    const built = buildRoundPool(
+      withNewb,
+      { styles: ["combosOnly"], content: "singles", calisthenics: "none", paceFactor: 1 },
+      { ...index, newb: "newb" }
+    );
+    expect(built.flat.map((t) => t.text)).toEqual(["N1", "N2"]);
+  });
+
+  it("falls back to a combinations-only style's combos when Newb has no singles", () => {
     const built = buildRoundPool(
       groups,
       { styles: ["combosOnly"], content: "singles", calisthenics: "none", paceFactor: 1 },
       index
     );
     expect(built.flat.map((t) => t.text)).toEqual(["C1", "C2"]);
+  });
+
+  it("leaves a combinations-only style out of a blended warm-up", () => {
+    const built = buildRoundPool(
+      groups,
+      {
+        styles: ["big", "combosOnly"],
+        content: "singles",
+        calisthenics: "none",
+        paceFactor: 1,
+      },
+      index
+    );
+    const texts = built.flat.map((t) => t.text);
+    expect(texts).not.toContain("C1");
+    expect(texts).not.toContain("C2");
+    expect(built.flat.some((t) => t.combo)).toBe(false);
+    expect(
+      (built.shares ?? []).flatMap((s) => s.entries).some((t) => t.combo)
+    ).toBe(false);
   });
 
   it("calls nothing but calisthenics in a calisthenics round", () => {
