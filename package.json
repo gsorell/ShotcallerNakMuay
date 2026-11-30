@@ -1,6 +1,6 @@
 {
   "name": "shotcaller-nak-muay",
-  "version": "1.28.3",
+  "version": "1.28.4",
   "type": "module",
   "scripts": {
     "dev": "vite dev",
