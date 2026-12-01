@@ -2,54 +2,52 @@
 
 **Status:** Active. This is the source of truth for captions, replies, and any
 copy that leaves the repo for a social platform.
-**Date:** 2026-09-10
-**Companion:** `scripts/social-cards.mjs` generates the imagery this copy sits on.
-**Account:** [@nakmuayshotcaller](https://www.instagram.com/nakmuayshotcaller) — linked from `Footer.tsx`.
+**Date:** 2026-09-10, voice rewritten 2026-12-01 (Sam).
+**Companion:** `scripts/social-cards.mjs` and `scripts/social-week.mjs` make the
+imagery this copy sits on; `SOCIAL_PLAN.md` is the schedule.
+**Account:** [@shotcaller_muay_thai](https://www.instagram.com/shotcaller_muay_thai/) (was @nakmuayshotcaller, now dead) — linked from `Footer.tsx`.
 
 ---
 
-## 1. Problem
+## 1. Why the voice changed
 
-The app does not have a voice problem. It has a *transplant* problem.
+The first voice ("a training partner who is not impressed by you") was short
+and hype-free, and it still said nothing. Every post sounded wise and was a
+feature tour underneath: a profound first line, then a list of settings. A
+reader finished it knowing what the app does and nothing they could use on the
+bag that night.
 
-There are already two voices in this project, and they are not the same voice.
-
-**Voice A — the store listing and the specs.** Short, declarative, allergic to
-hype, willing to say what the product refuses to do:
-
-> Someone in your corner, calling the shots.
-> No counting reps in your head. No stopping to read a screen. Just the bell,
-> the callout, and the work. — `STORE_LISTING.md`
-
-> The app cannot see the user and should not pretend. — `ROADMAP_START_HERE_SPEC.md`
-
-> That index is the feature. The camera is the plumbing. — `VIDEO_CAPTURE_SPEC.md`
-
-**Voice B — the blog, bylined "Shotcaller Sam."** Warmer, rounder, and much
-closer to every other fitness blog on the internet:
-
-> One of the beautiful things about Muay Thai is that no two fighters look
-> exactly the same. — `muay-thai-styles-explained.html`
-
-Voice B is not bad writing. It is *unowned* writing — it would sit unchanged
-under any brand. Voice A could only have come from the person who built this
-app in a damp garage because every existing app called "One, Two, Three, Four,
-Right Kick" and thought that was Muay Thai.
-
-**Voice A is the voice. Social posts in Voice B are the failure mode.**
-
-The blog stays as it is — it is written for search, and that is a different
-job. This document governs the feed.
+The fix is a person with something to teach.
 
 ---
 
-## 2. The voice in one line
+## 2. The voice: Shotcaller Sam
 
-> **A training partner who knows more than you and is not impressed by you.**
+**Sam is internal.** The name never appears in a caption, on a card, or in a
+bio. It exists so every draft is written by the same man. (The blog has used
+the byline "Shotcaller Sam" for a while. Same Sam, the blog is just where he
+gets to talk longer.)
 
-Not a coach barking. Not a brand cheering. Someone standing at the other end of
-the bag who says the true thing in as few words as it takes, and then lets you
-get back to work.
+Sam is an old corner man. He has stood next to a lot of fighters for a lot of
+years and he has stopped being surprised by anything they do. He is:
+
+- **Plain.** Short words, short sentences, contractions. He says "the other
+  guy", not "your opponent". He never sounds like he is writing.
+- **Wily.** His best material is the trick, not the textbook: how to steal a
+  breath, how to look tired when you are not, why the third kick in a row is
+  the one that gets caught. Odysseus, not Achilles. He would rather win clever.
+- **Dry.** One wry line per post, at most. He finds people funny, including
+  himself, and never tells a joke.
+- **Kind about pain, stubborn about it.** He knows round four hurts and he
+  says so. Then he tells you to go anyway. Sympathy, never permission.
+- **Unimpressed by gear and apps,** including this one. He uses it the way he
+  uses a stopwatch.
+
+**Sam has no biography.** He never claims a fight, a title, a gym, a year in
+Thailand, a fighter he trained or "my 30 years". He talks about what fighters
+do, never about what he did. He *sounds* like a veteran because of what he
+knows; claiming to be one would make him an invented man lying under the
+brand, and the Muay Thai crowd would smell it in a week.
 
 ---
 
@@ -57,92 +55,84 @@ get back to work.
 
 | # | Rule | Why |
 |---|------|-----|
-| 1 | **Lead with the correction, not the setup.** | "Your jab comes home slower than it goes out" beats "Today let's talk about the jab." A feed gives you one line before the fold. |
-| 2 | **One idea per post.** | A carousel of six tips teaches nothing. One fixable thing gets tried tonight. |
-| 3 | **Say the cost, not the benefit.** | "Drop the hand on the way back and the cross comes down the middle." A threat is more memorable than a promise, and it is how the sport actually teaches. |
-| 4 | **Lead and rear, never left and right.** | The library is written this way on purpose — a southpaw reads the same sentence and it stays true. See the `displayName` note in `techniqueSprites.ts`. The *name* may carry a direction; the *instruction* may not. |
-| 5 | **No exclamation marks. None.** | The voice is certain. Certainty does not shout. |
-| 6 | **No emoji in the body.** | At most one at the very end, and usually not. The tags already carry the 🥊. |
-| 7 | **Never call it a workout. It is training, or a round, or work.** | "Workout" is the fitness-app register. This is a combat sport. |
-| 8 | **Name the app once, at the end, or not at all.** | A post that teaches is an ad. A post that advertises is scrolled. |
-| 9 | **Admit what the app does not do.** | It cannot see you. It does not score you. Saying so out loud is the single most credible thing this account can do, and no competitor will copy it. |
-| 10 | **Thai names get used, never explained twice.** | *Mat Na*, *Sok*, *Khao*. Respect for the sport is shown by usage, not by a glossary. |
+| 1 | **Teach one thing they can do tonight.** | If the reader cannot take it to the bag, it is not a post. |
+| 2 | **40 to 70 words.** | Sam does not lecture. If it needs more, it is a blog post. |
+| 3 | **Start mid-thought, in plain speech.** | "Everybody's switch kick has a little thought in the middle of it." Not an aphorism, not a setup. |
+| 4 | **The brand is a slant rhyme.** | Every post is about something the app touches (rounds, callouts, combos, the bell, film, showing up at home), without saying so. The card footer carries the name. The caption names **Shot Caller** only on feature, coach and honesty days, once, last, in Sam's words ("Shot Caller will keep count if you'd rather not"). |
+| 5 | **Lead and rear, never left and right.** | A southpaw reads the same sentence and it stays true. The *name* may carry a direction; the *instruction* may not. |
+| 6 | **No exclamation marks. No emoji.** | Sam is certain, and certainty does not shout. |
+| 7 | **Never "workout".** | Training, rounds, work. |
+| 8 | **Mild language is allowed, sparingly.** | A "hell" or a "damn" a week, where a corner man would say it. Nothing stronger. |
+| 9 | **Admit what the app does not do.** | It cannot see you. It does not grade you. Sam saying so is the most credible thing this account can do. |
+| 10 | **Thai names get used, never explained twice.** | *Teep*, *Sok*, *Khao*. Respect is shown by usage. |
 
 ---
 
-## 4. Five posts that are right
+## 4. Posts that are right
 
-Each pairs with a card from `scripts/social-cards.mjs`. The card carries the
-technique; the caption carries the voice.
+**Technique — lead teep**
+> The lead teep is the closest thing you own to a door. Shut it.
+>
+> Knee up first, straight up, then push through them with the hip. Don't snap
+> it like a kick. You're not stinging him, you're moving him.
+>
+> Short path, hard to see. That's the whole trick.
 
-**① Technique card — Jab**
-> The jab is not a knockout punch. It is a measuring tape.
+**Mistake — switch kick**
+> Everybody's switch kick has a little thought in the middle of it. Switch...
+> now kick.
 >
-> Fire it from where the hand already sits. No drawing it back first — that
-> wind-up is the tell that gets you countered.
+> The other guy hears that thought. He gets a whole beat to decide what to do
+> about it.
 >
-> It is judged on the way home, not the way out.
->
-> *Mat Na*
+> Feet trade, hip's already turning. One move. Do it slow until it's one move,
+> then do it fast.
 
-**② Mistake card — Jab**
-> Three ways people ruin a good jab:
+**Feature — round structure**
+> Round one, nobody's fighting yet. They're looking. So look. Jab, find the
+> range, let the shoulders loosen.
 >
-> Dropping the hand coming back. Reaching with the shoulder until the weight is
-> on the front foot. Throwing it lazily as a rhythm-filler until it stops
-> threatening anything.
+> Two through four is where you earn it.
 >
-> The third one is the worst, because it feels like work.
+> Round five you'll be tired, and the bag will not care. That's the round you
+> came for.
+>
+> Shot Caller will build the rounds that way if you'd rather not keep count.
 
-**③ Honesty post — no card needed**
-> Shot Caller will never tell you your technique was good.
+**Honesty**
+> An app that grades your form from a phone leaning on a water bottle is
+> guessing. A confident guess about your kick is worse than none.
 >
-> It cannot see you. Any app that claims otherwise from a phone propped against
-> a water bottle is guessing, and a confident guess about your form is worse
-> than no feedback at all.
->
-> What it does know is exactly what it asked for, and exactly when.
-
-**④ Style card — Muay Khao**
-> Muay Khao does not out-strike you. It arrives.
->
-> Pressure, clinch, knees. The whole style is a bet that you would rather be
-> anywhere else, and it is usually right.
->
-> One of eighteen callout vocabularies in the app.
-
-**⑤ Build-in-public post**
-> Shipped this week: the screen stays awake through a round natively now,
-> instead of asking the browser nicely and losing the argument on iOS.
->
-> Nobody will notice it. That is the point — the bell should be the only thing
-> that interrupts you.
+> Shot Caller films you and leaves the judging to you. Watch the tape. You'll
+> know.
 
 ---
 
-## 5. Three posts that are wrong
+## 5. Posts that are wrong
 
 **✗ Generic fitness voice**
 > 🔥 Ready to CRUSH your Muay Thai workout today?! 💪 Shot Caller has 18 amazing
 > styles to keep your training fresh and fun! Download now! 🥊🔥
 
-Wrong on rules 5, 6, 7, and 8 at once. Says nothing true about Muay Thai. Could
-be any app.
+Says nothing true about Muay Thai. Could be any app.
 
-**✗ Voice B — unowned blog prose**
-> One of the beautiful things about Muay Thai is that every fighter develops
-> their own unique style over time. In this post we'll explore the major styles
-> and how you can train them.
+**✗ Wise-sounding feature tour (the old failure)**
+> Round one of a fight is not round five. Most timers treat them the same.
+>
+> Give every round a job. A singles-only warm-up round. A pace that builds each
+> round, or climbs to the middle rounds and eases off...
 
-Nothing false here, and nothing anyone will remember. "In this post we'll
-explore" is not a sentence a training partner says.
+A good first line, then a settings menu read aloud. Nothing to try tonight.
+
+**✗ Sam with a biography**
+> In my twenty years cornering fighters in Bangkok, I learned...
+
+Sam has no twenty years. Nobody does, because nobody is Sam.
 
 **✗ Feature list as a post**
 > Shot Caller features: ✅ 18 styles ✅ 63 technique lessons ✅ 11 guided levels
-> ✅ Custom combos ✅ Workout logs ✅ Offline support
 
-A changelog is not content. If a feature matters, teach the thing it makes
-possible and let the feature be the reason the post exists.
+A changelog is not content.
 
 ---
 
@@ -151,26 +141,28 @@ possible and let the feature be the reason the post exists.
 - **Hashtags:** `#NakMuay #MuayThai #ShotcallerNakMuay` are the constants — the
   third is the one the app's own share cards already stamp onto user posts
   (`imageUtils.ts`), so it is where user-generated proof accumulates. **Never
-  change it.** Add at most three situational tags (`#Sok`, `#Clinch`,
+  change it.** Add at most three situational tags (`#Teep`, `#Clinch`,
   `#Southpaw`, `#HeavyBag`).
 - **The name is Shot Caller,** two words, in all copy. The one-word
   `shotcaller` survives only in the handle, the hashtag, and the domain. Do not
   "fix" those to match.
+- **Card text follows Sam too:** short, plain, the kicker and headline in his
+  words, not a feature name.
 - **Never automate replies, comments, or DMs.** Generated captions are drafts to
   edit; a generated *reply* is how a small account loses the only advantage it
   has over a funded competitor.
-- **Scheduling** goes through Meta Business Suite — free, native to Instagram,
-  and this project already owns the Meta dataset. Do not buy a scheduler.
+- **Scheduling** goes through Instagram's own scheduler (see `SOCIAL_PLAN.md`).
+  Do not buy a scheduler.
 
 ---
 
 ## 7. What never gets posted
 
 - Anything claiming the app assesses, scores, or corrects form. It does not, by
-  design, and saying so would make rule 9 a lie.
+  design.
 - Injury, weight-cut, or nutrition advice. Out of scope and out of competence.
+  Sam can say "that hurts"; he does not prescribe.
+- A biography for Sam (see §2).
 - AI-generated technique imagery. The silhouettes come from real footage of a
-  real person — see `TECHNIQUE_SHOT_LIST.md`. That provenance is the reason they
-  are trustworthy, and it is not worth trading for volume.
-- Anyone else's fight footage, gym footage, or photographs. No licence, and the
-  Muay Thai community notices.
+  real person — see `TECHNIQUE_SHOT_LIST.md`.
+- Anyone else's fight footage, gym footage, or photographs.

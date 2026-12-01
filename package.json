@@ -17,7 +17,8 @@
     "revenuecat:report": "node scripts/revenuecat-report.mjs",
     "revenuecat:snapshot": "node scripts/revenuecat-snapshot.mjs",
     "assets:optimize": "python scripts/optimize_assets.py",
-    "assets:favicons": "python scripts/build_favicons.py"
+    "assets:favicons": "python scripts/build_favicons.py",
+    "social:week": "node scripts/social-week.mjs"
   },
   "dependencies": {
     "@capacitor-community/keep-awake": "^8.0.1",
