@@ -39,7 +39,7 @@ export const Footer = ({ setPage }: FooterProps) => (
         aria-label="Go to home"
       />
       <a
-        href="https://www.instagram.com/nakmuayshotcaller?igsh=dTh6cXE4YnZmNDc4"
+        href="https://www.instagram.com/shotcaller_muay_thai/"
         target="_blank"
         rel="noopener noreferrer"
         className="app-footer-social"

@@ -74,7 +74,7 @@ const CHROME = [
   "/usr/bin/google-chrome",
 ];
 
-const HANDLE = "@nakmuayshotcaller";
+const HANDLE = "@shotcaller_muay_thai";
 
 // --- args ------------------------------------------------------------------
 
