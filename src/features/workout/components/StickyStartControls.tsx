@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { useEntitlement } from "@/features/entitlement";
 import { useRecordToggle } from "@/features/session-video";
 import { type Difficulty, type EmphasisKey } from "@/types";
-import { trackEvent } from "@/utils/analytics";
+import { AnalyticsEvents, trackEvent } from "@/utils/analytics";
 import { useWorkoutContext } from "../contexts/WorkoutProvider";
 import { DEFAULT_ROUND_STRUCTURE, structureSummary } from "../utils/roundPlan";
 import RoundStructureSheet from "./RoundStructureSheet";
@@ -162,7 +162,13 @@ export const StickyStartControls: React.FC<StickyStartControlsProps> = ({
                 difficulty === level ? "active" : ""
               }`}
               aria-pressed={difficulty === level}
-              onClick={() => setDifficulty(level)}
+              onClick={() => {
+                if (level === difficulty) return;
+                setDifficulty(level);
+                // Only a person's own pick: Start Here levels and repeated
+                // workouts set the difficulty too, but nobody chose it there.
+                trackEvent(AnalyticsEvents.DifficultyChange, { difficulty: level, from: difficulty });
+              }}
               style={{
                 flex: 1,
                 fontSize: "0.7rem",
