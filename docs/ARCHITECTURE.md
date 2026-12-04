@@ -394,7 +394,7 @@ Record<string, TechniqueGroup>
 | `two_piece` | Two-Piece Combos | Short 2-strike combos |
 | `southpaw` | Southpaw | Left-handed stance |
 | `meat_potatoes` | Meat & Potatoes | Classic high-percentage |
-| `buakaw` | Buakaw's Corner | Aggressive clinch/knees |
+| `buakaw` | White Lotus | Pressure, left kick, clinch/knees (renamed from Buakaw's Corner 2026-12-04; key kept) |
 | `low_kick_legends` | Low Kick Legends | Dutch-style low kicks |
 | `elbow_arsenal` | Elbow Arsenal | Close-range elbows |
 | `ko_setups` | KO Setups | Knockout combinations |

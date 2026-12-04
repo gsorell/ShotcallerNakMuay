@@ -8,7 +8,7 @@ screenshots (App Store screenshots can only change with a new version).
 
 ---
 
-## Busy rounds get their own reel clips (`reelPlan.ts`, `3da6fcf`) — Android
+## Busy rounds get their own reel clips (`reelPlan.ts`, `3da6fcf`)
 
 A round that never stopped moving produced no clips. Flurries were measured
 against the round's median motion, so constant work raised the bar out of
@@ -31,7 +31,9 @@ are not yet exercised. Released on the user's call (2026-12-04).
 Round 1 still takes 6 of the 14 picks; later rounds get one each. Worth a
 look if reels still feel front-loaded.
 
-iOS is unaffected: the iPhone makes no reel.
+The planner is shared JavaScript, so this reaches **iOS too**: the iPhone has cut a
+reel natively since 1.28.0 (`REEL_ON_IOS = true`). Corrected 2026-12-04; an
+earlier draft of these notes, and the 1.28.5 notes, said the iPhone makes no reel.
 
 ## Instagram link (`8b88829`)
 

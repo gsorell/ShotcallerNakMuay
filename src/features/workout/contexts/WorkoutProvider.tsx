@@ -41,6 +41,7 @@ import {
 } from "../utils/borrowedSettings";
 import { useWorkoutTimer } from "../hooks/useWorkoutTimer";
 import { useEntitlement } from "@/features/entitlement";
+import { currentStyleLabel } from "@/utils/styleRenames";
 import {
   betweenCalloutText,
   DEFAULT_ROUND_STRUCTURE,
@@ -1061,7 +1062,8 @@ export const WorkoutProvider: React.FC<WorkoutProviderProps> = ({
       // Restore settings
       const emphasisKeys = lastWorkout.emphases
         .map((label: string) => {
-          const found = emphasisList.find((e) => e.label === label);
+          const current = currentStyleLabel(label);
+          const found = emphasisList.find((e) => e.label === current);
           return found ? found.key : null;
         })
         .filter(Boolean);

@@ -496,8 +496,8 @@ export const INITIAL_TECHNIQUES: Record<
   },
   buakaw: {
     label: "buakaw",
-    title: "Buakaws Corner",
-    description: "Aggressive clinch, knees, and sweeps inspired by Buakaw",
+    title: "White Lotus",
+    description: "Pressure, a heavy left kick, clinch and knees, in the mold of a K-1 legend",
     singles: [
       "Jab",
       "Cross",

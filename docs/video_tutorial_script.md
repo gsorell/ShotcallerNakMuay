@@ -70,7 +70,7 @@ But wait, there's more! We got some new flavors for you degenerates:
 - **Two-Piece Combos** - Short, sweet, and to the point. Like a telegram from hell.
 - **Southpaw** - For you backwards weirdos who lead with the wrong hand. God bless your confused souls.
 - **Meat & Potatoes** - Classic, high-percentage stuff. The bread and butter that wins fights.
-- **Buakaw's Corner** - Aggressive clinch work inspired by the legend himself. Get ready for some knee-deep trouble.
+- **White Lotus** - Pressure, a heavy left kick and clinch knees, in the mold of a K-1 legend. Get ready for some knee-deep trouble.
 - **Low Kick Legends** - Dutch-style devastation. Chop 'em down like trees.
 - **Elbow Arsenal** - Sharp, creative, close-range chaos.
 - **KO Setups** - Explosive knockout combinations for when you absolutely, positively need to ruin someone's day.

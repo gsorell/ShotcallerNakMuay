@@ -81,9 +81,9 @@ export const BASE_EMPHASIS_CONFIG: {
     iconPath: "/assets/icon_meat_potatoes.webp",
   },
   buakaw: {
-    label: "Buakaws Corner",
+    label: "White Lotus",
     icon: "🥋",
-    desc: "Aggressive clinch, knees, and sweeps inspired by Buakaw",
+    desc: "Pressure, a heavy left kick, clinch and knees, in the mold of a K-1 legend",
     iconPath: "/assets/icon.buakaw.webp",
   },
   low_kick_legends: {

@@ -9,6 +9,11 @@ import { TTSProvider, UIProvider } from "@/features/shared";
 import { WorkoutProvider } from "@/features/workout";
 import "@/styles/backLink.css";
 import "@/index.css";
+import { migrateStyleNames } from "@/utils/styleRenames";
+
+// Before anything reads storage: renamed styles keep their keys but not their
+// stored display names (see styleRenames.ts).
+migrateStyleNames();
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

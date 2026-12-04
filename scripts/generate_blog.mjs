@@ -1260,7 +1260,7 @@ const posts = [
                 <li><strong>Muay Femur:</strong> Switch Kick, Lean Back, Right Kick</li>
                 <li><strong>Meat &amp; Potatoes:</strong> Switch Kick, 1 2, Right Kick</li>
                 <li><strong>Two-Piece Combos:</strong> Switch Kick, 2</li>
-                <li><strong>Buakaws Corner:</strong> Switch Kick, Clinch, Double Knees</li>
+                <li><strong>White Lotus:</strong> Switch Kick, Clinch, Double Knees</li>
             </ul>
             <p>If you&rsquo;ve never edited those styles, the new combos arrive with the update. If you have customised one, it&rsquo;s yours, and we leave it exactly as you made it. You can add any of these by hand in the <a href="/blog/building-custom-combinations.html">Technique Manager</a>.</p>
 

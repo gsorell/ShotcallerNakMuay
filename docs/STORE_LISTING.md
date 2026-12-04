@@ -17,6 +17,12 @@ no gain at all. Apple never reads it.
 
 ---
 
+> **Pending (2026-12-04):** the "Film your rounds" / "Record your training"
+> sections and the Buakaw's Corner -> White Lotus rename are in this doc but
+> **not yet in either console**. They go out with the next build: the App Store
+> description can only change with a new version, and Play is updated at the
+> same time to keep the two in step.
+
 ## App Store — Description
 
 > Written for the reader, not the crawler. The first two lines are what shows
@@ -32,6 +38,14 @@ and your eyes forward, and the app calls the next shot.
 No counting reps in your head. No stopping to read a screen. Just the bell, the
 callout, and the work.
 
+FILM YOUR ROUNDS
+
+Turn on Record My Session and the front camera films you while you train. When
+the last bell goes, Shot Caller cuts a short vertical highlight reel of your
+busiest moments, ready to share, and can keep the whole session in Photos so you
+can watch your form back. Free for everyone, and the video never leaves your
+phone.
+
 TRAIN THE WAY THE SPORT IS ACTUALLY FOUGHT
 
 Eighteen styles, each with its own vocabulary:
@@ -43,7 +57,7 @@ Eighteen styles, each with its own vocabulary:
 - Muay Femur - the technician
 - Muay Sok - elbows
 - Meat & Potatoes - the high-percentage basics
-- Buakaw's Corner - pressure and the left kick
+- White Lotus - pressure and the left kick, in the mold of a K-1 legend
 - Low Kick Legends, Elbow Arsenal and KO Setups
 - Feints and Fakeouts, The Answer Back and Two-Piece Combos
 - Boxing, Dutch Kickboxing and Southpaw for cross-training
@@ -72,8 +86,9 @@ BUILT FOR REAL SESSIONS
 
 FREE TO START
 
-The round timer, freestyle callouts, the Nak Muay Newb style and the first level
-of the guided path are free, and always will be. No account, no card, no ads.
+The round timer, freestyle callouts, session recording and highlight reels, the
+Nak Muay Newb style and the first level of the guided path are free, and always
+will be. No account, no card, no ads.
 
 Pro opens the rest: the other seventeen styles, all ten levels, the full technique
 library, the training options, and styles you build yourself.
@@ -141,6 +156,14 @@ Set your rounds, pick a style, and put the phone down. The timer runs the round
 and calls the next technique out loud, so you train hands-free with your guard
 up instead of stopping to read a screen.
 
+RECORD YOUR TRAINING, GET A HIGHLIGHT REEL
+
+Turn on Record My Session and the front camera films your shadow boxing or bag
+rounds. When the last bell goes, Shot Caller cuts a short vertical highlight
+reel of your busiest moments, ready to share, and can keep the whole session in
+your gallery so you can review your form. Free for everyone, and the video never
+leaves your phone.
+
 EIGHTEEN MUAY THAI AND KICKBOXING STYLES
 
 The callouts follow how the sport is really fought:
@@ -152,7 +175,7 @@ The callouts follow how the sport is really fought:
 - Muay Femur - the technician
 - Muay Sok - elbows
 - Meat & Potatoes - the high-percentage basics
-- Buakaw's Corner - pressure and the left kick
+- White Lotus - pressure and the left kick, in the mold of a K-1 legend
 - Low Kick Legends, Elbow Arsenal and KO Setups
 - Feints and Fakeouts, The Answer Back and Two-Piece Combos
 - Boxing, Dutch Kickboxing and Southpaw for cross-training
@@ -189,8 +212,9 @@ the reason drilling with a coach beats drilling alone.
 
 FREE TO START
 
-The round timer, freestyle callouts, the Nak Muay Newb style and the first level
-of the guided path are free, with no account and no ads.
+The round timer, freestyle callouts, session recording and highlight reels, the
+Nak Muay Newb style and the first level of the guided path are free, with no
+account and no ads.
 
 Pro opens the other seventeen styles, all ten levels, the full technique library,
 the training options, and styles you build yourself.

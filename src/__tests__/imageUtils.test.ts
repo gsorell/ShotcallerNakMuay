@@ -51,7 +51,7 @@ describe("Image Utils", () => {
         difficulty: "hard",
         emphases: [
           "Muay Khao", "Muay Mat", "Muay Tae", "Muay Femur", "Muay Sok",
-          "Boxing", "Two-Piece Combos", "Meat & Potatoes", "Buakaw's Corner",
+          "Boxing", "Two-Piece Combos", "Meat & Potatoes", "White Lotus",
           "Dutch Kickboxing", "The Answer Back", "Low Kick Legends",
           "KO Setups", "Elbow Arsenal", "Feints and Fakeouts",
           "Tricky Traps and Spinning Shit",
@@ -68,10 +68,10 @@ describe("Image Utils", () => {
     it("keeps only letters, digits and hyphens", () => {
       const stats = {
         ...mockStats,
-        emphases: ["Meat & Potatoes", "Buakaw's Corner"],
+        emphases: ["Meat & Potatoes", "White Lotus"],
       };
       expect(generateWorkoutFilename(stats)).toBe(
-        "shotcaller-workout-2025-10-21-16-01-56-meat-potatoes-buakaws-corner-medium"
+        "shotcaller-workout-2025-10-21-16-01-56-meat-potatoes-white-lotus-medium"
       );
     });
   });
