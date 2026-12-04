@@ -28,10 +28,28 @@ const STEP_MS = 100;
 /** Smoothed over this many steps either side: one still frame mid-kick isn't a stop. */
 const SMOOTH_STEPS = 2;
 /**
- * Moving means this many times the round's ordinary movement (its median
- * step). Judged per round, since the camera is often moved between rounds.
+ * Moving means this many times the round's quiet level (QUIET_SHARE of its
+ * steps are below it: resetting the stance, between combinations). Judged
+ * per round, since the camera is often moved between rounds.
+ *
+ * It used to be 1.8 times the round's median, which punished the best
+ * rounds: someone who keeps moving all round raises the median, so every
+ * strike looks ordinary. On 2026-12-03 a 5 × 3 session's two busiest rounds
+ * (the user's best, they said) gave no clip at all. The quiet level barely
+ * moves with how busy the round is.
  */
-export const ACTIVE_TIMES_ORDINARY = 1.8;
+export const ACTIVE_TIMES_QUIET = 3;
+/** The share of a round's steps that are its quiet level, from the bottom. */
+export const QUIET_SHARE = 0.1;
+/**
+ * Every round offers at least this many flurries, when it has movement at
+ * all: under it, the bar comes down for that round in BAR_STEP steps, no
+ * lower than BAR_FLOOR times the quiet level. Without it a round that
+ * never stopped moving could leave the reel with nothing from it.
+ */
+export const MIN_FLURRIES_PER_ROUND = 4;
+const BAR_STEP = 0.2;
+export const BAR_FLOOR = 1.8;
 /** Movement this close together is one flurry: a beat between strikes isn't a stop. */
 const JOIN_GAP_MS = 600;
 /** Shorter movement is a flinch or a bounce in stance, not a technique. */
@@ -137,10 +155,15 @@ const workAt = (tl: SessionTimeline, t: number): Span | undefined =>
 
 /**
  * Every stretch of the work where the fighter is really moving: the
- * movement, at its busiest in each step, smoothed, above
- * ACTIVE_TIMES_ORDINARY times the round's median, joined across short
- * beats, at least MIN_FLURRY_MS long. Disturbances (the camera handled) and
- * the time around them are left out.
+ * movement, at its busiest in each step, smoothed, above ACTIVE_TIMES_QUIET
+ * times the round's quiet level, joined across short beats, at least
+ * MIN_FLURRY_MS long. A round with fewer than MIN_FLURRIES_PER_ROUND gets a
+ * lower bar (see BAR_FLOOR). Disturbances (the camera handled) and the time
+ * around them are left out.
+ *
+ * A flurry's `energy` stays measured against the round's median, as it was
+ * before the bar moved to the quiet level: the score weighs it against
+ * strikes heard (HIT_WEIGHT), and that balance was tuned on this scale.
  */
 export const findFlurries = (tl: SessionTimeline): Flurry[] => {
   const steps = new Map<number, number>();
@@ -154,12 +177,40 @@ export const findFlurries = (tl: SessionTimeline): Flurry[] => {
     const r = roundOf(k * STEP_MS, tl.roundEnds);
     byRound.set(r, [...(byRound.get(r) ?? []), m]);
   }
-  const ordinary = new Map([...byRound].map(([r, ms]) => [r, median(ms) || 1e-6]));
+
+  const out: Flurry[] = [];
+  for (const [round, ms] of [...byRound].sort((a, b) => a[0] - b[0])) {
+    const sorted = [...ms].sort((a, b) => a - b);
+    const quiet = sorted[Math.floor(sorted.length * QUIET_SHARE)] || 1e-6;
+    const ordinary = median(ms) || 1e-6;
+    const keys = [...steps.keys()]
+      .filter((k) => roundOf(k * STEP_MS, tl.roundEnds) === round)
+      .sort((a, b) => a - b);
+    let bar = ACTIVE_TIMES_QUIET;
+    let found = roundFlurries(tl, steps, keys, round, quiet, ordinary, bar);
+    while (found.length < MIN_FLURRIES_PER_ROUND && bar > BAR_FLOOR) {
+      bar = Math.max(BAR_FLOOR, bar - BAR_STEP);
+      found = roundFlurries(tl, steps, keys, round, quiet, ordinary, bar);
+    }
+    out.push(...found);
+  }
+  return out.sort((a, b) => a.fromMs - b.fromMs);
+};
+
+/** One round's flurries at a given bar, in times its quiet level. */
+const roundFlurries = (
+  tl: SessionTimeline,
+  steps: Map<number, number>,
+  keys: number[],
+  round: number,
+  quiet: number,
+  ordinary: number,
+  bar: number
+): Flurry[] => {
   const level = (k: number) => {
     const m = steps.get(k);
-    return m === undefined ? 0 : m / ordinary.get(roundOf(k * STEP_MS, tl.roundEnds))!;
+    return m === undefined || roundOf(k * STEP_MS, tl.roundEnds) !== round ? 0 : m;
   };
-
   const out: Flurry[] = [];
   let cur: { a: number; b: number; sum: number; n: number } | null = null;
   const close = () => {
@@ -167,15 +218,15 @@ export const findFlurries = (tl: SessionTimeline): Flurry[] => {
     const fromMs = cur.a * STEP_MS;
     const toMs = (cur.b + 1) * STEP_MS;
     if (toMs - fromMs >= MIN_FLURRY_MS) {
-      out.push({ fromMs, toMs, energy: cur.sum / cur.n, round: roundOf(fromMs, tl.roundEnds) });
+      out.push({ fromMs, toMs, energy: cur.sum / cur.n / ordinary, round });
     }
     cur = null;
   };
-  for (const k of [...steps.keys()].sort((a, b) => a - b)) {
+  for (const k of keys) {
     let sum = 0;
     for (let j = -SMOOTH_STEPS; j <= SMOOTH_STEPS; j++) sum += level(k + j);
     const v = sum / (2 * SMOOTH_STEPS + 1);
-    if (v <= ACTIVE_TIMES_ORDINARY) continue;
+    if (v <= bar * quiet) continue;
     const sameWork = cur && workAt(tl, cur.b * STEP_MS) === workAt(tl, k * STEP_MS);
     if (cur && sameWork && (k - cur.b) * STEP_MS <= JOIN_GAP_MS) {
       cur.b = k;

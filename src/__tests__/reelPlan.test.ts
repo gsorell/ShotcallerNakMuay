@@ -138,6 +138,32 @@ describe("finding the flurries", () => {
     expect(fl.filter((f) => f.round === 0).length).toBe(fl.filter((f) => f.round === 1).length);
   });
 
+  it("doesn't punish a round that never stops moving", () => {
+    // Round 2 bounces between strikes (twice its quiet level), so its
+    // median doubles and its strikes, 3.4 times quiet, are only 1.7 times
+    // the median. Judged against the median (the old rule, 1.8) it gave
+    // nothing; judged against its quiet moments it gives as much as round 1.
+    const tl = session(2);
+    const second = tl.work[1]!.fromMs;
+    tl.motion = tl.motion.map((s) => {
+      if (s.at < second) return s;
+      if (s.m > 0.05) return { ...s, m: 0.034 };
+      return { ...s, m: Math.floor(s.at / 100) % 5 === 0 ? 0.01 : 0.02 };
+    });
+    const fl = findFlurries(tl);
+    expect(fl.filter((f) => f.round === 1).length).toBe(fl.filter((f) => f.round === 0).length);
+  });
+
+  it("lowers the bar for a round with too little, never below the floor", () => {
+    // Strikes only 2.2 times the quiet level: under the usual bar, over the floor.
+    const tl = session(1);
+    tl.motion = tl.motion.map((s) => (s.m > 0.05 ? { ...s, m: 0.022 } : s));
+    expect(findFlurries(tl).length).toBe(tl.calls.length);
+    // Under the floor, nothing is made up out of stance.
+    tl.motion = tl.motion.map((s) => (s.m > 0.015 ? { ...s, m: 0.017 } : s));
+    expect(findFlurries(tl)).toHaveLength(0);
+  });
+
   it("ignores rests", () => {
     const tl = session(2);
     tl.motion = tl.motion.map((s) => (s.at > 63000 && s.at < 71000 ? { ...s, m: 0.2 } : s));
