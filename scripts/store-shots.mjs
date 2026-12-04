@@ -30,7 +30,9 @@ const BASE = process.env.SHOT_BASE ?? "http://localhost:5173";
 // by Vite and into the native app assets by Capacitor. 20MB of store artwork
 // would ship to every user for no reason. These are upload artefacts, not app
 // assets.
-const OUT = "assets-src/store";
+const OUT = process.env.SHOT_OUT ?? "assets-src/store";
+// SHOT_ONLY=logs,completion re-takes just those, keeping their numbering.
+const ONLY = process.env.SHOT_ONLY?.split(",");
 
 const CHROME = [
   "C:/Program Files/Google/Chrome/Application/chrome.exe",
@@ -86,8 +88,28 @@ const SHOTS = [
       await page.getByRole("button", { name: /Let's Go/i }).click();
       // Sessions open on a "get ready" countdown, so wait for an actual
       // callout to be on screen rather than screenshotting the pre-roll.
-      await page.locator(".active-session-callout").waitFor({ timeout: 40000 });
+      const callout = page.locator(".active-session-callout");
+      await callout.waitFor({ timeout: 40000 });
+      // Callouts are random. A lone "Cross" undersells the app on the hero,
+      // and a four-part string will not fit the speech bubble, so wait for a
+      // short combination - something like "2 3, Rear Kick".
+      const deadline = Date.now() + 90000;
+      while (Date.now() < deadline) {
+        const t = (await callout.innerText()).trim();
+        if (t.includes(",") && t.length >= 8 && t.length <= 18) break;
+        await page.waitForTimeout(150);
+      }
       await page.waitForTimeout(250);
+      // The callout is random, and store-panels.mjs repeats it in a speech
+      // bubble beside the phone, so record exactly what this capture caught.
+      // Where the controls end, as a fraction of the screen, so the bubble can
+      // sit under them on every canvas instead of covering the callout.
+      const stop = await page.getByRole("button", { name: /Stop/ }).first().boundingBox();
+      const vh = page.viewportSize().height;
+      return {
+        callout: (await callout.innerText()).trim(),
+        controlsBottom: (stop.y + stop.height) / vh,
+      };
     },
   },
   {
@@ -131,7 +153,9 @@ const SHOTS = [
     note: "Workout history, streak and charms (seeded)",
     async go(page) {
       await settle(page);
-      await page.getByRole("button", { name: "Workout Logs" }).first().click();
+      // Navigation lives in the app menu now, not on the home screen.
+      await page.getByRole("button", { name: /^Menu/ }).first().click();
+      await page.getByRole("menuitem", { name: /Workout Logs/ }).first().click();
       await settle(page);
     },
   },
@@ -140,7 +164,9 @@ const SHOTS = [
     note: "The shareable completion card, reached from a logged session",
     async go(page) {
       await settle(page);
-      await page.getByRole("button", { name: "Workout Logs" }).first().click();
+      // Navigation lives in the app menu now, not on the home screen.
+      await page.getByRole("button", { name: /^Menu/ }).first().click();
+      await page.getByRole("menuitem", { name: /Workout Logs/ }).first().click();
       await settle(page);
       await page.locator('[title="View completion screen"]').first().click();
       await settle(page);
@@ -168,6 +194,7 @@ async function main() {
     await fs.mkdir(dir, { recursive: true });
 
     for (const [i, shot] of SHOTS.entries()) {
+      if (ONLY && !ONLY.includes(shot.name)) continue;
       // A fresh context per shot: the app keeps page state in React, so the
       // only reliable way to reach a screen is from a clean load.
       const context = await browser.newContext({
@@ -181,8 +208,9 @@ async function main() {
       const file = path.join(dir, `${String(i + 1).padStart(2, "0")}-${shot.name}.png`);
       try {
         await page.goto(APP, { waitUntil: "domcontentloaded" });
-        await shot.go(page);
+        const meta = await shot.go(page);
         await page.screenshot({ path: file });
+        if (meta) await fs.writeFile(file.replace(/\.png$/, ".json"), JSON.stringify(meta, null, 2));
         const px = `${profile.width * profile.scale}x${profile.height * profile.scale}`;
         console.log(`  ${profile.name.padEnd(13)} ${shot.name.padEnd(10)} ${px}  ${file}`);
         made++;
