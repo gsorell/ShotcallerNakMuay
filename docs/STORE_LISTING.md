@@ -17,11 +17,11 @@ no gain at all. Apple never reads it.
 
 ---
 
-> **Pending (2026-12-04):** the "Film your rounds" / "Record your training"
-> sections and the Buakaw's Corner -> White Lotus rename are in this doc but
-> **not yet in either console**. They go out with the next build: the App Store
-> description can only change with a new version, and Play is updated at the
-> same time to keep the two in step.
+> **Live in both consoles (2026-12-08, with v1.28.7):** the "Film your rounds" /
+> "Record your training" sections and the Buakaw's Corner -> White Lotus rename.
+> App Store: pasted verbatim with version 120. Play: same text, but the console
+> copy has no hard line breaks inside paragraphs, so it was edited in place
+> rather than pasted from the block below.
 
 ## App Store — Description
 

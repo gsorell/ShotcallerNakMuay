@@ -33,6 +33,12 @@ Test: unit test in `reelPlan.test.ts` for a session where every clip is below
 Already on main since 1.28.6 was built; first release to carry it. Saved
 selections under the old name are migrated (`styleRenames.ts`).
 
+## Submitted
+
+2026-12-08: Play production 127 (full rollout) and the listing description
+(reel section, White Lotus) in one review; App Store version "120" with build
+120 (iOS CI run 120, `1f72723`), description updated to `STORE_LISTING.md`.
+
 ## Store "What's new"
 
 App Store: Highlight reels now come out even when the camera only caught part
