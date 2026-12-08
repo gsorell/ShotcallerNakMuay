@@ -23,6 +23,7 @@ import { FullSession, fullSessionWanted } from "./fullSession";
 import { reelWanted } from "./recordPreference";
 import {
   applyFraming,
+  framingFallback,
   exportRanges,
   pickReel,
   probeTimes,
@@ -384,8 +385,14 @@ export class ReelRecorder {
       setReelExportProgress(f * probeShare)
     );
     void this.notes.saveReplay({ workedMs: this.workedMs, budget, timeline: tl, frames });
-    const judged = frames ? applyFraming(short, frames) : short;
+    let judged = frames ? applyFraming(short, frames) : short;
     if (frames) log(`${judged.length} of ${short.length} shortlisted fully in shot and finishing in balance`);
+    if (frames && !judged.length && short.length) {
+      // Filmed too close or at an angle: a reel of partly-in-shot clips
+      // beats none at all.
+      judged = framingFallback(short, frames);
+      log(`framing fallback: ${judged.length} of ${short.length} show the fighter at all`);
+    }
     const picks = pickReel(judged, budget);
     picks.forEach((c) =>
       log(

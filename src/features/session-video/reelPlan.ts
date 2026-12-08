@@ -489,6 +489,30 @@ export const applyFraming = (
 };
 
 /**
+ * For when applyFraming leaves nothing: the shortlist as it was, ranked by
+ * how much of the fighter its probed frames showed, so a reel still comes
+ * out of a session filmed a little close or at an angle. On 2026-12-07 two
+ * sessions on 1.28.6 (one Android, one iPhone) ended "no clip had the whole
+ * of you in shot" with the whole session filmed: a partial view of the
+ * fighter beats no reel. A clip where nobody was seen in any frame is still
+ * dropped (the camera on the floor, the fighter off to one side), and none
+ * is cropped: a crop centred on half a person cuts the rest of them off.
+ */
+export const framingFallback = (
+  cands: ReelCandidate[],
+  frames: FramingFrame[]
+): ReelCandidate[] =>
+  cands.flatMap((c) => {
+    const mine = probeTimes(c)
+      .map((t) => frames.find((f) => Math.round(f.tMs) === t && !f.error))
+      .filter((f): f is FramingFrame => !!f);
+    if (!mine.length) return [c];
+    if (!mine.some((f) => f.person)) return [];
+    const seen = mine.reduce((n, f) => n + (f.person ? f.visible : 0), 0) / mine.length;
+    return [{ ...c, score: c.score * (0.3 + 0.7 * seen) }];
+  });
+
+/**
  * The reel: the best clips that fit `budgetMs`, every round represented if
  * it has anything to show, each technique type (family) at most
  * MAX_SHOWINGS times and once a round. In round order; within a round, in

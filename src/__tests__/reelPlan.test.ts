@@ -17,6 +17,7 @@ import {
   exportRanges,
   findFlurries,
   fitCrop,
+  framingFallback,
   flurryClip,
   notTheFighter,
   pickReel,
@@ -300,6 +301,23 @@ describe("framing", () => {
     swap(kid, 2);
     swap(odd, 1);
     expect(applyFraming(cs, fs).map((c) => c.seq)).toEqual([2, 3, 4]);
+  });
+
+  it("falls back to partly-in-shot clips when none is fully in shot", () => {
+    // 2026-12-07: a session filmed too close, every clip below MIN_VISIBLE.
+    const close = cand({ seq: 1 });
+    const closer = cand({ seq: 2 });
+    const empty = cand({ seq: 3 });
+    const fs = [
+      ...frames(close, MIN_VISIBLE - 0.1),
+      ...frames(closer, MIN_VISIBLE - 0.4),
+      ...probeTimes(empty).map((tMs) => ({ tMs, person: false, visible: 0 })),
+    ];
+    expect(applyFraming([close, closer, empty], fs)).toHaveLength(0);
+    const out = framingFallback([close, closer, empty], fs);
+    expect(out.map((c) => c.seq)).toEqual([1, 2]);
+    expect(out[0]!.score).toBeGreaterThan(out[1]!.score);
+    expect(out.every((c) => c.crop === undefined)).toBe(true);
   });
 
   it("tells the fighter's own movement from someone else", () => {
