@@ -10,7 +10,11 @@ import {
 } from "@/utils/imageUtils";
 import { useEntitlement } from "@/features/entitlement";
 import { useOnboardingState } from "@/features/onboarding";
-import { shouldPromptAfterWorkout, usePaywall } from "@/features/paywall";
+import {
+  onboardingBlocksPostWorkoutAsk,
+  shouldPromptAfterWorkout,
+  usePaywall,
+} from "@/features/paywall";
 import { useReviewPrompt } from "@/features/review";
 import { useHomeStats } from "../hooks/useHomeStats";
 import { claimNewMilestone } from "../utils/milestones";
@@ -205,8 +209,10 @@ export default function WorkoutCompleted({
   const stats_home = useHomeStats(0);
   const { isPro, ready } = useEntitlement();
   const { openPaywall, isOpen: paywallOpen } = usePaywall();
-  const { isShowing: onboardingShowing, finishedThisSession } =
-    useOnboardingState();
+  const {
+    isShowing: onboardingShowing,
+    openedPaywallThisSession: onboardingOpenedPaywall,
+  } = useOnboardingState();
   const [celebrationQueue, setCelebrationQueue] = useState<Celebration[]>([]);
   const [celebrationsClaimed, setCelebrationsClaimed] = useState(false);
   // Whether this screen spent its one ask on the upsell (or stood down for
@@ -249,8 +255,10 @@ export default function WorkoutCompleted({
 
   /**
    * The upsell, at the one moment the product has just proved itself. Pro
-   * users are excluded, and so is anyone who met onboarding this session —
-   * two asks in one sitting is how a first impression gets spent.
+   * users are excluded, and so is anyone whose onboarding this session ended
+   * on the Pro plans — two asks in one sitting is how a first impression gets
+   * spent. Someone who skipped the plans is asked here, after their first
+   * workout, which is the stronger moment anyway.
    *
    * The effect runs on mount only; `shouldPromptAfterWorkout` owns the "has
    * this already fired" question and persists its own answer, so re-entering
@@ -266,7 +274,12 @@ export default function WorkoutCompleted({
       setUpsell("clear");
       return;
     }
-    if (onboardingShowing || finishedThisSession) {
+    if (
+      onboardingBlocksPostWorkoutAsk({
+        isShowing: onboardingShowing,
+        openedPaywall: onboardingOpenedPaywall,
+      })
+    ) {
       setUpsell("asked");
       return;
     }
@@ -279,7 +292,7 @@ export default function WorkoutCompleted({
     } else {
       setUpsell("clear");
     }
-  }, [ready, isPro, onboardingShowing, finishedThisSession, openPaywall]);
+  }, [ready, isPro, onboardingShowing, onboardingOpenedPaywall, openPaywall]);
 
   /**
    * The rating ask, which only ever gets the screen to itself: a session that

@@ -1,2 +1,5 @@
 export { PaywallProvider, usePaywall } from "./PaywallProvider";
-export { shouldPromptAfterWorkout } from "./postWorkoutPrompt";
+export {
+  onboardingBlocksPostWorkoutAsk,
+  shouldPromptAfterWorkout,
+} from "./postWorkoutPrompt";

@@ -59,3 +59,19 @@ export function shouldPromptAfterWorkout(workoutCount: number): boolean {
   due.forEach(markFired);
   return true;
 }
+
+/**
+ * Whether the post-workout ask should stand down because of onboarding.
+ *
+ * It stands down while onboarding is on screen, and for the rest of the
+ * session only if onboarding itself opened the Pro plans: that is the "two
+ * asks in one sitting" this guards against. Someone who skipped the plans has
+ * not been asked yet, and the end of their first workout is the best moment
+ * we will get, so the ask goes ahead for them.
+ */
+export function onboardingBlocksPostWorkoutAsk(onboarding: {
+  isShowing: boolean;
+  openedPaywall: boolean;
+}): boolean {
+  return onboarding.isShowing || onboarding.openedPaywall;
+}

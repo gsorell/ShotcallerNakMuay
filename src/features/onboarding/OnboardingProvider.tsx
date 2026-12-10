@@ -25,6 +25,11 @@ interface OnboardingState {
    * not just been introduced to the app.
    */
   finishedThisSession: boolean;
+  /**
+   * That first-run onboarding ended by opening the Pro plans. Skipping them
+   * leaves this false, so a later ask in the same session is still the first.
+   */
+  openedPaywallThisSession: boolean;
   /** Show it again on demand. This is what Help does. */
   openOnboarding: () => void;
 }
@@ -32,6 +37,7 @@ interface OnboardingState {
 const OnboardingContext = createContext<OnboardingState>({
   isShowing: false,
   finishedThisSession: false,
+  openedPaywallThisSession: false,
   openOnboarding: () => {},
 });
 
@@ -52,6 +58,8 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
   const { setPage, setRoadmapFocusLevel } = useUIContext();
   const [show, setShow] = useState(false);
   const [finishedThisSession, setFinishedThisSession] = useState(false);
+  const [openedPaywallThisSession, setOpenedPaywallThisSession] =
+    useState(false);
   // Whether the current showing is the automatic first-run one, as opposed to
   // someone re-reading it from Help.
   const autoShownRef = useRef(false);
@@ -80,7 +88,10 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
       setShow(false);
       // Only a genuine first run should suppress the install prompt for the
       // rest of the session; re-reading Help should not.
-      if (autoShownRef.current) setFinishedThisSession(true);
+      if (autoShownRef.current) {
+        setFinishedThisSession(true);
+        if (openPaywallAfter) setOpenedPaywallThisSession(true);
+      }
       autoShownRef.current = false;
       if (openPaywallAfter) openPaywall("onboarding");
     },
@@ -119,7 +130,12 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
 
   return (
     <OnboardingContext.Provider
-      value={{ isShowing: show, finishedThisSession, openOnboarding }}
+      value={{
+        isShowing: show,
+        finishedThisSession,
+        openedPaywallThisSession,
+        openOnboarding,
+      }}
     >
       {children}
       {show && (

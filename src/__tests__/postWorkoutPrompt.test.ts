@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 
 import {
   POST_WORKOUT_PROMPTS_KEY,
+  onboardingBlocksPostWorkoutAsk,
   shouldPromptAfterWorkout,
 } from "@/features/paywall/postWorkoutPrompt";
 
@@ -66,5 +67,25 @@ describe("post-workout upsell", () => {
     localStorage.setItem(POST_WORKOUT_PROMPTS_KEY, "nonsense,,x");
     expect(shouldPromptAfterWorkout(1)).toBe(true);
     expect(shouldPromptAfterWorkout(1)).toBe(false);
+  });
+});
+
+describe("post-workout upsell after onboarding", () => {
+  it("stands down while onboarding is on screen", () => {
+    expect(
+      onboardingBlocksPostWorkoutAsk({ isShowing: true, openedPaywall: false })
+    ).toBe(true);
+  });
+
+  it("stands down when onboarding already opened the Pro plans", () => {
+    expect(
+      onboardingBlocksPostWorkoutAsk({ isShowing: false, openedPaywall: true })
+    ).toBe(true);
+  });
+
+  it("asks after the first workout of someone who skipped the plans", () => {
+    expect(
+      onboardingBlocksPostWorkoutAsk({ isShowing: false, openedPaywall: false })
+    ).toBe(false);
   });
 });
