@@ -33,6 +33,11 @@ Test: unit tests in `postWorkoutPrompt.test.ts`; typecheck and the full
 vitest suite pass. **Not exercised on a device**: released on the user's call
 (2026-12-10) as low risk.
 
+## Submitted
+
+2026-12-10: Play production 128 (full rollout, AAB 45.4 MB) and App Store
+version "121" with build 121 (iOS CI run 121, `ca49758`). Both in review.
+
 ## Store "What's new"
 
 App Store: New to Shot Caller? If you skipped Pro during setup, you can now
