@@ -56,6 +56,13 @@ export const AnalyticsEvents = {
   ReviewRequested: "review_requested",
   ReviewStoreOpen: "review_store_open",
 
+  // Training reminders. `reminder_enable` carries `result` (enabled, denied,
+  // error), `from` (workout_complete, menu), `days_per_week` and `hour`.
+  ReminderOffer: "reminder_offer",
+  ReminderEnable: "reminder_enable",
+  ReminderDismiss: "reminder_dismiss",
+  ReminderDisable: "reminder_disable",
+
   // PWA events
   PWAInstallPrompt: "pwa_install_prompt",
   PWAInstallAccept: "pwa_install_accept",

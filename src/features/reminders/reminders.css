@@ -1,0 +1,150 @@
+/* Training reminders: the post-workout card and the sheet from the menu share
+   the editor, so both read as the same control. Palette from WorkoutCompleted. */
+
+.reminder-card {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0.75rem 0;
+  padding: 1rem;
+  border-radius: 0.85rem;
+  border: 1px solid #2e2240;
+  background: #16101f;
+  color: #c7b8d1;
+  text-align: left;
+}
+
+.reminder-title {
+  margin: 0 0 0.25rem;
+  color: #f4eef6;
+  font-size: 1.02rem;
+  font-weight: 800;
+}
+
+.reminder-sub {
+  margin: 0 0 0.85rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.reminder-days {
+  display: flex;
+  gap: 0.35rem;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.reminder-day {
+  all: unset;
+  box-sizing: border-box;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 2.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.6rem;
+  border: 2px solid #2e2240;
+  color: #9d8fa9;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.reminder-day[aria-pressed="true"] {
+  border-color: #ff5fb0;
+  background: rgba(255, 95, 176, 0.16);
+  color: #f4eef6;
+}
+
+.reminder-day:focus-visible,
+.reminder-btn:focus-visible,
+.reminder-time:focus-visible {
+  outline: 2px solid #7cc7f2;
+  outline-offset: 2px;
+}
+
+.reminder-time-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+  font-size: 0.9rem;
+}
+
+.reminder-time {
+  box-sizing: border-box;
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.55rem;
+  border: 2px solid #2e2240;
+  background: #0c0710;
+  color: #f4eef6;
+  font: inherit;
+  font-weight: 700;
+  color-scheme: dark;
+}
+
+.reminder-actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.reminder-btn {
+  all: unset;
+  box-sizing: border-box;
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.75rem;
+  font-weight: 800;
+  text-align: center;
+  cursor: pointer;
+}
+
+.reminder-btn--primary {
+  background: #ff5fb0;
+  color: #0c0710;
+}
+
+.reminder-btn--quiet {
+  border: 2px solid #2e2240;
+  color: #c7b8d1;
+}
+
+.reminder-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.reminder-note {
+  margin: 0.7rem 0 0;
+  font-size: 0.85rem;
+  color: #9d8fa9;
+}
+
+.reminder-note--ok {
+  color: #f4eef6;
+}
+
+/* ------------------------------------------------------------- the sheet -- */
+
+.reminder-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(5, 2, 8, 0.72);
+  padding: 1rem;
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+}
+
+.reminder-sheet {
+  width: 100%;
+  max-width: 26rem;
+}
+
+.reminder-sheet .reminder-card {
+  margin: 0;
+}

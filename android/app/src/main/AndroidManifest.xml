@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
@@ -102,6 +103,11 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Training reminders are scheduled inexact (see src/features/reminders).
+         The notifications plugin declares the exact-alarm permission; removing
+         it keeps the plugin from ever sending anyone to the system's "Alarms &
+         reminders" settings page, and keeps Play's exact-alarm policy out of it. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />
     <uses-permission android:name="com.android.vending.BILLING" />
 
     <!--
