@@ -3,8 +3,12 @@
 **Date:** 2026-12-11 (TestFlight build from branch `feat/sales-growth`)
 **versionCode:** 129
 **Type:** Minor, both stores. Training reminders and a paywall headline that
-names what was tapped. **Not released**: on TestFlight for device testing
-first; `main` is untouched until it passes.
+names what was tapped. Device-tested on TestFlight, merged to `main` as
+`6334bc5`.
+
+**Submitted 2026-12-11:** App Store version "122" (build 122, 1.29.0) →
+Waiting for Review. Play production release 129 (1.29.0), 100% rollout →
+In review (managed publishing off, so it goes live on approval).
 
 ---
 
