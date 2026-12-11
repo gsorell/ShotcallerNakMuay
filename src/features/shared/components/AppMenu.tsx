@@ -8,6 +8,7 @@ import {
   markReviewDone,
   openStoreReviewPage,
 } from "@/features/review";
+import { ReminderSheet, isRemindersSupported } from "@/features/reminders";
 import { AnalyticsEvents, trackEvent } from "@/utils/analytics";
 import "./AppMenu.css";
 
@@ -70,6 +71,7 @@ export default function AppMenu({
   showStreakBadge = false,
 }: AppMenuProps) {
   const [open, setOpen] = useState(false);
+  const [remindersOpen, setRemindersOpen] = useState(false);
   // The badge is news, not a fixture: it shows once per streak day, and
   // opening the menu — where the streak sits beside Workout Logs — reads it.
   const streakId = streak > 0 ? `${streakSince}:${streak}` : "";
@@ -197,6 +199,26 @@ export default function AppMenu({
                   <span className="app-menu-hint">How the app works</span>
                 </span>
               </button>
+              {/* Native only: the browser cannot schedule a notification
+                  that arrives with the app closed. */}
+              {isRemindersSupported() && (
+                <button
+                  type="button"
+                  role="menuitem"
+                  className="app-menu-item"
+                  onClick={() => {
+                    setOpen(false);
+                    setRemindersOpen(true);
+                  }}
+                >
+                  <span className="app-menu-text">
+                    <span className="app-menu-label">Training reminders</span>
+                    <span className="app-menu-hint">
+                      A nudge on the days you train
+                    </span>
+                  </span>
+                </button>
+              )}
               {/* Native only: the browser build has no listing of its own to
                   rate. Going to the store by hand also retires the automatic
                   ask — someone who came here to rate has been asked enough. */}
@@ -226,6 +248,9 @@ export default function AppMenu({
           </div>,
           document.body
         )}
+      {remindersOpen && (
+        <ReminderSheet onClose={() => setRemindersOpen(false)} />
+      )}
     </>
   );
 }

@@ -17,6 +17,12 @@ const config: CapacitorConfig = {
       style: "dark",
       overlaysWebView: true,
     },
+    // Training reminders (src/features/reminders). A monochrome status-bar
+    // icon; the app icon would render as a white square there on Android.
+    LocalNotifications: {
+      smallIcon: "ic_stat_reminder",
+      iconColor: "#ff5fb0",
+    },
   },
 };
 

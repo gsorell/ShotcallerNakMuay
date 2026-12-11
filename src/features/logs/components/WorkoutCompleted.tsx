@@ -16,6 +16,7 @@ import {
   usePaywall,
 } from "@/features/paywall";
 import { useReviewPrompt } from "@/features/review";
+import { ReminderOffer } from "@/features/reminders";
 import { useHomeStats } from "../hooks/useHomeStats";
 import { claimNewMilestone } from "../utils/milestones";
 import { claimNewCharms, readWorkoutHistory } from "../utils/charms";
@@ -570,6 +571,19 @@ export default function WorkoutCompleted({
       {reel}
 
       {primaryAction}
+
+      {/* Once per install, after a session that has just been finished, and
+          only once the upsell and any charm celebration are out of the way. */}
+      {!onBack && (
+        <ReminderOffer
+          finishedWorkouts={readWorkoutHistory().length}
+          momentIsRight={
+            upsell !== "pending" &&
+            !paywallOpen &&
+            celebrationQueue.length === 0
+          }
+        />
+      )}
 
       {/* Actions — outside the capture area. See WorkoutCompleted.css for why
           this is a hierarchy rather than a row of five equals. */}

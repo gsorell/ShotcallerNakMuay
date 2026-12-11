@@ -1,0 +1,1098 @@
+
+        <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A 30-Minute Muay Thai Workout at Home (No Equipment Needed)</title>
+    <meta name="description" content="A complete 30-minute Muay Thai workout you can do at home with no bag and no equipment: warm-up, five shadow boxing rounds, and a conditioning finisher.">
+    <link rel="canonical" href="https://shotcallermuaythai.app/blog/muay-thai-workout-at-home.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="A 30-Minute Muay Thai Workout at Home (No Equipment Needed)">
+    <meta property="og:description" content="A complete 30-minute Muay Thai workout you can do at home with no bag and no equipment: warm-up, five shadow boxing rounds, and a conditioning finisher.">
+    <meta property="og:url" content="https://shotcallermuaythai.app/blog/muay-thai-workout-at-home.html">
+    <meta property="og:image" content="https://shotcallermuaythai.app/assets/og-card.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://shotcallermuaythai.app/assets/og-card.jpg">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "A 30-Minute Muay Thai Workout at Home (No Equipment Needed)",
+      "description": "A complete 30-minute Muay Thai workout you can do at home with no bag and no equipment: warm-up, five shadow boxing rounds, and a conditioning finisher.",
+      "image": "https://shotcallermuaythai.app/assets/og-card.jpg",
+      "author": { "@type": "Organization", "name": "Shot Caller" },
+      "publisher": { "@type": "Organization", "name": "Shot Caller" }
+    }
+    </script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;800&display=swap">
+    <style>
+        /* ===================================================================
+           Palette taken from the technique sheets themselves. The silhouettes
+           are hot pink on transparent, so the ground has to stay dark for them
+           to glow; every neutral carries a violet bias rather than sitting on
+           a flat grey, which is what keeps the pink from looking pasted on.
+           Deliberately single-theme - this is the app's world, not a document.
+           =================================================================== */
+        :root {
+            --bg: #0c0710;
+            --card-bg: #16101f;
+            --panel-2: #1e1629;
+            --card-border: #2e2240;
+            --edge-2: #3d2d54;
+            --accent: #ff5fb0;
+            --accent-hover: #ff8ac6;
+            --cold: #7cc7f2;
+            --heading: #f4eef6;
+            --text: #c7b8d1;
+            --muted: #9d8fa9;
+            --dim: #6d6079;
+
+            /* Anton ships one weight (400). Never ask for a heavier one - the
+               browser synthesises a faux-bold and the condensed face smears. */
+            --display: 'Anton', Impact, 'Arial Narrow Bold', sans-serif;
+            --body: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+            --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: var(--body);
+            line-height: 1.7;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+        :focus-visible { outline: 2px solid var(--cold); outline-offset: 2px; }
+
+        .navbar {
+            background-color: #0a0510;
+            height: 94px;
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+            border-bottom: 1px solid var(--card-border);
+            padding: env(safe-area-inset-top) 0 0 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .navbar .logo {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            box-sizing: border-box;
+            border: none;
+            background: transparent;
+            text-decoration: none;
+            padding: 8px 12px;
+        }
+        .navbar img {
+            height: 100%;
+            max-height: 66px;
+            width: auto;
+            object-fit: contain;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        /* Wide enough for the index grid; the article container centres itself
+           at 720px inside it, so widening this does not widen running text.
+           (The old 980px silently clamped .container--wide, which is 1120.) */
+        .page-wrapper {
+            max-width: 1160px;
+            margin: 40px auto;
+            padding: 20px;
+            min-height: calc(100vh - 94px - 140px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Flat. The article sits directly on the ink ground; panels are for
+           things that are genuinely set apart, not for the page itself. */
+        .container {
+            width: 100%;
+            max-width: 720px;
+            margin: 0 auto;
+            background: none;
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
+            padding: 0;
+        }
+        .container--wide { max-width: 1120px; }
+
+        /* ------------------------------------------------------------ type */
+        h1, h2, h3 {
+            color: var(--heading);
+            font-family: var(--display);
+            font-weight: 400;
+            letter-spacing: 0.005em;
+            text-wrap: balance;
+            margin-top: 2em;
+            margin-bottom: 0.7em;
+        }
+        h1 {
+            font-size: clamp(2.1rem, 5.4vw, 3.05rem);
+            line-height: 1;
+            margin-top: 0;
+            margin-bottom: 0.35em;
+        }
+        h2 {
+            font-size: clamp(1.55rem, 3.4vw, 2rem);
+            line-height: 1.06;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 12px;
+        }
+        h3 { font-size: 1.3rem; line-height: 1.15; }
+        p { font-size: 1.115rem; margin-bottom: 1.5em; }
+        ul { margin-bottom: 1.5em; font-size: 1.115rem; padding-left: 20px; }
+        li { margin-bottom: 0.6em; }
+        li::marker { color: var(--accent); }
+        strong, .highlight { color: var(--heading); font-weight: 600; }
+
+        a { color: var(--cold); text-decoration: none; font-weight: 500; transition: color 0.2s, border-color 0.2s; }
+        a:hover { color: #a6dcf7; }
+        /* Underline only links sitting in running prose - cards and nav are
+           anchors too, and a rule on bare `a` puts a line under all of them. */
+        p a, li a, td a {
+            border-bottom: 1px solid rgba(124, 199, 242, 0.32);
+        }
+        p a:hover, li a:hover, td a:hover { border-bottom-color: var(--cold); }
+
+        .meta {
+            font-family: var(--mono);
+            color: var(--dim);
+            font-size: 0.82rem;
+            letter-spacing: 0.04em;
+            margin-bottom: 2.8em;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .meta strong { color: var(--muted); font-weight: 500; }
+
+        /* The author mark is a real technique sheet held on its extension
+           frame - square, like the figure boxes in the app's own shelf. */
+        .author-avatar {
+            width: 46px;
+            height: 46px;
+            border-radius: 3px;
+            background: var(--card-bg);
+            border: 1px solid var(--accent);
+            flex: none;
+            overflow: hidden;
+            clip-path: inset(0);
+        }
+        .author-avatar img {
+            display: block;
+            height: 100%;
+            width: 600%; /* 6 frames */
+            max-width: none;
+            /* -50% of a sheet six cells wide is three cells across, landing on frame 4 (LANDED_FRAME) */
+            transform: translateX(-50%);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2.2em 0;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 3px;
+            overflow: hidden;
+            font-size: 1.02rem;
+        }
+        th, td { padding: 13px 16px; border: 1px solid var(--card-border); text-align: left; }
+        th {
+            background: var(--panel-2);
+            color: var(--muted);
+            font-family: var(--mono);
+            font-size: 0.74rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        /* --------------------------------------------------------- callout */
+        .verdict {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-left: 2px solid var(--accent);
+            border-radius: 0 3px 3px 0;
+            padding: 22px 24px;
+            margin: 2.5em 0;
+        }
+        .verdict h3 {
+            margin: 0 0 10px;
+            font-family: var(--mono);
+            font-weight: 500;
+            font-size: 0.78rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+        .verdict p:last-child { margin-bottom: 0; }
+
+        /* ----------------------------------------------------- index chrome */
+        .masthead {
+            text-align: left;
+            padding: 8px 0 34px;
+            border-bottom: 1px solid var(--card-border);
+            margin-bottom: 34px;
+        }
+        .masthead-kicker {
+            display: inline-block;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 18px;
+        }
+        .masthead h1 {
+            font-size: clamp(2.6rem, 7vw, 4.4rem);
+            text-transform: uppercase;
+            line-height: 0.94;
+            margin: 0 0 16px;
+        }
+        .masthead h1 em { font-style: normal; color: var(--accent); }
+        .masthead p { font-size: 1.1rem; color: var(--muted); max-width: 58ch; margin: 0; }
+
+        .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
+        .filter-pill {
+            font-family: var(--mono);
+            font-size: 0.74rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text);
+            background: transparent;
+            border: 1px solid var(--edge-2);
+            border-radius: 3px;
+            padding: 9px 15px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .filter-pill:hover { border-color: var(--accent); color: var(--accent); }
+        .filter-pill.active { background: var(--accent); border-color: var(--accent); color: #180a12; }
+
+        .category-chip {
+            display: inline-block;
+            /* The grid cards are column flex containers, which stretch a plain
+               inline-block child to the full card width. The chip has a solid
+               background, so that reads as a coloured bar rather than a tag. */
+            align-self: flex-start;
+            font-family: var(--mono);
+            font-size: 0.66rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.11em;
+            padding: 4px 9px;
+            border-radius: 2px;
+            margin-bottom: 14px;
+            color: #12070f;
+        }
+
+        /* The lead story borrows the "selected" treatment from the app's own
+           panes: neon edge, warmed ground. Everything else stays quiet. */
+        .featured-card {
+            display: block;
+            background: #1a0f18;
+            border: 1px solid var(--accent);
+            border-radius: 3px;
+            padding: 36px;
+            margin-bottom: 40px;
+            text-decoration: none !important;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .featured-card:hover { background: #22131f; transform: translateY(-2px); }
+        .featured-label {
+            display: block;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+        .featured-card h2 { font-size: clamp(1.7rem, 3.6vw, 2.2rem); margin: 0 0 14px; border: none; padding: 0; }
+        .featured-card p { font-size: 1.08rem; color: var(--text); margin-bottom: 18px; }
+
+        .post-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 3px;
+            padding: 24px;
+            margin-bottom: 20px;
+            transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+            display: block;
+            text-decoration: none !important;
+        }
+        .post-card:hover { transform: translateY(-2px); border-color: var(--accent); background: var(--panel-2); }
+        .post-card h2 {
+            border: none;
+            padding: 0;
+            margin: 0 0 10px;
+            font-size: 1.32rem;
+            line-height: 1.1;
+            color: var(--heading) !important;
+        }
+        .post-card p { margin: 0; font-size: 1rem; color: var(--muted); }
+
+        .post-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; align-items: start; }
+        .post-grid .post-card { margin-bottom: 0; display: flex; flex-direction: column; }
+
+        .card-meta {
+            font-family: var(--mono);
+            color: var(--dim);
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            margin-top: 16px;
+        }
+        .read-more {
+            display: inline-flex;
+            align-self: flex-start;
+            align-items: center;
+            gap: 6px;
+            margin-top: 14px;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+        .post-card:hover .read-more, .featured-card:hover .read-more { color: var(--accent-hover); }
+
+        /* --------------------------------------------------- article chrome */
+        .back-link-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 28px;
+        }
+        .back-link-top:hover { color: var(--accent-hover); }
+        .back-link {
+            display: inline-block;
+            margin-top: 4em;
+            border-top: 1px solid var(--card-border);
+            padding-top: 1.6em;
+            width: 100%;
+            text-align: left;
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        .article-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+        .article-eyebrow .category-chip { margin-bottom: 0; }
+        .read-time {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--dim);
+        }
+
+        .post-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 3em; padding-top: 2em; border-top: 1px solid var(--card-border); }
+        .post-nav a {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 3px;
+            padding: 16px 18px;
+            text-decoration: none !important;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+        .post-nav a:hover { border-color: var(--accent); transform: translateY(-2px); }
+        .post-nav-label {
+            display: block;
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        .post-nav-title { color: var(--heading); font-family: var(--display); font-weight: 400; font-size: 1.05rem; line-height: 1.15; display: block; }
+        .post-nav-next { text-align: right; }
+
+        .related-section { margin-top: 3.4em; }
+        .related-section h3 { border: none; padding: 0; margin: 0 0 0.2em; font-size: 1.5rem; }
+        .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; margin-top: 1.2em; }
+        .related-grid .post-card { padding: 20px; margin-bottom: 0; }
+        .related-grid .post-card h2 { font-size: 1.08rem; }
+
+        /* ------------------------------------------------ app screenshots */
+        /* Phone captures, so they are held to a phone's width rather than let
+           loose across the column - a 720px-wide screenshot of a 420px screen
+           reads as a mistake. */
+        .shot { margin: 2.6em 0; }
+        .shot img {
+            display: block;
+            width: 100%;
+            max-width: 330px;
+            /* REQUIRED alongside the width/height attributes. Those attributes
+               are presentational hints, so without this the intrinsic height
+               (1800px) wins and every screenshot renders stretched to 2.5x. */
+            height: auto;
+            margin: 0 auto;
+            border: 1px solid var(--card-border);
+            border-radius: 4px;
+        }
+        .shot figcaption {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--dim);
+            text-align: center;
+            margin-top: 14px;
+            line-height: 1.6;
+        }
+        .shot-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+        .shot-pair img { max-width: 100%; }
+        @media (max-width: 520px) {
+            .shot-pair { grid-template-columns: 1fr; }
+        }
+
+        /* ----------------------------------------------- photographs */
+        /* Not a phone capture, so it is NOT held to .shot's 330px - a
+           landscape photo clamped to a phone's width reads as a thumbnail.
+           Full column, and allowed to bleed slightly wider than the 720px
+           text measure on roomy screens because the subject is a crowd. */
+        .photo { margin: 2.8em 0; }
+        .photo img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid var(--card-border);
+            border-radius: 4px;
+        }
+        .photo figcaption {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--dim);
+            text-align: center;
+            margin-top: 14px;
+            line-height: 1.6;
+        }
+        @media (min-width: 900px) {
+            .photo--wide { width: 860px; margin-left: -70px; margin-right: -70px; }
+        }
+
+        /* ------------------------------------------ technique figures */
+        /* The app's own sprite sheets, run at the app's own tempo. Each sheet
+           is 1536x256: six 256px cells laid out left to right. The <img> is
+           sized to 600% of its cell so one cell fills the window, and the
+           animation slides it by exactly its own width over six discrete
+           steps - so every stop lands on a cell boundary. Sub-pixel drift
+           here shows up as a sliver of the next frame down the edge, which is
+           why this is a percentage of the image rather than a pixel count.
+           SPRITE_FRAMES = 6 and the 1.15s period both mirror the app. */
+        .figure-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin: 2.6em 0;
+        }
+        .tfig {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 3px;
+            padding: 10px 10px 14px;
+            text-align: center;
+        }
+        /* --ink is the per-sheet centring nudge, in percent of one cell. Five
+           sheets frame their figure left of centre (see INK_CENTRE in
+           techniqueSprites.ts) and this element is exactly one cell wide, so
+           the number carries over unchanged from the app.
+           It goes on the WINDOW, not on the image, and that is the whole
+           trick: the clip is applied in this element's own coordinates and
+           only then is the result moved, so the cell is never re-cropped.
+           Sliding the image instead would drag 9.8% of the PREVIOUS frame in
+           at the left edge - which is the sliver the app's own note warns
+           about. The image keeps the transform property to itself for the
+           frame-stepping animation, so the two never collide. */
+        .tfig-cell {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            transform: translateX(var(--ink, 0%));
+        }
+        .tfig-cell img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 600%;      /* six frames */
+            max-width: none;
+            animation: sprite-run 1.15s steps(6) infinite;
+        }
+        /* -100% of the IMAGE is six cells across, so steps(6) stops on each. */
+        @keyframes sprite-run {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-100%); }
+        }
+        .tfig-name {
+            display: block;
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-top: 8px;
+            line-height: 1.4;
+        }
+        .tfig-num { color: var(--accent); }
+        .figure-row-caption {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--dim);
+            text-align: center;
+            margin: -1.4em 0 2.6em;
+            line-height: 1.6;
+        }
+        @media (max-width: 560px) {
+            .figure-row { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        /* --------------------------------------- technique reference grid */
+        /* The whole sheet library as a lookup table, for the one post that is
+           a reference rather than an essay. The cells are the .tfig/.tfig-cell
+           mechanics above, unchanged - one cell wide, 600% image, six discrete
+           steps - which is what lets the reduced-motion rule at the bottom of
+           this sheet keep holding the extension frame here too. What is new is
+           the density, the per-card text, and the two toggles.
+           It breaks the 720px reading column on purpose. Running prose wants a
+           narrow measure; a table of figures wants to be scanned. */
+        .ref-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 1.6em 0 3em;
+        }
+        @media (min-width: 900px) {
+            .ref-grid {
+                width: 860px;
+                margin-left: -70px;
+                margin-right: -70px;
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        @media (max-width: 560px) {
+            .ref-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        }
+        .ref-grid .tfig { padding: 8px 8px 13px; }
+        .ref-thai {
+            display: block;
+            font-family: var(--mono);
+            font-size: 0.63rem;
+            letter-spacing: 0.07em;
+            color: var(--dim);
+            margin-top: 3px;
+        }
+        .ref-cue {
+            display: block;
+            font-size: 0.79rem;
+            line-height: 1.5;
+            color: var(--muted);
+            text-align: left;
+            margin-top: 9px;
+            padding-top: 9px;
+            border-top: 1px solid var(--card-border);
+        }
+
+        /* Southpaw. Every sheet was shot orthodox, so the mirror is a flip of
+           the cell - and the centring nudge has to flip with it, because a
+           figure sitting left of centre sits RIGHT of centre once mirrored.
+           Order is what does that: the flip comes first, so the slide is taken
+           in the mirrored frame and reverses for free. No second value needed.
+           Same composition as .technique-sprite in the app, deliberately.
+           It goes on the CELL rather than the image because the image is busy
+           carrying the frame-stepping animation, and the two cannot share the
+           transform property. */
+        .ref-grid.is-southpaw .tfig-cell {
+            transform: scaleX(-1) translateX(var(--ink, 0%));
+        }
+        /* Freeze holds LANDED_FRAME: -50% of a six-cell sheet is three cells
+           across, so it stops on the fourth - the extension pose. Same number
+           the reduced-motion rule uses, for the same reason. */
+        .ref-grid.is-frozen .tfig-cell img {
+            animation: none;
+            transform: translateX(-50%);
+        }
+        .ref-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+            background: var(--panel-2);
+            border: 1px solid var(--card-border);
+            border-radius: 3px;
+            padding: 13px;
+            margin: 2.2em 0 1.4em;
+        }
+        @media (min-width: 700px) {
+            /* Parks under the 94px navbar. Worth the stickiness on a page you
+               scroll for several minutes; not worth the screen it would cost
+               on a phone, where the toolbar wraps to two rows. */
+            .ref-tools { position: sticky; top: 94px; z-index: 50; }
+        }
+        .ref-tools-label {
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--dim);
+        }
+
+        /* ------------------------------------------- technique viewing mode */
+        /* A looping silhouette shows the shape but not the order. Six frames
+           in 1.15s is under 200ms a pose - the whole point when you want the
+           rhythm, and useless when you want to know where the rear heel is at
+           the moment of extension. So the card opens: bigger figure, and a
+           transport to stop it and step.
+           Same bargain the app strikes in TechniqueViewer.tsx, including the
+           two things that look like quirks and are not. Pausing holds
+           LANDED_FRAME rather than wherever the loop was, because CSS
+           animation position cannot be read back and "pause exactly here" is
+           therefore not on offer; landing on the frame the sheet was built
+           around beats landing on an arbitrary one. And playing restarts from
+           frame one, for the same reason. */
+        .ref-open {
+            display: block;
+            width: 100%;
+            padding: 0;
+            border: 0;
+            background: none;
+            cursor: zoom-in;
+        }
+        .ref-open:focus-visible { outline: 2px solid var(--cold); outline-offset: 3px; }
+
+        .ref-lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(6, 2, 10, 0.86);
+            -webkit-backdrop-filter: blur(3px);
+            backdrop-filter: blur(3px);
+        }
+        /* The hidden attribute is display:none, but the rule above sets
+           display:flex on the same element and wins. Say it again, louder.
+           (No backticks anywhere in this sheet: it lives inside a template
+           literal in generate_blog.mjs, and one would end the string.) */
+        .ref-lightbox[hidden] { display: none; }
+
+        .ref-view {
+            position: relative;
+            background: var(--card-bg);
+            border: 1px solid var(--edge-2);
+            border-radius: 3px;
+            padding: 22px;
+            max-width: 560px;
+            width: 100%;
+            max-height: 100%;
+            overflow-y: auto;
+            text-align: center;
+        }
+        .ref-close {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 34px;
+            height: 34px;
+            line-height: 1;
+            font-size: 1.3rem;
+            color: var(--muted);
+            background: none;
+            border: 1px solid transparent;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        .ref-close:hover { color: var(--accent); border-color: var(--edge-2); }
+
+        .ref-view-title {
+            font-family: var(--display);
+            font-weight: 400;
+            color: var(--heading);
+            font-size: 1.5rem;
+            line-height: 1.1;
+            margin: 0 34px 2px;
+        }
+        .ref-view-title .tfig-num { color: var(--accent); }
+        .ref-view-thai {
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.08em;
+            color: var(--dim);
+            margin: 0 0 14px;
+        }
+
+        /* The figure is the play/pause target - the thing you are already
+           looking at, rather than a control sitting beside it. */
+        .ref-view-figure {
+            display: block;
+            margin: 0 auto;
+            padding: 0;
+            border: 0;
+            background: none;
+            cursor: pointer;
+            width: min(72vw, 42vh, 380px);
+        }
+        .ref-view-figure:focus-visible { outline: 2px solid var(--cold); outline-offset: 3px; }
+        .ref-lightbox.is-southpaw .ref-view-figure .tfig-cell,
+        .ref-lightbox.is-southpaw .ref-view-thumb .tfig-cell {
+            transform: scaleX(-1) translateX(var(--ink, 0%));
+        }
+
+        /* The filmstrip. Six stills of the sheet, which is what tells you
+           whether the frame you are looking at is the one you wanted. */
+        .ref-view-strip {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin: 14px 0 12px;
+        }
+        .ref-view-thumb {
+            width: 52px;
+            padding: 2px;
+            border: 1px solid var(--card-border);
+            border-radius: 3px;
+            background: none;
+            cursor: pointer;
+        }
+        .ref-view-thumb:hover { border-color: var(--edge-2); }
+        .ref-view-thumb--on { border-color: var(--accent); }
+
+        .ref-view-transport {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .ref-step, .ref-play {
+            font-family: var(--mono);
+            font-size: 0.74rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text);
+            background: transparent;
+            border: 1px solid var(--edge-2);
+            border-radius: 3px;
+            padding: 8px 13px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .ref-step:hover, .ref-play:hover { border-color: var(--accent); color: var(--accent); }
+        .ref-view-count {
+            font-family: var(--mono);
+            font-size: 0.74rem;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+            min-width: 4.5em;
+        }
+        .ref-view-cue {
+            font-size: 0.92rem;
+            line-height: 1.55;
+            color: var(--muted);
+            margin: 16px 0 0;
+        }
+        .ref-view-hint {
+            font-family: var(--mono);
+            font-size: 0.64rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--dim);
+            margin: 12px 0 0;
+        }
+        @media (max-width: 560px) {
+            .ref-view { padding: 18px 14px; }
+            .ref-view-thumb { width: 40px; }
+            .ref-view-hint { display: none; }
+        }
+
+        .hero { background: var(--card-bg); border: 1px solid var(--card-border); padding: 30px; border-radius: 3px; margin-bottom: 40px; }
+        .hero h1 { margin-top: 0; font-size: 2.1rem; }
+        .hero p { color: var(--muted); margin-bottom: 0; }
+
+        /* ------------------------------------------------------ store CTA */
+        /* The reason this block exists: every CTA on this site used to point
+           at "/", the PWA - which cannot sell Pro, because RevenueCat is never
+           configured on web. A reader who wanted the app had to find the
+           stores themselves. These are the only links here that lead to a
+           purchase, so they get the accent and the full width. */
+        .store-cta {
+            background: linear-gradient(160deg, var(--panel-2), var(--card-bg));
+            border: 1px solid var(--edge-2);
+            border-radius: 3px;
+            padding: 30px;
+            margin: 50px 0 10px;
+            text-align: center;
+        }
+        .store-cta h3 {
+            font-family: var(--display);
+            font-size: 1.8rem;
+            font-weight: 400;
+            letter-spacing: 0.01em;
+            color: var(--heading);
+            margin: 0 0 10px;
+        }
+        .store-cta p { color: var(--muted); margin: 0 auto 22px; max-width: 46ch; }
+        .store-cta-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+        .store-cta-button {
+            display: inline-block;
+            padding: 13px 24px;
+            border-radius: 3px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            border: 1px solid var(--accent);
+            background: var(--accent);
+            color: #1a0a12;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+        .store-cta-button:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+        .store-cta-button--alt { background: transparent; color: var(--accent); }
+        .store-cta-button--alt:hover { background: rgba(255,95,176,0.12); color: var(--accent-hover); }
+        .store-cta-note { color: var(--dim); font-size: 0.82rem; margin: 18px 0 0; }
+
+        /* ---------------------------------------------------------- footer */
+        .app-footer {
+            margin-top: 60px;
+            background: #0a0510;
+            border-top: 1px solid var(--card-border);
+            padding: 26px 16px
+                calc(var(--footer-padding-bottom, 2rem) + env(safe-area-inset-bottom, 0px));
+        }
+        .app-footer-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            max-width: 600px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+        .app-footer-logo {
+            width: 38px;
+            height: 38px;
+            border-radius: 3px;
+            object-fit: cover;
+            opacity: 0.75;
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+        }
+        .app-footer-logo:hover { opacity: 1; }
+        .app-footer-link {
+            color: var(--dim);
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+        }
+        .app-footer-link:hover { color: var(--accent); }
+        .app-footer-social img { width: 24px; height: 24px; opacity: 0.55; transition: opacity 0.2s ease; }
+        .app-footer-social:hover img { opacity: 1; }
+
+        @media (max-width: 600px) {
+            .post-nav { grid-template-columns: 1fr; }
+            .post-nav-next { text-align: left; }
+            .featured-card { padding: 26px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+            .post-card:hover, .post-nav a:hover, .featured-card:hover { transform: none; }
+            /* Hold LANDED_FRAME rather than letting the sheet stop wherever
+               the 0.01ms override leaves it: -50% of a six-cell sheet is three
+               cells across, which is frame 4 - the extension pose. */
+            .tfig-cell img { animation: none; transform: translateX(-50%); }
+        }
+    </style>
+
+</head>
+<body>
+    <div class="navbar app-header">
+        <a href="/" class="logo">
+            <img src="/assets/Logo_Header_Banner_Smooth.webp" alt="Shot Caller">
+        </a>
+    </div>
+    <div class="page-wrapper">
+        <div class="container ">
+
+        <a href="/blog/index.html" class="back-link-top">&larr; All Articles</a>
+        
+    <div class="article-eyebrow">
+        <span class="category-chip" style="background: #5fd6a8;">Training Plans</span>
+        <span class="read-time">2 min read</span>
+    </div>
+
+        
+            <h1>A 30-Minute Muay Thai Workout at Home (No Equipment Needed)</h1>
+            
+    <div class="meta">
+        <div class="author-avatar">
+            <img src="/assets/technique/head-kick.webp" alt="Author">
+        </div>
+        <div>
+            <div>By <strong>Shotcaller Sam</strong></div>
+            <div>December 11, 2026</div>
+        </div>
+    </div>
+
+            <p>You don’t need a gym, a bag, or a partner to get a real Muay Thai workout. You need about six feet of floor and thirty minutes. This session is built the way a Thai camp structures training — warm-up, technique, pressure, conditioning — scaled down to fit a living room.</p>
+
+            <h2>Minutes 0–5: Warm-Up</h2>
+            <ul>
+                <li><strong>1 minute</strong> of light bouncing on the balls of your feet, in stance.</li>
+                <li><strong>1 minute</strong> of arm circles, hip circles, and leg swings (front-to-back and side-to-side).</li>
+                <li><strong>3 minutes</strong> of easy shadow boxing: single jabs, crosses and teeps at half speed. Get the joints moving before you load them.</li>
+            </ul>
+
+            <h2>Minutes 5–25: Five Rounds</h2>
+            <p>Five rounds of 3 minutes, with 1 minute of rest between them. Each round has one job:</p>
+            <ul>
+                <li><strong>Round 1 — Hands.</strong> Jab, cross, hooks, uppercuts. Move your feet between combinations.</li>
+                <li><strong>Round 2 — Kicks and teeps.</strong> Rear kick, lead teep, switch kick. Hands up while you kick; reset your stance every time.</li>
+                <li><strong>Round 3 — Mixed combinations.</strong> Punches into kicks: jab–cross–rear kick, cross–hook–low kick. (<a href="/blog/muay-thai-combos-for-beginners.html">Twelve combinations to choose from.</a>)</li>
+                <li><strong>Round 4 — Close range.</strong> Knees and elbows, as if in the clinch. Short, sharp, hips forward.</li>
+                <li><strong>Round 5 — Pressure.</strong> Everything, at a faster pace. Last 30 seconds: as many rear kicks as you can, alternating sides, with good form.</li>
+            </ul>
+            <p>Living in an apartment? Land your kicks and knees with control and skip the jumping switch kicks. (<a href="/blog/small-apartment-muay-thai-training.html">Small-space tips here.</a>)</p>
+
+            <figure class="shot">
+                <img src="/assets/blog/app-callout.webp" alt="A live round in Shot Caller: Round 1 of 5, a 2:52 round clock, and the technique Low Kick called on screen above Pause and Stop." loading="lazy" width="840" height="1440">
+                <figcaption>Five 3-minute rounds, called out loud, with the rest timed for you.</figcaption>
+            </figure>
+
+            <h2>Minutes 25–30: Conditioning Finisher</h2>
+            <p>Two rounds of this circuit, 30 seconds each, no rest within a round:</p>
+            <ul>
+                <li><strong>Fast alternating knees</strong> (hands reaching for an imaginary clinch)</li>
+                <li><strong>Push-ups</strong></li>
+                <li><strong>Teep–teep–teep</strong>, alternating legs</li>
+                <li><strong>Sit-ups or a plank</strong></li>
+            </ul>
+            <p>Then a minute of walking and slow breathing to cool down.</p>
+
+            <h2>How Often?</h2>
+            <p>Three times a week is a strong start for beginners, with a rest day between sessions. Consistency beats intensity: three ordinary sessions every week for two months will do more for you than one brutal session that leaves you sore for five days. (<a href="/blog/is-muay-thai-good-for-weight-loss.html">What to expect for fitness and weight loss.</a>)</p>
+
+            <h2>Let Someone Else Call It</h2>
+            <p>The hardest part of training at home is that you’re also the coach — deciding what to throw next, watching the clock, keeping the pace honest. <strong><a href="/">Shot Caller</a></strong> runs the rounds and calls the combinations out loud, in real Muay Thai styles, so all you have to do is react. Set five 3-minute rounds with a minute’s rest and press start.</p>
+
+            <div class="verdict">
+                <h3>Thirty Minutes, Three Times a Week</h3>
+                <p>No bag, no gym, no commute. Warm up, five rounds with a job each, a short finisher. Do it three times a week and you are training Muay Thai — not just thinking about it.</p>
+            </div>
+
+            
+        
+    <div class="store-cta">
+        <h3>Train To It Tonight</h3>
+        <p>Shot Caller calls real Muay Thai combinations out loud while you work. Free to start &mdash; the round timer, Freestyle and Nak Muay Newb cost nothing.</p>
+        <div class="store-cta-buttons">
+            <a href="https://apps.apple.com/us/app/shot-caller-nak-muay/id6757487630?ct=muay-thai-workout-at-home&mt=8" class="store-cta-button">Download on iPhone &amp; iPad</a>
+            <a href="https://play.google.com/store/apps/details?id=com.shotcallernakmuay.app&referrer=utm_source%3Dblog%26utm_medium%3Dorganic%26utm_campaign%3Dmuay-thai-workout-at-home" class="store-cta-button store-cta-button--alt">Get it on Google Play</a>
+        </div>
+        <p class="store-cta-note">Prefer to try it in the browser first? <a href="/app">Open the web version</a>.</p>
+    </div>
+
+        
+    <div class="related-section">
+        <h3>You Might Also Like</h3>
+        <div class="related-grid">
+            
+    <a href="/blog/small-apartment-muay-thai-training.html" class="post-card" data-tag="Training Plans">
+        <span class="category-chip" style="background: #5fd6a8;">Training Plans</span>
+        <h2>How to Train Muay Thai in a Small Apartment (No Bag, No Space, No Problem)</h2>
+        <p>You do not need a garage gym to train Muay Thai. Here is how to run a full shadow boxing session in a small apartment, hotel room, or dorm without disturbing your neighbors.</p>
+        <div class="card-meta">Aug 30, 2026 &middot; 2 min read</div>
+        <span class="read-more">Read More &rarr;</span>
+    </a>
+
+    <a href="/blog/hybrid-muay-thai-calisthenics-workout.html" class="post-card" data-tag="Training Plans">
+        <span class="category-chip" style="background: #5fd6a8;">Training Plans</span>
+        <h2>Building a Hybrid Muay Thai + Calisthenics Workout: Strength Training Without a Gym</h2>
+        <p>Combine Muay Thai striking with bodyweight strength work. Here is how to structure a hybrid calisthenics and combo-generator workout for full-body conditioning.</p>
+        <div class="card-meta">Aug 27, 2026 &middot; 2 min read</div>
+        <span class="read-more">Read More &rarr;</span>
+    </a>
+
+    <a href="/blog/structuring-5-round-heavy-bag-workout.html" class="post-card" data-tag="Training Plans">
+        <span class="category-chip" style="background: #5fd6a8;">Training Plans</span>
+        <h2>The Ultimate 5-Round Heavy Bag Workout Structure</h2>
+        <p>A complete round-by-round layout for a 15-minute heavy bag session that builds cardio, power, and technique.</p>
+        <div class="card-meta">Aug 14, 2026 &middot; 2 min read</div>
+        <span class="read-more">Read More &rarr;</span>
+    </a>
+
+        </div>
+    </div>
+
+        
+    <div class="post-nav">
+        <a href="/blog/muay-thai-combos-for-beginners.html"><span class="post-nav-label">&larr; Previous</span><span class="post-nav-title">Muay Thai Combos for Beginners: 12 Combinations to Drill First</span></a>
+        <a href="/blog/record-my-session-highlight-reel.html" class="post-nav-next"><span class="post-nav-label">Next &rarr;</span><span class="post-nav-title">Film Your Rounds: Shot Caller Now Cuts You A Highlight Reel</span></a>
+    </div>
+
+        <a href="/blog/index.html" class="back-link">&larr; Back to all posts</a>
+        
+        </div>
+    </div>
+    <footer class="app-footer">
+        <div class="app-footer-content">
+            <a href="/">
+                <img src="/assets/logo_icon.webp" alt="Logo" class="app-footer-logo">
+            </a>
+            <a href="/app" class="app-footer-link">Open the app</a>
+            <a href="/privacy-policy.html" class="app-footer-link">Privacy</a>
+            <a href="/terms.html" class="app-footer-link">Terms</a>
+            <a href="https://www.instagram.com/shotcaller_muay_thai/" target="_blank" rel="noopener noreferrer" class="app-footer-social" aria-label="Instagram">
+                <img src="/assets/icon.instagram.webp" alt="Instagram">
+            </a>
+        </div>
+    </footer>
+</body>
+</html>
+
+    
