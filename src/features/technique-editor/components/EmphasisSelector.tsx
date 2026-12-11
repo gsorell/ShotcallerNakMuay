@@ -102,6 +102,16 @@ export const EmphasisSelector: React.FC<EmphasisSelectorProps> = ({
     return [...free, ...locked];
   }, [emphasisList, isPro]);
 
+  // Quoted by the paywall's headline ("Plus 11 more fighting styles").
+  const lockedStyleCount = useMemo(
+    () =>
+      isPro
+        ? 0
+        : orderedList.filter((s) => !isFreeEmphasis(s.key as EmphasisKey))
+            .length,
+    [orderedList, isPro]
+  );
+
   // --- Reordering ---
   // Done here, on the grid it changes, rather than on the Technique Manager:
   // moving a tile where you can see it land needs no explaining, where arrows
@@ -274,7 +284,10 @@ export const EmphasisSelector: React.FC<EmphasisSelectorProps> = ({
                 // A tile is something to move while reordering, not to pick.
                 if (reordering) return;
                 if (locked) {
-                  openPaywall("style_tile");
+                  openPaywall("style_tile", {
+                    styleName: style.label,
+                    lockedStyleCount,
+                  });
                 } else {
                   toggleEmphasis(style.key as EmphasisKey);
                 }

@@ -11,12 +11,14 @@ import {
   describeIntroOffer,
   monthlyEquivalent,
 } from "./pricing";
+import { PRODUCT_NAME, paywallPitch, type PaywallDetail } from "./paywallCopy";
 
 const TERMS_URL = "https://shotcallermuaythai.app/terms.html";
 const PRIVACY_URL = "https://shotcallermuaythai.app/privacy-policy.html";
 
 interface PaywallModalProps {
   source?: string;
+  detail?: PaywallDetail;
   onClose: () => void;
 }
 
@@ -45,6 +47,7 @@ function metaFor(pkg: PurchasesPackage): PackageMeta {
 
 export const PaywallModal: React.FC<PaywallModalProps> = ({
   source,
+  detail,
   onClose,
 }) => {
   const { getPackages, purchase, restore, claimLegacyOwnership } =
@@ -156,6 +159,13 @@ export const PaywallModal: React.FC<PaywallModalProps> = ({
     [sorted]
   );
 
+  // The headline names what they reached for; the trial still gets its own
+  // banner below, so a contextual title loses nothing by not mentioning it.
+  const pitch = useMemo(
+    () => paywallPitch(source, detail, !!trialOffer && !isWeb),
+    [source, detail, trialOffer, isWeb]
+  );
+
   // Which row gets the visual weight. Annual is the one worth recommending —
   // it is the best value and the best retention — and a paywall where every
   // option looks identical asks the user to do the comparison themselves.
@@ -252,7 +262,7 @@ export const PaywallModal: React.FC<PaywallModalProps> = ({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Unlock Shotcaller Pro"
+      aria-label={`Unlock ${PRODUCT_NAME}`}
       onClick={() => dismiss("overlay")}
       style={styles.overlay}
     >
@@ -266,13 +276,8 @@ export const PaywallModal: React.FC<PaywallModalProps> = ({
           ✕
         </button>
 
-        <h2 style={styles.title}>
-          {trialOffer ? "Try Shotcaller Pro free" : "Unlock Shotcaller Pro"}
-        </h2>
-        <p style={styles.subtitle}>
-          Every fighting style, the technique editor, advanced training options,
-          and the full charm progression.
-        </p>
+        <h2 style={styles.title}>{pitch.title}</h2>
+        <p style={styles.subtitle}>{pitch.subtitle}</p>
 
         {/* Only ever rendered from a store-provided intro price, so it cannot
             claim a trial the store will not actually honour. */}
