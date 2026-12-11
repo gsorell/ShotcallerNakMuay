@@ -965,8 +965,8 @@ const renderHead = (title, metaDesc, url, bodyClass = '', image = DEFAULT_OG_IMA
       "headline": "${title}",
       "description": "${metaDesc}",
       "image": "${SITE}${image}",
-      "author": { "@type": "Organization", "name": "Shot Caller Nak Muay" },
-      "publisher": { "@type": "Organization", "name": "Shot Caller Nak Muay" }
+      "author": { "@type": "Organization", "name": "Shot Caller" },
+      "publisher": { "@type": "Organization", "name": "Shot Caller" }
     }
     </script>
     ${baseStyle}
@@ -974,7 +974,7 @@ const renderHead = (title, metaDesc, url, bodyClass = '', image = DEFAULT_OG_IMA
 <body>
     <div class="navbar app-header">
         <a href="/" class="logo">
-            <img src="/assets/Logo_Header_Banner_Smooth.webp" alt="Shot Caller Nak Muay">
+            <img src="/assets/Logo_Header_Banner_Smooth.webp" alt="Shot Caller">
         </a>
     </div>
     <div class="page-wrapper">
@@ -1086,7 +1086,7 @@ const appleUrl = (campaign) => {
 const renderStoreCta = (campaign) => `
     <div class="store-cta">
         <h3>Train To It Tonight</h3>
-        <p>Shot Caller Nak Muay calls real Muay Thai combinations out loud while you work. Free to start &mdash; the round timer, Freestyle and Nak Muay Newb cost nothing.</p>
+        <p>Shot Caller calls real Muay Thai combinations out loud while you work. Free to start &mdash; the round timer, Freestyle and Nak Muay Newb cost nothing.</p>
         <div class="store-cta-buttons">
             <a href="${appleUrl(campaign)}" class="store-cta-button">Download on iPhone &amp; iPad</a>
             <a href="${playUrl(campaign)}" class="store-cta-button store-cta-button--alt">Get it on Google Play</a>
@@ -1140,6 +1140,200 @@ const renderRelated = (related) => related.length === 0 ? '' : `
 
 
 const posts = [
+    {
+        filename: 'how-to-shadow-box-muay-thai.html',
+        title: 'How to Shadow Box for Muay Thai: A Beginner’s Step-by-Step Guide',
+        desc: 'Shadow boxing is the cheapest, most portable way to get better at Muay Thai. Here is how to do it properly: stance, the first strikes, defence, footwork, and a first three-round session.',
+        date: 'Dec 11, 2026',
+        tag: 'Technique',
+        content: `
+            <h1>How to Shadow Box for Muay Thai: A Beginner’s Step-by-Step Guide</h1>
+            ${renderMeta('Shotcaller Sam', 'December 11, 2026')}
+            <p>Shadow boxing is striking at nothing, on purpose. No bag, no partner, no pads — just you, a patch of floor, and the techniques. It is the one part of Muay Thai training every fighter does, from first-week beginners to stadium regulars, because it is where technique gets built before anything is pushing back.</p>
+            <p>It is also the part beginners most often do badly: flailing, holding their breath, throwing the same two punches for three minutes. Here is how to do it properly.</p>
+
+            <h2>1. Get Your Stance Right First</h2>
+            <p>Everything comes out of the stance, so spend the first minute of every session just standing in it.</p>
+            <ul>
+                <li><strong>Feet:</strong> about shoulder-width apart, lead foot pointing forward, rear foot turned out slightly. A Muay Thai stance is a little more square and upright than a boxing stance, so the lead leg is free to check kicks and teep.</li>
+                <li><strong>Weight:</strong> mostly on the back leg, light on the front foot, on the balls of both feet.</li>
+                <li><strong>Hands:</strong> high, around the forehead or brow, elbows in. Your hands start at your face and every strike comes back to it.</li>
+                <li><strong>Chin:</strong> tucked. Eyes up, looking at an imaginary opponent at chest height.</li>
+            </ul>
+            <p>If you are left-handed, mirror all of this — right foot forward. (<a href="/blog/southpaw-muay-thai-training-guide.html">More on training southpaw here.</a>)</p>
+
+            <h2>2. Learn Five Strikes Before You Learn Twenty</h2>
+            <p>Beginners try to use everything at once. Instead, start with the five that make up most of Muay Thai:</p>
+            <ol>
+                <li><strong>Jab</strong> — the lead-hand straight punch. Quick, snaps back.</li>
+                <li><strong>Cross</strong> — the rear-hand straight punch, with the rear hip turning through.</li>
+                <li><strong>Teep</strong> — the push kick with the lead leg, to the stomach. (<a href="/blog/mastering-the-teep.html">The full teep breakdown.</a>)</li>
+                <li><strong>Rear roundhouse kick</strong> — the signature Muay Thai kick: pivot on the lead foot, swing the hip over, land with the shin.</li>
+                <li><strong>Rear knee</strong> — drive the hip forward, pull the imaginary head down.</li>
+            </ol>
+            <p>Throw each one slowly, ten times, before you put them together. Slow is where you notice that your hands drop when you kick.</p>
+
+            <h2>3. The Three Rules of Good Shadow Boxing</h2>
+            <ul>
+                <li><strong>Always come back to guard.</strong> A strike isn’t finished when it lands; it’s finished when your hands are back at your face. This is the habit that matters most in a real fight, and shadow boxing is where it is built.</li>
+                <li><strong>Breathe out on every strike.</strong> A short, sharp exhale. Holding your breath is why beginners are exhausted after one round.</li>
+                <li><strong>Move between combinations.</strong> Step, angle off, reset your stance. Standing still and throwing is bag work without a bag.</li>
+            </ul>
+
+            <h2>4. Add Defence — It Is Half the Sport</h2>
+            <p>Every few combinations, defend something. The basic three:</p>
+            <ul>
+                <li><strong>Check:</strong> lift the lead shin to block an imagined kick.</li>
+                <li><strong>Block (high guard):</strong> bring the glove to the side of the head as a punch or kick comes in.</li>
+                <li><strong>Lean back:</strong> shift the weight to the back leg to let a kick pass.</li>
+            </ul>
+            <p>Then counter straight after: check, then a rear kick. Defend, then answer. (<a href="/blog/shadow-boxing-defense-drills.html">Defence drills for shadow boxing.</a>)</p>
+
+            <h2>5. Your First Session: Three Rounds</h2>
+            <ul>
+                <li><strong>Round 1 (2 minutes) — Technique.</strong> Single strikes only, slow, perfect form, back to guard every time.</li>
+                <li><strong>Round 2 (2 minutes) — Combinations.</strong> Two- and three-strike combos: jab–cross, jab–cross–rear kick, teep–cross. (<a href="/blog/muay-thai-combos-for-beginners.html">Twelve combinations to start with.</a>)</li>
+                <li><strong>Round 3 (2 minutes) — Defence and counters.</strong> Check–kick, block–cross, lean back–teep.</li>
+            </ul>
+            <p>Rest one minute between rounds. Three rounds, nine minutes including rest, is a complete first session.</p>
+
+            <figure class="shot">
+                <img src="/assets/blog/app-callout.webp" alt="A live round in Shot Caller: Round 1 of 5, a 2:52 round clock, and the technique Low Kick called on screen above Pause and Stop." loading="lazy" width="840" height="1440">
+                <figcaption>A called round: the strike is announced out loud, so your eyes stay on your imaginary opponent.</figcaption>
+            </figure>
+
+            <h2>The Problem With Shadow Boxing Alone</h2>
+            <p>After a few sessions, most people hit the same wall: they run out of ideas, or they throw the same three combinations on repeat. In a gym, the trainer fixes that by calling the strikes. On your own, nobody calls anything.</p>
+            <p>That is the gap <strong><a href="/">Shot Caller</a></strong> fills. It calls combinations out loud, in real Muay Thai styles, on a round timer — so you react instead of deciding, which is closer to how a fight actually works. The free <strong>Nak Muay Newb</strong> style sticks to beginner punches, kicks, knees and defence, and the <strong>Start Here</strong> path builds them up level by level.</p>
+
+            <div class="verdict">
+                <h3>Start Small, Start Today</h3>
+                <p>Stance, five strikes, back to guard, breathe out. Three rounds. That is all shadow boxing needs to be in week one — and it is the same thing the best fighters in the world are doing in week five hundred.</p>
+            </div>
+
+            <a href="/blog/index.html" class="back-link">&larr; Back to all posts</a>
+        `
+    },
+    {
+        filename: 'muay-thai-combos-for-beginners.html',
+        title: 'Muay Thai Combos for Beginners: 12 Combinations to Drill First',
+        desc: 'Twelve beginner Muay Thai combinations, from jab–cross to check-and-counter, with what each one teaches and how to drill it on the bag or in shadow boxing.',
+        date: 'Dec 11, 2026',
+        tag: 'Technique',
+        content: `
+            <h1>Muay Thai Combos for Beginners: 12 Combinations to Drill First</h1>
+            ${renderMeta('Shotcaller Sam', 'December 11, 2026')}
+            <p>Muay Thai has punches, kicks, knees, elbows and the clinch — the “art of eight limbs”. That is a lot of options, and beginners tend to either freeze or throw everything at once. The fix is a small set of combinations, drilled until they come out without thinking.</p>
+            <p>These twelve are a sensible first set. They are written for an orthodox stance (left foot forward); southpaws mirror them.</p>
+
+            <h2>Hands Into Kicks</h2>
+            <ol>
+                <li><strong>Jab – Cross.</strong> The foundation. Everything else builds on these two.</li>
+                <li><strong>Jab – Cross – Rear Kick.</strong> The classic Muay Thai finish: the cross turns your hips, which loads the rear kick on the same side.</li>
+                <li><strong>Jab – Rear Kick.</strong> The jab covers the distance and hides the kick.</li>
+                <li><strong>Cross – Lead Hook – Rear Low Kick.</strong> A favourite of Dutch-style kickboxing: punches upstairs, kick downstairs. (<a href="/blog/dutch-kickboxing-vs-muay-thai.html">Dutch kickboxing vs Muay Thai.</a>)</li>
+            </ol>
+
+            <h2>Using the Teep</h2>
+            <ol start="5">
+                <li><strong>Lead Teep – Cross.</strong> Push them back, then step in behind it.</li>
+                <li><strong>Jab – Cross – Lead Teep.</strong> Finish your punches by creating distance instead of standing in front of the return fire.</li>
+            </ol>
+
+            <h2>Knees and Elbows</h2>
+            <ol start="7">
+                <li><strong>Jab – Rear Knee.</strong> The jab brings their guard up; the knee goes through the middle.</li>
+                <li><strong>Cross – Lead Hook – Rear Knee.</strong> Punch your way in, finish at close range. The bread and butter of the knee-fighter style, <em>Muay Khao</em>. (<a href="/blog/solo-drills-muay-khao.html">Solo Muay Khao drills.</a>)</li>
+                <li><strong>Jab – Rear Elbow.</strong> Step in behind the jab and turn the rear elbow across. Short range only.</li>
+            </ol>
+
+            <h2>Defend, Then Answer</h2>
+            <ol start="10">
+                <li><strong>Check – Rear Kick.</strong> Block the kick with your shin, then kick back immediately — before they reset.</li>
+                <li><strong>Block – Cross – Rear Kick.</strong> High guard against the punch, then your own one-two finish.</li>
+                <li><strong>Lean Back – Rear Kick.</strong> Let their kick pass, then return it while they are still turning.</li>
+            </ol>
+
+            <h2>How to Drill Them</h2>
+            <ul>
+                <li><strong>One combination per round to start.</strong> Three minutes of the same combo, slow then fast, is how it becomes automatic.</li>
+                <li><strong>Guard back after every combo.</strong> The combination ends when your hands are home, not when the last strike lands.</li>
+                <li><strong>Then mix them.</strong> Once a few are automatic, the skill to train is <em>choosing</em> — reacting to a call instead of running a script.</li>
+            </ul>
+
+            <figure class="shot">
+                <img src="/assets/blog/app-setup.webp" alt="The style selection screen with Muay Mat and Muay Tae selected, above a bar setting rounds, length, rest and difficulty." loading="lazy" width="840" height="1880">
+                <figcaption>Pick a style and the round length; the combinations are called for you.</figcaption>
+            </figure>
+
+            <p>That last step is the hardest one to do alone, because you always know what is coming next. <strong><a href="/">Shot Caller</a></strong> calls combinations like these out loud during your rounds, in random order, so you have to react. The free <strong>Nak Muay Newb</strong> style starts with the basics; Pro styles like <em>Muay Khao</em>, <em>Muay Mat</em> and <em>Dutch Kickboxing</em> each call their own combinations, and you can <a href="/blog/building-custom-combinations.html">build your own</a> too.</p>
+
+            <div class="verdict">
+                <h3>Twelve Is Plenty</h3>
+                <p>Fighters with hundreds of fights still lean on a handful of combinations. Learn these twelve well — with your guard coming home every time — and you will have more than most people use in a real exchange.</p>
+            </div>
+
+            <a href="/blog/index.html" class="back-link">&larr; Back to all posts</a>
+        `
+    },
+    {
+        filename: 'muay-thai-workout-at-home.html',
+        title: 'A 30-Minute Muay Thai Workout at Home (No Equipment Needed)',
+        desc: 'A complete 30-minute Muay Thai workout you can do at home with no bag and no equipment: warm-up, five shadow boxing rounds, and a conditioning finisher.',
+        date: 'Dec 11, 2026',
+        tag: 'Training Plans',
+        content: `
+            <h1>A 30-Minute Muay Thai Workout at Home (No Equipment Needed)</h1>
+            ${renderMeta('Shotcaller Sam', 'December 11, 2026')}
+            <p>You don’t need a gym, a bag, or a partner to get a real Muay Thai workout. You need about six feet of floor and thirty minutes. This session is built the way a Thai camp structures training — warm-up, technique, pressure, conditioning — scaled down to fit a living room.</p>
+
+            <h2>Minutes 0–5: Warm-Up</h2>
+            <ul>
+                <li><strong>1 minute</strong> of light bouncing on the balls of your feet, in stance.</li>
+                <li><strong>1 minute</strong> of arm circles, hip circles, and leg swings (front-to-back and side-to-side).</li>
+                <li><strong>3 minutes</strong> of easy shadow boxing: single jabs, crosses and teeps at half speed. Get the joints moving before you load them.</li>
+            </ul>
+
+            <h2>Minutes 5–25: Five Rounds</h2>
+            <p>Five rounds of 3 minutes, with 1 minute of rest between them. Each round has one job:</p>
+            <ul>
+                <li><strong>Round 1 — Hands.</strong> Jab, cross, hooks, uppercuts. Move your feet between combinations.</li>
+                <li><strong>Round 2 — Kicks and teeps.</strong> Rear kick, lead teep, switch kick. Hands up while you kick; reset your stance every time.</li>
+                <li><strong>Round 3 — Mixed combinations.</strong> Punches into kicks: jab–cross–rear kick, cross–hook–low kick. (<a href="/blog/muay-thai-combos-for-beginners.html">Twelve combinations to choose from.</a>)</li>
+                <li><strong>Round 4 — Close range.</strong> Knees and elbows, as if in the clinch. Short, sharp, hips forward.</li>
+                <li><strong>Round 5 — Pressure.</strong> Everything, at a faster pace. Last 30 seconds: as many rear kicks as you can, alternating sides, with good form.</li>
+            </ul>
+            <p>Living in an apartment? Land your kicks and knees with control and skip the jumping switch kicks. (<a href="/blog/small-apartment-muay-thai-training.html">Small-space tips here.</a>)</p>
+
+            <figure class="shot">
+                <img src="/assets/blog/app-callout.webp" alt="A live round in Shot Caller: Round 1 of 5, a 2:52 round clock, and the technique Low Kick called on screen above Pause and Stop." loading="lazy" width="840" height="1440">
+                <figcaption>Five 3-minute rounds, called out loud, with the rest timed for you.</figcaption>
+            </figure>
+
+            <h2>Minutes 25–30: Conditioning Finisher</h2>
+            <p>Two rounds of this circuit, 30 seconds each, no rest within a round:</p>
+            <ul>
+                <li><strong>Fast alternating knees</strong> (hands reaching for an imaginary clinch)</li>
+                <li><strong>Push-ups</strong></li>
+                <li><strong>Teep–teep–teep</strong>, alternating legs</li>
+                <li><strong>Sit-ups or a plank</strong></li>
+            </ul>
+            <p>Then a minute of walking and slow breathing to cool down.</p>
+
+            <h2>How Often?</h2>
+            <p>Three times a week is a strong start for beginners, with a rest day between sessions. Consistency beats intensity: three ordinary sessions every week for two months will do more for you than one brutal session that leaves you sore for five days. (<a href="/blog/is-muay-thai-good-for-weight-loss.html">What to expect for fitness and weight loss.</a>)</p>
+
+            <h2>Let Someone Else Call It</h2>
+            <p>The hardest part of training at home is that you’re also the coach — deciding what to throw next, watching the clock, keeping the pace honest. <strong><a href="/">Shot Caller</a></strong> runs the rounds and calls the combinations out loud, in real Muay Thai styles, so all you have to do is react. Set five 3-minute rounds with a minute’s rest and press start.</p>
+
+            <div class="verdict">
+                <h3>Thirty Minutes, Three Times a Week</h3>
+                <p>No bag, no gym, no commute. Warm up, five rounds with a job each, a short finisher. Do it three times a week and you are training Muay Thai — not just thinking about it.</p>
+            </div>
+
+            <a href="/blog/index.html" class="back-link">&larr; Back to all posts</a>
+        `
+    },
     {
         filename: 'record-my-session-highlight-reel.html',
         title: 'Film Your Rounds: Shot Caller Now Cuts You A Highlight Reel',
@@ -1795,7 +1989,7 @@ const posts = [
             <h2>How To Actually Use This</h2>
             <p>Reading a reference is not training, so here is the honest version of what this page is for.</p>
             <p>Freeze it and copy the extension frame in a mirror, one technique at a time, until your shape matches the figure&rsquo;s. Then let it loop and match the tempo. Then &mdash; and this is the part that matters &mdash; <strong>close the page</strong>, because the last thing you want mid-round is to be looking at a screen. The whole point of learning the vocabulary is that somebody can say <em>&ldquo;1 2 3, right low kick&rdquo;</em> and your body goes and does it while your eyes stay where they belong.</p>
-            <p>Which is exactly why these figures exist. They live inside <strong>Shot Caller Nak Muay</strong>, an app that calls Muay Thai combinations out loud while you work the bag or shadow box &mdash; the figures are there to hand you the words before the voice starts using them.</p>
+            <p>Which is exactly why these figures exist. They live inside <strong>Shot Caller</strong>, an app that calls Muay Thai combinations out loud while you work the bag or shadow box &mdash; the figures are there to hand you the words before the voice starts using them.</p>
 
             <div class="ref-lightbox" id="ref-lightbox" hidden>
                 <div class="ref-view" role="dialog" aria-modal="true" aria-labelledby="ref-view-title">
@@ -2115,7 +2309,7 @@ const posts = [
     {
         filename: 'learn-module-guided-path-technique-library.html',
         title: 'From Your First Jab to Every Callout: Inside the New Learn Module',
-        desc: 'Shot Caller Nak Muay now ships a guided eleven-level path and a library of 35 moving technique figures, so a beginner can see what the app is calling and work up to using the whole thing.',
+        desc: 'Shot Caller now ships a guided eleven-level path and a library of 35 moving technique figures, so a beginner can see what the app is calling and work up to using the whole thing.',
         date: 'Aug 31, 2026',
         tag: 'Behind The Scenes',
         content: `
@@ -2125,7 +2319,7 @@ const posts = [
             <p>The new <strong>Learn</strong> module is the way over it. Two halves: a guided path that hands you the vocabulary in a deliberate order, and a library where every technique the app calls is now something you can actually <em>look at</em>.</p>
 
             <figure class="shot">
-                <img src="/assets/blog/learn-landing.webp" alt="The Learn screen in Shot Caller Nak Muay, showing the Start Here guided path card above category filters reading All 35, Punches 11, Kicks 7, Knees 2, Elbows 4, Defense and Movement 11." loading="lazy" width="840" height="1800">
+                <img src="/assets/blog/learn-landing.webp" alt="The Learn screen in Shot Caller, showing the Start Here guided path card above category filters reading All 35, Punches 11, Kicks 7, Knees 2, Elbows 4, Defense and Movement 11." loading="lazy" width="840" height="1800">
                 <figcaption>Learn, in two halves &mdash; the guided path on top, the reference underneath</figcaption>
             </figure>
 
@@ -2225,10 +2419,10 @@ const posts = [
             <p>The most common error isn't technical — it's mental. Southpaws who learn primarily from orthodox instruction often just mirror everything 1:1 without questioning it, including footwork patterns that were designed around an orthodox fighter's angles. Pivots that create outside angles for an orthodox fighter can put a southpaw in a worse position if copied blindly. Treat every drill as something to test for your own stance, not just flip.</p>
 
             <h2>How Shot Caller Handles It</h2>
-            <p>Under <strong>Advanced Settings</strong>, <strong><a href="/">Shot Caller Nak Muay</a></strong> has a dedicated <strong>Southpaw Mode</strong> toggle. Flip it on, and every "Left" and "Right" in the callout engine mirrors automatically — so "Left Hook" becomes your actual lead hook instead of forcing you to translate mid-combo. It's a small switch that removes the single biggest source of hesitation in southpaw solo training.</p>
+            <p>Under <strong>Advanced Settings</strong>, <strong><a href="/">Shot Caller</a></strong> has a dedicated <strong>Southpaw Mode</strong> toggle. Flip it on, and every "Left" and "Right" in the callout engine mirrors automatically — so "Left Hook" becomes your actual lead hook instead of forcing you to translate mid-combo. It's a small switch that removes the single biggest source of hesitation in southpaw solo training.</p>
 
             <figure class="shot">
-                <img src="/assets/blog/app-training-options.webp" alt="Advanced Settings in Shot Caller Nak Muay showing Training Options: Southpaw Mode, Include Calisthenics and Read Techniques in Order, above the rounds, length and rest controls." loading="lazy" width="840" height="1400">
+                <img src="/assets/blog/app-training-options.webp" alt="Advanced Settings in Shot Caller showing Training Options: Southpaw Mode, Include Calisthenics and Read Techniques in Order, above the rounds, length and rest controls." loading="lazy" width="840" height="1400">
                 <figcaption>Advanced Settings &rarr; Southpaw Mode. One toggle, and every &ldquo;Left&rdquo; and &ldquo;Right&rdquo; flips.</figcaption>
             </figure>
 
@@ -2264,7 +2458,7 @@ const posts = [
             </ul>
 
             <h2>Let the Audio Do the Resistance's Job</h2>
-            <p>A heavy bag gives you two things shadow boxing doesn't: impact feedback and a reason to stay committed to full extension. Without a bag, the temptation is to go through combos lazily since nothing is pushing back. This is exactly where an unpredictable audio callout timer earns its keep — <strong><a href="/">Shot Caller Nak Muay</a></strong> calls the combination, and your job is to snap through it with full technique and a real return to guard, exactly as if it were about to be checked.</p>
+            <p>A heavy bag gives you two things shadow boxing doesn't: impact feedback and a reason to stay committed to full extension. Without a bag, the temptation is to go through combos lazily since nothing is pushing back. This is exactly where an unpredictable audio callout timer earns its keep — <strong><a href="/">Shot Caller</a></strong> calls the combination, and your job is to snap through it with full technique and a real return to guard, exactly as if it were about to be checked.</p>
 
             <h2>Combinations That Fit a Small Footprint</h2>
             <p>Favor combinations built around knees, elbows, and pivots, which need almost no lateral space, over combos that lean on wide lateral footwork or a long switch-kick step. You lose nothing technically — you're just choosing the tools that suit the room.</p>
@@ -2293,7 +2487,7 @@ const posts = [
 
             <h2>Why Unpredictable Combos Beat a Fixed Routine</h2>
             <p>Your heart rate climbs fastest when your body doesn't know what's coming next. A memorized routine, no matter how demanding on paper, gets easier every time you repeat it because your brain stops working as hard to execute it. This is the same principle behind interval training research generally: variability keeps effort — and heart rate — higher for longer.</p>
-            <p>A dynamic combo-generator closes that loophole. Because <strong><a href="/">Shot Caller Nak Muay</a></strong> never calls the exact same sequence twice, your nervous system stays engaged round after round instead of coasting through a pattern it has already memorized.</p>
+            <p>A dynamic combo-generator closes that loophole. Because <strong><a href="/">Shot Caller</a></strong> never calls the exact same sequence twice, your nervous system stays engaged round after round instead of coasting through a pattern it has already memorized.</p>
 
             <h2>Structuring Rounds for Fat Loss vs. Skill</h2>
             <p>The two goals pull in slightly different directions, and it's worth being deliberate about which one a given session is for:</p>
@@ -2331,7 +2525,7 @@ const posts = [
             <h2>The Non-Negotiables</h2>
             <ul>
                 <li><strong>Hand wraps:</strong> Even for shadow boxing, wrapping your hands builds a good habit for wrist support and protects your knuckles the moment you do start hitting something.</li>
-                <li><strong>Something to structure the session:</strong> A round timer with real combinations to react to — like <strong><a href="/">Shot Caller Nak Muay</a></strong> — is the difference between a workout and aimless flailing.</li>
+                <li><strong>Something to structure the session:</strong> A round timer with real combinations to react to — like <strong><a href="/">Shot Caller</a></strong> — is the difference between a workout and aimless flailing.</li>
                 <li><strong>Shoes or bare feet on an appropriate surface:</strong> Whatever lets you pivot without slipping or scraping your skin raw.</li>
             </ul>
 
@@ -2370,7 +2564,7 @@ const posts = [
             <p>Under <strong>Advanced Settings</strong>, the <strong>Include Calisthenics</strong> toggle adds bodyweight exercises like jumping jacks and high knees directly into your combo rounds. Rather than treating strength work as a separate workout bolted onto the end, it's interleaved with striking — so your heart rate never gets the chance to fully settle, and your muscles get a break from throwing strikes without the round actually slowing down.</p>
 
             <figure class="shot">
-                <img src="/assets/blog/app-training-options.webp" alt="Advanced Settings in Shot Caller Nak Muay showing Training Options: Southpaw Mode, Include Calisthenics and Read Techniques in Order, above the rounds, length and rest controls." loading="lazy" width="840" height="1400">
+                <img src="/assets/blog/app-training-options.webp" alt="Advanced Settings in Shot Caller showing Training Options: Southpaw Mode, Include Calisthenics and Read Techniques in Order, above the rounds, length and rest controls." loading="lazy" width="840" height="1400">
                 <figcaption>Include Calisthenics mixes bodyweight work into the same callout stream.</figcaption>
             </figure>
 
@@ -2413,7 +2607,7 @@ const posts = [
             <p>If you search the app store for a "heavy bag timer" or "kickboxing combo generator," you'll find dozens of options. However, most of them suffer from the same three problems:</p>
 
             <figure class="shot">
-                <img src="/assets/blog/app-callout.webp" alt="A live round in Shot Caller Nak Muay: Round 1 of 5, a 2:52 round clock, and the technique Low Kick called on screen above Pause and Stop." loading="lazy" width="840" height="1440">
+                <img src="/assets/blog/app-callout.webp" alt="A live round in Shot Caller: Round 1 of 5, a 2:52 round clock, and the technique Low Kick called on screen above Pause and Stop." loading="lazy" width="840" height="1440">
                 <figcaption>A live round: what is called, and how long is left.</figcaption>
             </figure>
 
@@ -2433,13 +2627,13 @@ const posts = [
             <p>Heavy Bag Pro takes a different approach by offering hundreds of pre-recorded, guided workout tracks. It feels more like attending a digital class, complete with a coach walking you through a specific routine for 30 minutes.</p>
             <p><strong>The Catch:</strong> Because the workouts are pre-recorded tracks, they lack dynamic randomization. Once you do a specific workout track a few times, you know exactly what’s coming next, which removes the reactive, brain-engaging element of true pad work.</p>
 
-            <h3>3. Shot Caller Nak Muay (Best for Authentic Muay Thai)</h3>
-            <p>We built <strong><a href="/">Shot Caller Nak Muay</a></strong> precisely because we couldn't find an app that respected the "Art of 8 Limbs." </p>
+            <h3>3. Shot Caller (Best for Authentic Muay Thai)</h3>
+            <p>We built <strong><a href="/">Shot Caller</a></strong> precisely because we couldn't find an app that respected the "Art of 8 Limbs." </p>
             <p>Shot Caller uses a dynamic engine that randomly generates infinite, biomechanically sound combinations on the fly. It utilizes true Nak Muay terminology, calling out strikes like "Teep," "Sok," and "Khao." Most importantly, the app lets you choose targeted Thai fighting styles. Want to work heavy hands and low kicks? Select <em>Muay Mat</em> mode. Want to work long-range kicks and evasion? Switch to <em>Muay Tae</em>.</p>
 
             <div class="verdict">
                 <h3>The Verdict</h3>
-                <p>If you want a fitness-focused cardio session with a slick UI, <strong>FightFlow</strong> is great. If you want a pre-recorded guided class, try <strong>Heavy Bag Pro</strong>. But if you train Muay Thai and want an infinite, highly authentic digital pad-holder that dynamically tests your skills using authentic terminology, <strong>Shot Caller Nak Muay</strong> is unmatched.</p>
+                <p>If you want a fitness-focused cardio session with a slick UI, <strong>FightFlow</strong> is great. If you want a pre-recorded guided class, try <strong>Heavy Bag Pro</strong>. But if you train Muay Thai and want an infinite, highly authentic digital pad-holder that dynamically tests your skills using authentic terminology, <strong>Shot Caller</strong> is unmatched.</p>
             </div>
 
             <a href="/blog/index.html" class="back-link">&larr; Back to all posts</a>
@@ -2455,14 +2649,14 @@ const posts = [
             <h1>Shot Caller vs. FightFlow vs. Heavy Bag Pro: Which Muay Thai App is Best?</h1>
             ${renderMeta('Shotcaller Sam', 'August 25, 2026')}
 
-            <p>If you are looking to elevate your solo heavy bag or shadow boxing sessions, the top digital tools on the market consistently boil down to three options: <strong>FightFlow</strong>, <strong>Heavy Bag Pro</strong>, and <strong>Shot Caller Nak Muay</strong>. </p>
+            <p>If you are looking to elevate your solo heavy bag or shadow boxing sessions, the top digital tools on the market consistently boil down to three options: <strong>FightFlow</strong>, <strong>Heavy Bag Pro</strong>, and <strong>Shot Caller</strong>. </p>
             <p>Each app takes a completely different philosophical approach to combat sports training. Which one should you install? Here is an honest, feature-by-feature breakdown.</p>
 
             <h2>The High-Level Differences</h2>
             <ul>
                 <li><strong>FightFlow:</strong> A highly polished, gamified app designed heavily around western boxing and cardio-kickboxing volume.</li>
                 <li><strong>Heavy Bag Pro:</strong> A library of static, pre-recorded audio workouts styled like a digital fitness class.</li>
-                <li><strong>Shot Caller Nak Muay:</strong> A dynamic, infinitely generating audio callout engine built specifically around authentic Muay Thai styles and terminology.</li>
+                <li><strong>Shot Caller:</strong> A dynamic, infinitely generating audio callout engine built specifically around authentic Muay Thai styles and terminology.</li>
             </ul>
 
             <h2>Feature Comparison Breakdown</h2>
@@ -2471,7 +2665,7 @@ const posts = [
                 <thead>
                     <tr>
                         <th>Feature</th>
-                        <th>Shot Caller Nak Muay</th>
+                        <th>Shot Caller</th>
                         <th>FightFlow</th>
                         <th>Heavy Bag Pro</th>
                     </tr>
@@ -2512,7 +2706,7 @@ const posts = [
             <p><span class="highlight">Heavy Bag Pro</span> excels if you don't want to think; you just press play on a 30-minute track and follow the coach. The downside is that you are listening to a static MP3 file. Once you've done a track a few times, you anticipate the calls.</p>
 
             <figure class="shot">
-                <img src="/assets/blog/app-callout.webp" alt="A live round in Shot Caller Nak Muay: Round 1 of 5, a 2:52 round clock, and the technique Low Kick called on screen above Pause and Stop." loading="lazy" width="840" height="1440">
+                <img src="/assets/blog/app-callout.webp" alt="A live round in Shot Caller: Round 1 of 5, a 2:52 round clock, and the technique Low Kick called on screen above Pause and Stop." loading="lazy" width="840" height="1440">
                 <figcaption>One technique at a time, called out loud, against a running round clock.</figcaption>
             </figure>
 
@@ -2520,7 +2714,7 @@ const posts = [
 
             <div class="verdict">
                 <h3>Final Thought</h3>
-                <p>There is no "wrong" app here—it depends on your goals. For a sweat-inducing cardio workout, FightFlow is fantastic. For guided classes, Heavy Bag Pro is unmatched. But if you want a tool that authentically replicates an experienced Thai pad-holder challenging your timing, defense, and technique, <strong>Shot Caller Nak Muay</strong> is the clear choice.</p>
+                <p>There is no "wrong" app here—it depends on your goals. For a sweat-inducing cardio workout, FightFlow is fantastic. For guided classes, Heavy Bag Pro is unmatched. But if you want a tool that authentically replicates an experienced Thai pad-holder challenging your timing, defense, and technique, <strong>Shot Caller</strong> is the clear choice.</p>
             </div>
 
             <a href="/blog/index.html" class="back-link">&larr; Back to all posts</a>
@@ -2529,14 +2723,14 @@ const posts = [
     {
         filename: 'why-i-built-shotcaller.html',
         title: 'Why We Built Shot Caller: The Muay Thai App We Couldn\'t Find',
-        desc: 'The origin story of Shot Caller Nak Muay, and why generic shadow boxing apps fail to capably capture the Art of 8 Limbs.',
+        desc: 'The origin story of Shot Caller, and why generic shadow boxing apps fail to capably capture the Art of 8 Limbs.',
         date: 'Aug 24, 2026',
         tag: 'Behind The Scenes',
         content: `
             <h1>Why We Built Shot Caller: The Muay Thai App We Couldn't Find</h1>
             ${renderMeta('Shotcaller Sam', 'August 24, 2026')}
 
-            <p>The idea for Shot Caller Nak Muay was born out of frustration in a damp, poorly-insulated garage gym.</p>
+            <p>The idea for Shot Caller was born out of frustration in a damp, poorly-insulated garage gym.</p>
 
             <p>Like many practitioners, I frequently trained solo. Showing up to the gym for classes wasn't always possible, so I'd spend hours on my heavy bag at home. But hitting a bag for rounds on end can quickly devolve into sloppy habits. Without a coach, you start dropping your hands, abandoning defense, and throwing the same three comfortable combinations over and over.</p>
 
@@ -2548,11 +2742,11 @@ const posts = [
             <p>A good Thai pad session has a specific rhythm. It’s not just a barrage of strikes. A good pad-holder will throw a kick at you to test your guard, ask you to teep them away, and then command a heavy roundhouse.</p>
 
             <figure class="shot">
-                <img src="/assets/blog/app-callout.webp" alt="A live round in Shot Caller Nak Muay: Round 1 of 5, a 2:52 round clock, and the technique Low Kick called on screen above Pause and Stop." loading="lazy" width="840" height="1440">
+                <img src="/assets/blog/app-callout.webp" alt="A live round in Shot Caller: Round 1 of 5, a 2:52 round clock, and the technique Low Kick called on screen above Pause and Stop." loading="lazy" width="840" height="1440">
                 <figcaption>A digital pad-holder: it calls the shot, you throw it.</figcaption>
             </figure>
 
-            <p>I built <strong>Shot Caller Nak Muay</strong> to emulate that rhythm. We threw out the generic boxing templates and mapped out the biomechanics of real Muay Thai.</p>
+            <p>I built <strong>Shot Caller</strong> to emulate that rhythm. We threw out the generic boxing templates and mapped out the biomechanics of real Muay Thai.</p>
             
             <ul>
                 <li><strong>Authentic Pacing:</strong> Combos range from single, devastating power strikes to complex 5-strike flurries, mixed with defensive actions.</li>
@@ -2580,7 +2774,7 @@ const posts = [
 
             <p>A heavy bag is arguably the most valuable piece of equipment for a solo martial artist. However, without direction, staring at a bag for three minutes often reinforces bad habits. You fatigue, your output drops, and you stop practicing defense.</p>
 
-            <p>Using an audio callout timer or combo generator like <strong>Shot Caller Nak Muay</strong> immediately fixes this by outsourcing the mental load of <em>what</em> to throw. Here is how to structure your session to get the most out of it.</p>
+            <p>Using an audio callout timer or combo generator like <strong>Shot Caller</strong> immediately fixes this by outsourcing the mental load of <em>what</em> to throw. Here is how to structure your session to get the most out of it.</p>
 
             <h2>1. Warm Up with Intent</h2>
             <p>Don't jump immediately into complex, high-intensity combinations. Use your first two rounds purely to warm up the nervous system.</p>
@@ -2590,7 +2784,7 @@ const posts = [
             <p>The entire point of an <em>audio</em> callout timer is to keep your eyes forward. Put your phone on a bench or tripod out of your direct line of sight. Keep your chin tucked, eyes on the "opponent" (the center of the bag), and rely entirely on your hearing to react.</p>
 
             <figure class="shot">
-                <img src="/assets/blog/app-callout.webp" alt="A live round in Shot Caller Nak Muay: Round 1 of 5, a 2:52 round clock, and the technique Low Kick called on screen above Pause and Stop." loading="lazy" width="840" height="1440">
+                <img src="/assets/blog/app-callout.webp" alt="A live round in Shot Caller: Round 1 of 5, a 2:52 round clock, and the technique Low Kick called on screen above Pause and Stop." loading="lazy" width="840" height="1440">
                 <figcaption>The screen is the fallback &mdash; the callout is audio first.</figcaption>
             </figure>
 
@@ -2643,7 +2837,7 @@ const posts = [
                 <figcaption>The path decides the order, so you don&rsquo;t have to.</figcaption>
             </figure>
 
-            <p>This is exactly why tools like <strong>Shot Caller Nak Muay</strong> are so effective for beginners. By using an audio callout timer in "Nak Muay Newb" mode, the app tells you exactly what to throw. You don't have to invent combinations; you simply listen to the callout (e.g., "Jab, Cross, Teep"), throw the sequence, reset your stance, and wait for the next command. It removes the paralyzing "what do I do next" anxiety.</p>
+            <p>This is exactly why tools like <strong>Shot Caller</strong> are so effective for beginners. By using an audio callout timer in "Nak Muay Newb" mode, the app tells you exactly what to throw. You don't have to invent combinations; you simply listen to the callout (e.g., "Jab, Cross, Teep"), throw the sequence, reset your stance, and wait for the next command. It removes the paralyzing "what do I do next" anxiety.</p>
 
             <h2>Shadow Box in the Mirror</h2>
             <p>The heavy bag is forgiving; it stops your momentum. Shadow boxing is where true technique is forged because it forces you to control your own body weight. Spending just ten minutes a day shadow boxing in front of a mirror allows you to monitor your guard (are your hands dropping?) and your stance (are your feet too narrow?).</p>
@@ -2668,7 +2862,7 @@ const posts = [
 
             <p>One of the most common pieces of feedback we get from new users is: <em>"This app is amazing, but I don't know what half of these words mean!"</em></p>
 
-            <p>We purposefully built <strong>Shot Caller Nak Muay</strong> using authentic Thai terminology. Instead of "Front Kick," you hear <strong>"Teep."</strong> Unlike boxing apps that just use numbers, you hear commands to <strong>"Check"</strong> or <strong>"Lean Back."</strong> If you are transitioning from western boxing, or if you are entirely new to martial arts, this audio learning curve can feel intimidating. Don't worry—we built specific features into the app to help you master it.</p>
+            <p>We purposefully built <strong>Shot Caller</strong> using authentic Thai terminology. Instead of "Front Kick," you hear <strong>"Teep."</strong> Unlike boxing apps that just use numbers, you hear commands to <strong>"Check"</strong> or <strong>"Lean Back."</strong> If you are transitioning from western boxing, or if you are entirely new to martial arts, this audio learning curve can feel intimidating. Don't worry—we built specific features into the app to help you master it.</p>
 
             <h2>1. Use the "Start Here" Guided Path</h2>
             <p>You don't need to learn 50 different strikes on day one. On the app's home screen, you will find a <strong>"Start Here"</strong> section containing a 10-level guided path. Level 1 starts with only the most basic punches and a standard roundhouse kick. As you complete rounds and progress through the levels, the app slowly drip-feeds new vocabulary (like elbows, checks, and parries) into your sessions.</p>
@@ -2721,7 +2915,7 @@ const posts = [
             <p>A Muay Femur is a master of timing, evasion, and counters. They fight beautifully, often leaning backward to evade high kicks and returning with sharp teeps or fast strikes. <strong>How to train it:</strong> Lower your output volume but increase your precision. Drill checks, slips, and immediately returning fire.</p>
             <div class="verdict">
                 <h3>Train Them All with Shot Caller</h3>
-                <p>Shot Caller Nak Muay features dedicated style modes for all of these approaches. Select "Muay Mat" to receive boxing-heavy callouts, or "Muay Khao" to be prompted for relentless knees and clinch work.</p>
+                <p>Shot Caller features dedicated style modes for all of these approaches. Select "Muay Mat" to receive boxing-heavy callouts, or "Muay Khao" to be prompted for relentless knees and clinch work.</p>
             </div>
             <a href="/blog/index.html" class="back-link">&larr; Back to all posts</a>
         `
@@ -2744,7 +2938,7 @@ const posts = [
             <p>Dutch kickboxing is built on high-pressure combinations. A fighter will throw a heavy 3-to-4 punch boxing combination specifically designed to open up the guard, finishing the sequence with a devastating low kick.</p>
             <div class="verdict">
                 <h3>Drill Both on the Heavy Bag</h3>
-                <p>You don't have to choose permanently. Inside Shot Caller Nak Muay, you can select the <strong>Dutch Kickboxing</strong> style mode to drill high-volume boxing-to-low-kick combos, or switch to traditional Thai modes to practice your teeps and checks. Being proficient in both rhythms makes you a much deadlier striker.</p>
+                <p>You don't have to choose permanently. Inside Shot Caller, you can select the <strong>Dutch Kickboxing</strong> style mode to drill high-volume boxing-to-low-kick combos, or switch to traditional Thai modes to practice your teeps and checks. Being proficient in both rhythms makes you a much deadlier striker.</p>
             </div>
             <a href="/blog/index.html" class="back-link">&larr; Back to all posts</a>
         `
@@ -2768,7 +2962,7 @@ const posts = [
             </ul>
             <div class="verdict">
                 <h3>Taking Control in Shot Caller</h3>
-                <p>While dynamic generation is great, sometimes you want to drill a specific fight plan. Shot Caller Nak Muay’s <strong>Technique Editor</strong> allows you to build completely custom combo sets. Select the exact strikes you want to chain together, uncheck the ones you don't want to drill today, and let the app cycle through your personalized playbook.</p>
+                <p>While dynamic generation is great, sometimes you want to drill a specific fight plan. Shot Caller’s <strong>Technique Editor</strong> allows you to build completely custom combo sets. Select the exact strikes you want to chain together, uncheck the ones you don't want to drill today, and let the app cycle through your personalized playbook.</p>
 
             <figure class="shot">
                 <img src="/assets/blog/app-manage.webp" alt="The Technique Manager screen, where technique sets can be edited, favourited, or built into a new custom style." loading="lazy" width="840" height="1800">
@@ -2793,7 +2987,7 @@ const posts = [
             <h2>The Psychology of the Streak</h2>
             <p>This is where gamification becomes a valid psychological tool. By tracking your training days and forcing yourself not to "break the streak," you shift your goal from an arbitrary performance metric to a simple binary outcome: <em>Did I show up today? Yes or no.</em></p>
             <h2>Tracking with Charms and Logs</h2>
-            <p>We purposefully built a <strong>Workout Log</strong> and a <strong>Charm (Achievement) System</strong> into Shot Caller Nak Muay for exactly this reason.</p>
+            <p>We purposefully built a <strong>Workout Log</strong> and a <strong>Charm (Achievement) System</strong> into Shot Caller for exactly this reason.</p>
 
             <figure class="shot">
                 <img src="/assets/blog/app-loglist.webp" alt="The Workout Logs summary: current and best streak, earned and locked charms, and a recent workouts list with one logged session." loading="lazy" width="840" height="1280">
@@ -2829,7 +3023,7 @@ const posts = [
             </ul>
             <div class="verdict">
                 <h3>Using the Muay Khao Mode</h3>
-                <p>Shot Caller Nak Muay has a dedicated <strong>Muay Khao</strong> style focus. By selecting it, the audio engine will heavily bias its combinations toward closing the distance with punches and ending with clinch tie-ups, marching knees, and skip-knees. It's the perfect digital coach for the relentless pressure fighter.</p>
+                <p>Shot Caller has a dedicated <strong>Muay Khao</strong> style focus. By selecting it, the audio engine will heavily bias its combinations toward closing the distance with punches and ending with clinch tie-ups, marching knees, and skip-knees. It's the perfect digital coach for the relentless pressure fighter.</p>
 
             <figure class="shot">
                 <img src="/assets/blog/lesson-knee.webp" alt="The Straight Knee lesson page, showing the technique figure above its written description." loading="lazy" width="840" height="1800">
@@ -2859,7 +3053,7 @@ const posts = [
                 <figcaption>All eleven defensive figures in one place &mdash; slips, rolls, checks, guards.</figcaption>
             </figure>
 
-            <p>In <strong>Shot Caller Nak Muay</strong>, defense is baked into the combat algorithm. The app doesn't just call out punches; it regularly commands defensive actions mid-combo.</p>
+            <p>In <strong>Shot Caller</strong>, defense is baked into the combat algorithm. The app doesn't just call out punches; it regularly commands defensive actions mid-combo.</p>
             <ul>
                 <li>When the app calls <strong>"Check"</strong>, elevate your knee to your elbow with a strong frame, hold for a split second, and look for a counter strike.</li>
                 <li>When the app calls <strong>"Slip"</strong>, dip your shoulder and take your head off the centerline, setting yourself up for an immediate hook.</li>
@@ -2882,7 +3076,7 @@ const posts = [
             <h1>The Ultimate 5-Round Heavy Bag Workout Structure</h1>
             ${renderMeta('Shotcaller Sam', 'August 14, 2026')}
             <p>Walking up to the heavy bag and blindly striking for 15 minutes is a recipe for fatigue and poor form. A structured session with specific goals for each round maximizes your cardio output while keeping the brain engaged.</p>
-            <p>Fire up the <strong>Shot Caller Nak Muay</strong> timer, set it for 3-minute rounds with 1-minute rests, and follow this 5-round layout.</p>
+            <p>Fire up the <strong>Shot Caller</strong> timer, set it for 3-minute rounds with 1-minute rests, and follow this 5-round layout.</p>
             
             <h2>Round 1: The Warmup (Nak Muay Newb)</h2>
             <p>Set the app focus to <em>Nak Muay Newb</em>. Throw strikes at 30% power. The goal here is solely to establish rhythm, get a sweat going, and ensure you are exhaling sharply on every strike and returning to your guard.</p>
@@ -2934,7 +3128,7 @@ const posts = [
             </ul>
             <div class="verdict">
                 <h3>Drill It Relentlessly</h3>
-                <p>When you are using Shot Caller Nak Muay, the app will constantly command you to <strong>"Teep."</strong> Do not throw it softly. Treat the heavy bag as an encroaching opponent. Jab it with your foot, stop the bag's swing entirely, and re-establish your stance immediately.</p>
+                <p>When you are using Shot Caller, the app will constantly command you to <strong>"Teep."</strong> Do not throw it softly. Treat the heavy bag as an encroaching opponent. Jab it with your foot, stop the bag's swing entirely, and re-establish your stance immediately.</p>
             </div>
             <a href="/blog/index.html" class="back-link">&larr; Back to all posts</a>
         `
@@ -2956,7 +3150,7 @@ const posts = [
             <p>When you shadow box (ideally in front of a mirror), your body is forced to control its own inertia. A missed roundhouse requires core strength to pull back into a stance. Shadow boxing hones your center of gravity, refines your guard, and builds the fluid footwork that the heavy bag naturally restricts.</p>
             <div class="verdict">
                 <h3>Combine Both with Audio Callouts</h3>
-                <p>Shot Caller Nak Muay is designed for both tools. Use the app timer for 2 rounds of pure shadow boxing to warm up your nervous system and check your balance, then put on your gloves and hit the bag for the next 3 rounds to put that technique into practice under resistance.</p>
+                <p>Shot Caller is designed for both tools. Use the app timer for 2 rounds of pure shadow boxing to warm up your nervous system and check your balance, then put on your gloves and hit the bag for the next 3 rounds to put that technique into practice under resistance.</p>
             </div>
             <a href="/blog/index.html" class="back-link">&larr; Back to all posts</a>
         `
@@ -2978,7 +3172,7 @@ const filterBar = `
 const indexContent = `
     ${renderHead('Muay Thai Training Blog - Shot Caller', 'Guides on shadow boxing, heavy bag drills, and combo-calling timers.', 'https://shotcallermuaythai.app/blog/', 'container--wide')}
     <div class="masthead">
-        <span class="masthead-kicker">Shot Caller Nak Muay</span>
+        <span class="masthead-kicker">Shot Caller</span>
         <h1>The Fight <em>IQ</em> Journal</h1>
         <p>Training breakdowns, app guides, and behind-the-scenes notes for solo Nak Muays.</p>
     </div>
@@ -3037,5 +3231,32 @@ posts.forEach((post, i) => {
     `;
     fs.writeFileSync(path.join(outDir, post.filename), html, 'utf-8');
 });
+
+// The sitemap, written here so it can never fall behind the posts again: it
+// was hand-kept, and by 2026-12-11 listed 9 of 29 posts — none of the ones
+// written for search. `lastmod` is the post's own date.
+const isoDate = (d) => {
+    const t = new Date(`${d} 12:00:00 UTC`);
+    return Number.isNaN(t.getTime()) ? null : t.toISOString().slice(0, 10);
+};
+const sitemapUrl = (loc, changefreq, priority, lastmod) => `  <url>
+    <loc>${SITE}${loc}</loc>${lastmod ? `
+    <lastmod>${lastmod}</lastmod>` : ''}
+    <changefreq>${changefreq}</changefreq>
+    <priority>${priority}</priority>
+  </url>`;
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${[
+    sitemapUrl('/', 'weekly', '1.0'),
+    sitemapUrl('/app', 'weekly', '0.9'),
+    sitemapUrl('/blog/', 'weekly', '0.8', isoDate(posts[0].date)),
+    ...posts.map(p => sitemapUrl(`/blog/${p.filename}`, 'monthly', '0.7', isoDate(p.date))),
+    sitemapUrl('/privacy-policy.html', 'yearly', '0.3'),
+    sitemapUrl('/terms.html', 'yearly', '0.3'),
+].join('\n')}
+</urlset>
+`;
+fs.writeFileSync(path.resolve('public/sitemap.xml'), sitemap, 'utf-8');
 
 console.log('Blog site successfully generated!');
