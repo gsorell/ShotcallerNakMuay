@@ -18,6 +18,7 @@ import {
   findFlurries,
   fitCrop,
   framingFallback,
+  framingSummary,
   flurryClip,
   notTheFighter,
   pickReel,
@@ -318,6 +319,22 @@ describe("framing", () => {
     expect(out.map((c) => c.seq)).toEqual([1, 2]);
     expect(out[0]!.score).toBeGreaterThan(out[1]!.score);
     expect(out.every((c) => c.crop === undefined)).toBe(true);
+  });
+
+  it("still makes a reel, on movement alone, when nobody is detected anywhere", () => {
+    // 2026-12-20: an iPhone session with movement, and no person in any probed frame.
+    const cs = [cand({ seq: 1 }), cand({ seq: 2 })];
+    const fs = cs.flatMap((c) => probeTimes(c).map((tMs) => ({ tMs, person: false, visible: 0 })));
+    expect(applyFraming(cs, fs)).toHaveLength(0);
+    expect(framingFallback(cs, fs)).toEqual(cs);
+    expect(pickReel(framingFallback(cs, fs), 20000).length).toBeGreaterThan(0);
+  });
+
+  it("sums up what the framing check saw, unread frames apart", () => {
+    const at = { tMs: 0, person: false, visible: 0 };
+    expect(
+      framingSummary([at, { ...at, person: true, visible: 0.46 }, { ...at, error: "no frame" }])
+    ).toBe("people 1/2 best 0.46 unread 1");
   });
 
   it("tells the fighter's own movement from someone else", () => {

@@ -98,7 +98,7 @@ public class VideoRemuxPlugin extends Plugin {
   /**
    * `{ file, timesMs }`: for each time (ms from the file's first frame), is a
    * person in the picture, how much of the body is visible, and where.
-   * Resolves `{ frames: [{ tMs, person, visible, box? }] }`; see ReelProbe.
+   * Resolves `{ frames: [{ tMs, person, visible, box?, error? }] }`; see ReelProbe.
    */
   @PluginMethod
   public void probeFraming(PluginCall call) {
@@ -121,6 +121,7 @@ public class VideoRemuxPlugin extends Plugin {
             o.put("tMs", f.tMs);
             o.put("person", f.person);
             o.put("visible", f.visible);
+            if (f.error != null) o.put("error", f.error);
             if (f.box != null) {
               JSObject box = new JSObject();
               box.put("x", f.box[0]);

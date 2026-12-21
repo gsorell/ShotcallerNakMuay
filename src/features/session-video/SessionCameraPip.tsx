@@ -202,7 +202,7 @@ async function handOver(rec: ReelRecorder): Promise<void> {
   setSessionTrace(() => rec.trace());
   try {
     const reel = await rec.finish();
-    if (!reel && rec.failure) reportFailure(rec.failure.reason, rec.failure.trace);
+    if (!reel && rec.failure) reportFailure(rec.failure.reason, rec.failure.trace, rec.framing);
     if (reel) {
       setSessionReel(reel);
       // The clip picker: the recording it was cut from, and what else was good.
@@ -213,24 +213,26 @@ async function handOver(rec: ReelRecorder): Promise<void> {
         clips: reel.clips,
         seconds: Math.round(reel.durationMs / 1000),
         format: reel.ext,
+        framing: rec.framing,
       });
     }
   } catch (e) {
     console.warn("Reel could not be finished:", e);
     rec.release();
-    reportFailure(errText(e), `${rec.trace()}\nthrown: ${errText(e)}`);
+    reportFailure(errText(e), `${rec.trace()}\nthrown: ${errText(e)}`, rec.framing);
   } finally {
     setReelBuilding(false);
   }
 }
 
 /** No reel when one was due: say so on the completion screen, and count it. */
-function reportFailure(reason: string, trace: string): void {
+function reportFailure(reason: string, trace: string, framing: string): void {
   setReelFailure({ reason, trace });
   try {
     trackEvent("session_reel_error", {
       stage: "finish",
       error: reason.slice(0, 100),
+      framing,
     });
   } catch { /* analytics must never break the session */ }
 }

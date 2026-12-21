@@ -24,6 +24,7 @@ import { reelWanted } from "./recordPreference";
 import {
   applyFraming,
   framingFallback,
+  framingSummary,
   exportRanges,
   pickReel,
   probeTimes,
@@ -154,7 +155,8 @@ export class ReelRecorder {
     this.camera = await navigator.mediaDevices.getUserMedia({ video, audio: false });
     const camTrack = this.camera.getVideoTracks()[0];
     const cam = camTrack?.getSettings?.();
-    this.notes.log(`camera ${cam?.width}x${cam?.height}@${cam?.frameRate}`);
+    this.cameraSize = `${cam?.width}x${cam?.height}`;
+    this.notes.log(`camera ${this.cameraSize}@${cam?.frameRate}`);
     // A camera that stops sending pictures shows up as a mute.
     camTrack?.addEventListener("mute", () => this.notes.log("camera muted"));
     camTrack?.addEventListener("unmute", () => this.notes.log("camera back"));
@@ -299,6 +301,15 @@ export class ReelRecorder {
    */
   failure: { reason: string; trace: string } | null = null;
 
+  /**
+   * How the reel's clips were judged, for analytics (under GA4's 100
+   * characters): "full" (fighter fully in shot), "fallback" (none was) or
+   * "unchecked", then framingSummary and the camera's size. Empty when no
+   * clips got that far.
+   */
+  framing = "";
+  private cameraSize = "?";
+
   /** The session's trace so far (see ReelNotes.log). */
   trace(): string {
     return this.notes.trace();
@@ -387,11 +398,18 @@ export class ReelRecorder {
     void this.notes.saveReplay({ workedMs: this.workedMs, budget, timeline: tl, frames });
     let judged = frames ? applyFraming(short, frames) : short;
     if (frames) log(`${judged.length} of ${short.length} shortlisted fully in shot and finishing in balance`);
-    if (frames && !judged.length && short.length) {
-      // Filmed too close or at an angle: a reel of partly-in-shot clips
-      // beats none at all.
+    const fellBack = !!frames && !judged.length && short.length > 0;
+    if (fellBack) {
+      // Filmed too close, at an angle, or where the detector sees nobody: a
+      // reel of clips with movement in them beats none at all.
       judged = framingFallback(short, frames);
-      log(`framing fallback: ${judged.length} of ${short.length} show the fighter at all`);
+      log(`framing fallback: ${judged.length} of ${short.length} kept`);
+    }
+    if (short.length) {
+      this.framing =
+        (frames ? `${fellBack ? "fallback" : "full"} ${framingSummary(frames)}` : "unchecked") +
+        ` cam ${this.cameraSize}`;
+      log(`framing: ${this.framing}`);
     }
     const picks = pickReel(judged, budget);
     picks.forEach((c) =>

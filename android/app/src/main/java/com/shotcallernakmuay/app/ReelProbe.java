@@ -41,12 +41,23 @@ final class ReelProbe {
     final double visible;
     /** x, y, w, h as fractions of the frame; null without a person. */
     final double[] box;
+    /** Why the frame couldn't be read; null when it was. Not "nobody there". */
+    final String error;
 
     Frame(long tMs, boolean person, double visible, double[] box) {
+      this(tMs, person, visible, box, null);
+    }
+
+    private Frame(long tMs, boolean person, double visible, double[] box, String error) {
       this.tMs = tMs;
       this.person = person;
       this.visible = visible;
       this.box = box;
+      this.error = error;
+    }
+
+    static Frame unread(long tMs, String why) {
+      return new Frame(tMs, false, 0, null, why);
     }
   }
 
@@ -84,7 +95,7 @@ final class ReelProbe {
       for (long tMs : timesMs) {
         Bitmap frame = grab(retriever, tMs * 1000L, size);
         if (frame == null) {
-          out.add(new Frame(tMs, false, 0, null));
+          out.add(Frame.unread(tMs, "no frame"));
           continue;
         }
         try {

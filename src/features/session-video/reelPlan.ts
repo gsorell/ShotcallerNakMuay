@@ -494,15 +494,21 @@ export const applyFraming = (
  * out of a session filmed a little close or at an angle. On 2026-12-07 two
  * sessions on 1.28.6 (one Android, one iPhone) ended "no clip had the whole
  * of you in shot" with the whole session filmed: a partial view of the
- * fighter beats no reel. A clip where nobody was seen in any frame is still
- * dropped (the camera on the floor, the fighter off to one side), and none
- * is cropped: a crop centred on half a person cuts the rest of them off.
+ * fighter beats no reel. A clip where nobody was seen in any frame is
+ * dropped as long as another clip shows someone, and none is cropped: a crop
+ * centred on half a person cuts the rest of them off.
+ *
+ * Nobody seen in any clip at all says more about the detector than the
+ * footage: these are clips with movement in them. So they stand as they
+ * were, picked on movement alone. On 2026-12-20 an iPhone 12 mini on 1.29.0
+ * finished a filmed session and got no reel because every clip was dropped
+ * here.
  */
 export const framingFallback = (
   cands: ReelCandidate[],
   frames: FramingFrame[]
-): ReelCandidate[] =>
-  cands.flatMap((c) => {
+): ReelCandidate[] => {
+  const partly = cands.flatMap((c) => {
     const mine = probeTimes(c)
       .map((t) => frames.find((f) => Math.round(f.tMs) === t && !f.error))
       .filter((f): f is FramingFrame => !!f);
@@ -511,6 +517,20 @@ export const framingFallback = (
     const seen = mine.reduce((n, f) => n + (f.person ? f.visible : 0), 0) / mine.length;
     return [{ ...c, score: c.score * (0.3 + 0.7 * seen) }];
   });
+  return partly.length ? partly : cands;
+};
+
+/**
+ * What the framing check saw, in one line for analytics: frames with
+ * someone in them of those read, the most of a body seen in one, and how
+ * many couldn't be read. "people 0/36 best 0.00 unread 0".
+ */
+export const framingSummary = (frames: FramingFrame[]): string => {
+  const read = frames.filter((f) => !f.error);
+  const people = read.filter((f) => f.person);
+  const best = people.reduce((m, f) => Math.max(m, f.visible), 0);
+  return `people ${people.length}/${read.length} best ${best.toFixed(2)} unread ${frames.length - read.length}`;
+};
 
 /**
  * The reel: the best clips that fit `budgetMs`, every round represented if
