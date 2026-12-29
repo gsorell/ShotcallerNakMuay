@@ -31,3 +31,13 @@ Test: 487 unit tests, typecheck, production build.
 New style: Cooksey's Corner. Signature combos from a fighter who trained with
 Shot Caller in his title camp: body hooks, calf kicks, Superman punches, and
 fakes that set up the spin. Find it with the other Pro styles.
+
+The App Store text adds: "Also, highlight reels now come out even when the
+camera can't make you out clearly." Build 123 (1.29.1) was never submitted, so
+iPhone users get that fix here.
+
+## Submitted 2026-12-29
+
+- App Store: version 124 (build 124), Waiting for Review.
+- Google Play: production, 131 (1.30.0), 100% rollout, sent for review.
+- Website: live from `c34413b`.
