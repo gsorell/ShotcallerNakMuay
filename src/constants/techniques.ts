@@ -786,6 +786,58 @@ export const INITIAL_TECHNIQUES: Record<
       "Lean Back from the Elbow, 2 3",
     ],
   },
+
+  // The signature combos of a fighter who used the app in his title camp, sent
+  // in by him. The eight conventional singles that lead the list are ours, all
+  // drawn from strikes his combos already use: his own singles are every one a
+  // kick or a teep. "Miss" is his word and deliberate — throw the shot past
+  // them to load the spin.
+  cookseys_corner: {
+    label: "cookseys_corner",
+    title: "Cooksey's Corner",
+    description: "Cooksey's favourite combinations and single shots",
+    singles: [
+      "Jab",
+      "Cross",
+      "Left Hook",
+      "Left Hook to the Body",
+      "Right Body Kick",
+      "Left Body Kick",
+      "Left Check",
+      "Right Check",
+      "Calf Kick",
+      "Stab Teep",
+      "Yoza Kick",
+      "Back Leg Inside Low Kick",
+      "Back Leg Outside Low Kick",
+      "Thigh Teep",
+      "Kick and Hold",
+      "Kick, Hold, Teep",
+    ],
+    combos: [
+      "3, Low Kick, 2, Switch Kick",
+      "Inside Low Kick, 1 2, Right Body Kick",
+      "1 6, 3 to the Body, Low Kick",
+      "1, Calf Kick",
+      "1, Teep, Fake Teep, 1",
+      "1 2, 2 3, 3 2, 4 to the Body, 3 to the Body",
+      "Left Check, Superman Jab, Low Kick",
+      "Right Check, Superman Punch, Switch Knee",
+      "Right Low Kick, Right Spinning Back Kick",
+      "Inside Low Kick, Superman 3 to the Body, Low Kick",
+      "4 to the Body, 6, 3 to the Body",
+      "Low Kick, Fake Low Kick, Switch Knee",
+      "Switch Kick, Miss Switch Kick, Spinning Back Kick",
+      "6 3, Overhand, 3 to the Body",
+      "3, Miss 3, Spinning Wheel Kick",
+      "Left Up Elbow, Pull Down, Right Down Elbow",
+      "1, Switch 1, Left Body Kick",
+      "1, Switch Body 1, Left High Kick",
+      "5, 3 to the Body, 5, Low Kick",
+      "3, 3 to the Body",
+      "Calf Kick, Right Teep",
+    ],
+  },
 };
 
 export default INITIAL_TECHNIQUES;

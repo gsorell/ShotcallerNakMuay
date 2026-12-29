@@ -402,6 +402,7 @@ Record<string, TechniqueGroup>
 | `feints_and_fakeouts` | Feints and Fakeouts | Deceptive setups |
 | `dutch_kickboxing` | Dutch Kickboxing | High-pressure volume |
 | `counters` | The Answer Back | Defense-first counters |
+| `cookseys_corner` | Cooksey's Corner | A fighter's own signature combos, sent in by him |
 
 ### Pool Generation
 

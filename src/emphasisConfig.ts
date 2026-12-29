@@ -129,4 +129,10 @@ export const BASE_EMPHASIS_CONFIG: {
     desc: "Defense first — read the strike, then make them pay.",
     iconPath: "/assets/icon.counters.webp",
   },
+  cookseys_corner: {
+    label: "Cooksey's Corner",
+    icon: "🏆",
+    desc: "Cooksey's favourite combinations and single shots",
+    iconPath: "/assets/icon.cookseys.webp",
+  },
 };

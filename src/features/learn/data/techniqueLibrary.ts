@@ -436,6 +436,8 @@ export const TECHNIQUE_LIBRARY: readonly LearnEntry[] = [
       "Right Kick",
       "Left Body Kick",
       "Right Body Kick",
+      "Kick and Hold",
+      "Kick, Hold, Teep",
     ],
   },
   {
@@ -470,6 +472,7 @@ export const TECHNIQUE_LIBRARY: readonly LearnEntry[] = [
       "Keep the same full hip rotation you would use for a body kick.",
       "Throw it behind hands — a low kick on its own is easy to check.",
       "Target just above the knee for mobility, mid-thigh for accumulating damage.",
+      "A calf kick is the same swing aimed below the knee, where there is far less muscle to absorb it.",
     ],
     mistakes: [
       "Chopping down at the leg instead of swinging through it.",
@@ -479,7 +482,14 @@ export const TECHNIQUE_LIBRARY: readonly LearnEntry[] = [
     // Left and right both listed so the mapping survives southpaw mirroring:
     // a southpaw hears "Left Low Kick" for a combination written as "Right Low
     // Kick", and a callout that resolves to no lesson is a dead end.
-    matches: ["Low Kick", "Right Low Kick", "Left Low Kick"],
+    matches: [
+      "Low Kick",
+      "Right Low Kick",
+      "Left Low Kick",
+      "Back Leg Outside Low Kick",
+      "Calf Kick",
+      "Yoza Kick",
+    ],
   },
   {
     slug: "inside-low-kick",
@@ -498,7 +508,7 @@ export const TECHNIQUE_LIBRARY: readonly LearnEntry[] = [
       "Landing with the foot instead of the shin.",
       "Standing in front of them after it lands rather than moving off the line.",
     ],
-    matches: ["Inside Leg Kick", "Inside Low Kick"],
+    matches: ["Inside Leg Kick", "Inside Low Kick", "Back Leg Inside Low Kick"],
   },
   {
     slug: "switch-kick",
@@ -571,7 +581,7 @@ export const TECHNIQUE_LIBRARY: readonly LearnEntry[] = [
         ],
       },
     },
-    matches: ["Teep", "Left Teep", "Right Teep"],
+    matches: ["Teep", "Left Teep", "Right Teep", "Stab Teep", "Thigh Teep"],
   },
   {
     slug: "question-mark-kick",

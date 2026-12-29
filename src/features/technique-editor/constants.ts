@@ -20,6 +20,7 @@ export const GROUP_THUMBNAILS: Record<string, string> = {
   feints_and_fakeouts: "/assets/icon.feintsandfakes.webp",
   dutch_kickboxing: "/assets/icon.dutch.webp",
   counters: "/assets/icon.counters.webp",
+  cookseys_corner: "/assets/icon.cookseys.webp",
 };
 
 /**
@@ -46,6 +47,7 @@ export const CORE_ORDER = [
   "buakaw",
   "dutch_kickboxing",
   // --- below the fold ---
+  "cookseys_corner",
   "two_piece",
   "counters",
   "low_kick_legends",

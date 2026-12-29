@@ -14,7 +14,8 @@ import { normalizeKey } from "@/utils/techniqueUtils";
 // (and the old string still resolves to its lesson — see techniqueLibrary).
 // v40 — a combo that opens on a Switch Kick added to Tae, Femur, Meat &
 // Potatoes, Two Piece and Buakaw.
-const TECHNIQUES_VERSION = "v40";
+// v41 — Cooksey's Corner added.
+const TECHNIQUES_VERSION = "v41";
 
 type GroupMap = Record<string, any>;
 
